@@ -1,0 +1,81 @@
+{
+  "source": {
+    "format": "dealer-book/1",
+    "number": "CAB-08",
+    "version": "04",
+    "refs": [
+      "options",
+      "summary"
+    ],
+    "entries": [
+      {
+        "key": "01",
+        "won": true,
+        "selections": [
+          {
+            "line": "L1",
+            "ref": "options",
+            "bay": "door",
+            "sku": "PANEL",
+            "units": 1,
+            "chosen": true,
+            "measurements": {
+              "width": {
+                "unit": "cm",
+                "value": "62"
+              },
+              "finish": "oak"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "builds": [
+    {
+      "quote": "CAB-08",
+      "revision": "04",
+      "position": "01",
+      "items": [
+        {
+          "slot": "door",
+          "part": "PANEL",
+          "qty": 1,
+          "attributes": {
+            "width": {
+              "unit": "mm",
+              "value": "620"
+            },
+            "finish": "oak"
+          }
+        }
+      ]
+    }
+  ],
+  "profile": {
+    "id": "cabinet",
+    "revision": "1",
+    "slots": [
+      {
+        "slot": "door",
+        "fields": [
+          {
+            "key": "width",
+            "type": "measure",
+            "unit": "mm",
+            "factors": {
+              "mm": "1",
+              "cm": "10",
+              "m": "1000",
+              "in": "25.4"
+            }
+          },
+          {
+            "key": "finish",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  }
+}

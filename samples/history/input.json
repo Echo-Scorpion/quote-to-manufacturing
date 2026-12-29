@@ -1,0 +1,822 @@
+{
+  "format": "handoff/1",
+  "events": [
+    {
+      "seq": 1,
+      "id": "A3",
+      "type": "accepted",
+      "source": {
+        "format": "quote-lines/1",
+        "id": "Q-12",
+        "revision": "03",
+        "reference_prices_minor": {
+          "RAIL-A": 1500,
+          "RAIL-B": 1500
+        },
+        "documents": [
+          "detail",
+          "total"
+        ],
+        "positions": [
+          {
+            "position": "01",
+            "decision": "accepted",
+            "lines": [
+              {
+                "id": "D1",
+                "document": "detail",
+                "kind": "included",
+                "slot": "left",
+                "part": "RAIL-A",
+                "qty": 1
+              },
+              {
+                "id": "D2",
+                "document": "detail",
+                "kind": "included",
+                "slot": "right",
+                "part": "RAIL-B",
+                "qty": 1
+              },
+              {
+                "id": "D3",
+                "document": "detail",
+                "kind": "offered",
+                "slot": "brake",
+                "part": "STOP-1",
+                "attributes": {
+                  "hand": "right"
+                },
+                "qty": 1
+              },
+              {
+                "id": "C1",
+                "kind": "discount",
+                "minor": -1200,
+                "document": "total"
+              }
+            ]
+          },
+          {
+            "position": "02",
+            "decision": "deferred",
+            "lines": []
+          }
+        ]
+      },
+      "scope": [
+        {
+          "position": "01",
+          "job": "J-41",
+          "serial": "S-7",
+          "plant": "P-1"
+        }
+      ],
+      "profile": {
+        "id": "rail-kit",
+        "revision": "1",
+        "slots": [
+          {
+            "slot": "left",
+            "fields": []
+          },
+          {
+            "slot": "right",
+            "fields": []
+          },
+          {
+            "slot": "brake",
+            "fields": [
+              {
+                "key": "hand",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "reference": "signed-A3",
+      "supersedes": null,
+      "cancellations": []
+    },
+    {
+      "seq": 2,
+      "id": "D4",
+      "type": "proposal",
+      "source": {
+        "format": "quote-lines/1",
+        "id": "Q-12",
+        "revision": "04",
+        "reference_prices_minor": {
+          "RAIL-A": 1500,
+          "RAIL-B": 1500
+        },
+        "documents": [
+          "detail",
+          "total"
+        ],
+        "positions": [
+          {
+            "position": "01",
+            "decision": "accepted",
+            "lines": [
+              {
+                "id": "D1",
+                "document": "detail",
+                "kind": "included",
+                "slot": "left",
+                "part": "RAIL-A",
+                "qty": 1
+              },
+              {
+                "id": "D2",
+                "document": "detail",
+                "kind": "included",
+                "slot": "right",
+                "part": "RAIL-B",
+                "qty": 1
+              },
+              {
+                "id": "D3",
+                "document": "detail",
+                "kind": "included",
+                "slot": "brake",
+                "part": "STOP-1",
+                "attributes": {
+                  "hand": "right"
+                },
+                "qty": 1
+              },
+              {
+                "id": "C1",
+                "kind": "discount",
+                "minor": -1200,
+                "document": "total"
+              }
+            ]
+          },
+          {
+            "position": "02",
+            "decision": "deferred",
+            "lines": []
+          }
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "id": "P3",
+      "type": "candidate",
+      "acceptance": "A3",
+      "engineering": {
+        "id": "RACK",
+        "revision": "E7",
+        "appliesTo": [
+          {
+            "position": "01",
+            "job": "J-41",
+            "serial": "S-7",
+            "plant": "P-1"
+          }
+        ],
+        "documents": [
+          {
+            "id": "drawing",
+            "revision": "E7",
+            "content": "Four clips per rail"
+          }
+        ],
+        "occurrences": [
+          {
+            "id": "O1",
+            "position": "01",
+            "slot": "left",
+            "optionPart": "RAIL-A",
+            "path": [
+              "left",
+              "fastener"
+            ],
+            "material": "CLIP",
+            "unit": "ea",
+            "perUnit": 4
+          },
+          {
+            "id": "O2",
+            "position": "01",
+            "slot": "right",
+            "optionPart": "RAIL-A",
+            "path": [
+              "right",
+              "fastener"
+            ],
+            "material": "CLIP",
+            "unit": "ea",
+            "perUnit": 4
+          }
+        ]
+      },
+      "builds": [
+        {
+          "quote": "Q-12",
+          "revision": "03",
+          "position": "01",
+          "items": [
+            {
+              "slot": "left",
+              "part": "RAIL-A",
+              "qty": 1
+            },
+            {
+              "slot": "right",
+              "part": "RAIL-A",
+              "qty": 1
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "id": "MP-9",
+        "revision": "00",
+        "snapshot": "8d12ea690e1b2267d884a32507fe18e57c10629eee7b3138d108f731aa07aed5",
+        "lines": [
+          {
+            "id": "M1",
+            "material": "CLIP",
+            "unit": "ea",
+            "qty": 8,
+            "sources": [
+              {
+                "occurrence": "O1",
+                "position": "01",
+                "slot": "left",
+                "copy": 1,
+                "job": "J-41",
+                "serial": "S-7",
+                "qty": 4
+              },
+              {
+                "occurrence": "O2",
+                "position": "01",
+                "slot": "right",
+                "copy": 1,
+                "job": "J-41",
+                "serial": "S-7",
+                "qty": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "id": "A4",
+      "type": "accepted",
+      "source": {
+        "format": "quote-lines/1",
+        "id": "Q-12",
+        "revision": "04",
+        "reference_prices_minor": {
+          "RAIL-A": 1500,
+          "RAIL-B": 1500
+        },
+        "documents": [
+          "detail",
+          "total"
+        ],
+        "positions": [
+          {
+            "position": "01",
+            "decision": "accepted",
+            "lines": [
+              {
+                "id": "D1",
+                "document": "detail",
+                "kind": "included",
+                "slot": "left",
+                "part": "RAIL-A",
+                "qty": 1
+              },
+              {
+                "id": "D2",
+                "document": "detail",
+                "kind": "included",
+                "slot": "right",
+                "part": "RAIL-B",
+                "qty": 1
+              },
+              {
+                "id": "D3",
+                "document": "detail",
+                "kind": "included",
+                "slot": "brake",
+                "part": "STOP-1",
+                "attributes": {
+                  "hand": "right"
+                },
+                "qty": 1
+              },
+              {
+                "id": "C1",
+                "kind": "discount",
+                "minor": -1200,
+                "document": "total"
+              }
+            ]
+          },
+          {
+            "position": "02",
+            "decision": "deferred",
+            "lines": []
+          }
+        ]
+      },
+      "scope": [
+        {
+          "position": "01",
+          "job": "J-41",
+          "serial": "S-7",
+          "plant": "P-1"
+        }
+      ],
+      "profile": {
+        "id": "rail-kit",
+        "revision": "1",
+        "slots": [
+          {
+            "slot": "left",
+            "fields": []
+          },
+          {
+            "slot": "right",
+            "fields": []
+          },
+          {
+            "slot": "brake",
+            "fields": [
+              {
+                "key": "hand",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "reference": "signed-A4",
+      "supersedes": "A3",
+      "cancellations": []
+    },
+    {
+      "seq": 5,
+      "id": "P4",
+      "type": "candidate",
+      "acceptance": "A4",
+      "engineering": {
+        "id": "RACK",
+        "revision": "E7",
+        "appliesTo": [
+          {
+            "position": "01",
+            "job": "J-41",
+            "serial": "S-7",
+            "plant": "P-1"
+          }
+        ],
+        "documents": [
+          {
+            "id": "drawing",
+            "revision": "E7",
+            "content": "Four clips per rail"
+          }
+        ],
+        "occurrences": [
+          {
+            "id": "O1",
+            "position": "01",
+            "slot": "left",
+            "optionPart": "RAIL-A",
+            "path": [
+              "left",
+              "fastener"
+            ],
+            "material": "CLIP",
+            "unit": "ea",
+            "perUnit": 4
+          },
+          {
+            "id": "O2",
+            "position": "01",
+            "slot": "right",
+            "optionPart": "RAIL-B",
+            "path": [
+              "right",
+              "fastener"
+            ],
+            "material": "CLIP",
+            "unit": "ea",
+            "perUnit": 4
+          },
+          {
+            "id": "O3",
+            "position": "01",
+            "slot": "brake",
+            "optionPart": "STOP-1",
+            "attributes": {
+              "hand": "right"
+            },
+            "path": [
+              "brake",
+              "module"
+            ],
+            "material": "MODULE",
+            "unit": "ea",
+            "perUnit": 1
+          }
+        ]
+      },
+      "builds": [
+        {
+          "quote": "Q-12",
+          "revision": "04",
+          "position": "01",
+          "items": [
+            {
+              "slot": "left",
+              "part": "RAIL-A",
+              "qty": 1
+            },
+            {
+              "slot": "right",
+              "part": "RAIL-B",
+              "qty": 1
+            },
+            {
+              "slot": "brake",
+              "part": "STOP-1",
+              "attributes": {
+                "hand": "right"
+              },
+              "qty": 1
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "id": "MP-9",
+        "revision": "00",
+        "snapshot": "03d57bdf3da8d7e1a60577385b552789a2b5f0701dd7101e3302b1c78515adbf",
+        "lines": [
+          {
+            "id": "M1",
+            "material": "CLIP",
+            "unit": "ea",
+            "qty": 8,
+            "sources": [
+              {
+                "occurrence": "O1",
+                "position": "01",
+                "slot": "left",
+                "copy": 1,
+                "job": "J-41",
+                "serial": "S-7",
+                "qty": 4
+              },
+              {
+                "occurrence": "O2",
+                "position": "01",
+                "slot": "right",
+                "copy": 1,
+                "job": "J-41",
+                "serial": "S-7",
+                "qty": 4
+              }
+            ]
+          },
+          {
+            "id": "M2",
+            "material": "MODULE",
+            "unit": "ea",
+            "qty": 1,
+            "sources": [
+              {
+                "occurrence": "O3",
+                "position": "01",
+                "slot": "brake",
+                "copy": 1,
+                "job": "J-41",
+                "serial": "S-7",
+                "qty": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "id": "OK7",
+      "type": "approval",
+      "candidate": "P4",
+      "packageId": "7109902d44de059c77c667e194420e1c8d2e2d9abdec2ae0dbe280c97e8ebc38",
+      "reference": "engineering-7",
+      "deviations": []
+    },
+    {
+      "seq": 7,
+      "id": "P5",
+      "type": "candidate",
+      "acceptance": "A4",
+      "engineering": {
+        "id": "RACK",
+        "revision": "E8",
+        "appliesTo": [
+          {
+            "position": "01",
+            "job": "J-41",
+            "serial": "S-7",
+            "plant": "P-1"
+          }
+        ],
+        "documents": [
+          {
+            "id": "drawing",
+            "revision": "E8",
+            "content": "Right-hand brake, 2 left and 6 right clips"
+          }
+        ],
+        "occurrences": [
+          {
+            "id": "O1",
+            "position": "01",
+            "slot": "left",
+            "optionPart": "RAIL-A",
+            "path": [
+              "left",
+              "fastener"
+            ],
+            "material": "CLIP",
+            "unit": "ea",
+            "perUnit": 2
+          },
+          {
+            "id": "O2",
+            "position": "01",
+            "slot": "right",
+            "optionPart": "RAIL-B",
+            "path": [
+              "right",
+              "fastener"
+            ],
+            "material": "CLIP",
+            "unit": "ea",
+            "perUnit": 6
+          },
+          {
+            "id": "O3",
+            "position": "01",
+            "slot": "brake",
+            "optionPart": "STOP-1",
+            "attributes": {
+              "hand": "right"
+            },
+            "path": [
+              "brake",
+              "module"
+            ],
+            "material": "MODULE",
+            "unit": "ea",
+            "perUnit": 1
+          }
+        ]
+      },
+      "builds": [
+        {
+          "quote": "Q-12",
+          "revision": "04",
+          "position": "01",
+          "items": [
+            {
+              "slot": "left",
+              "part": "RAIL-A",
+              "qty": 1
+            },
+            {
+              "slot": "right",
+              "part": "RAIL-B",
+              "qty": 1
+            },
+            {
+              "slot": "brake",
+              "part": "STOP-1",
+              "attributes": {
+                "hand": "right"
+              },
+              "qty": 1
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "id": "MP-9",
+        "revision": "01",
+        "snapshot": "59556b23a9cd7fda029f64ecadf6e1f8cb9a5ebaebc9471beaf7c228ec41a45d",
+        "lines": [
+          {
+            "id": "M1",
+            "material": "CLIP",
+            "unit": "ea",
+            "qty": 8,
+            "sources": [
+              {
+                "occurrence": "O1",
+                "position": "01",
+                "slot": "left",
+                "copy": 1,
+                "job": "J-41",
+                "serial": "S-7",
+                "qty": 2
+              },
+              {
+                "occurrence": "O2",
+                "position": "01",
+                "slot": "right",
+                "copy": 1,
+                "job": "J-41",
+                "serial": "S-7",
+                "qty": 6
+              }
+            ]
+          },
+          {
+            "id": "M2",
+            "material": "MODULE",
+            "unit": "ea",
+            "qty": 1,
+            "sources": [
+              {
+                "occurrence": "O3",
+                "position": "01",
+                "slot": "brake",
+                "copy": 1,
+                "job": "J-41",
+                "serial": "S-7",
+                "qty": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seq": 8,
+      "id": "LATE",
+      "type": "approval",
+      "candidate": "P4",
+      "packageId": "7109902d44de059c77c667e194420e1c8d2e2d9abdec2ae0dbe280c97e8ebc38",
+      "reference": "delayed-7",
+      "deviations": []
+    },
+    {
+      "seq": 9,
+      "id": "OK8",
+      "type": "approval",
+      "candidate": "P5",
+      "packageId": "743a320c1108c39b711e72144e717f4eb98c805a9dea57195b31449c2464afd6",
+      "reference": "engineering-8",
+      "deviations": []
+    },
+    {
+      "seq": 10,
+      "id": "send-rails",
+      "type": "attempt",
+      "candidate": "P5",
+      "packageId": "743a320c1108c39b711e72144e717f4eb98c805a9dea57195b31449c2464afd6",
+      "stage": "rails",
+      "copies": [
+        {
+          "position": "01",
+          "slot": "left",
+          "copy": 1
+        },
+        {
+          "position": "01",
+          "slot": "right",
+          "copy": 1
+        }
+      ],
+      "approval": "OK8"
+    },
+    {
+      "seq": 11,
+      "id": "receive-rails",
+      "type": "receipt",
+      "attempt": "send-rails",
+      "packageId": "743a320c1108c39b711e72144e717f4eb98c805a9dea57195b31449c2464afd6",
+      "allocationId": "f4eed8d34bcb03590dad855f37b82d166186d3bc7c0f47e12e13edb9222fa5df",
+      "outcome": "committed",
+      "reference": "erp-rails"
+    },
+    {
+      "seq": 12,
+      "id": "inspect-rails",
+      "type": "observed",
+      "attempt": "send-rails",
+      "receipt": "erp-rails",
+      "supersedes": null,
+      "reference": "inspection-rails",
+      "items": [
+        {
+          "position": "01",
+          "slot": "left",
+          "copy": 1,
+          "plant": "P-1",
+          "job": "J-41",
+          "serial": "S-7",
+          "part": "RAIL-A",
+          "materials": [
+            {
+              "occurrence": "O1",
+              "material": "CLIP",
+              "unit": "ea",
+              "qty": 2
+            }
+          ]
+        },
+        {
+          "position": "01",
+          "slot": "right",
+          "copy": 1,
+          "plant": "P-1",
+          "job": "J-41",
+          "serial": "S-7",
+          "part": "RAIL-B",
+          "materials": [
+            {
+              "occurrence": "O2",
+              "material": "CLIP",
+              "unit": "ea",
+              "qty": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "id": "send-brake",
+      "type": "attempt",
+      "candidate": "P5",
+      "packageId": "743a320c1108c39b711e72144e717f4eb98c805a9dea57195b31449c2464afd6",
+      "stage": "brake",
+      "copies": [
+        {
+          "position": "01",
+          "slot": "brake",
+          "copy": 1
+        }
+      ],
+      "approval": "OK8"
+    },
+    {
+      "seq": 14,
+      "id": "receive-brake",
+      "type": "receipt",
+      "attempt": "send-brake",
+      "packageId": "743a320c1108c39b711e72144e717f4eb98c805a9dea57195b31449c2464afd6",
+      "allocationId": "3253955ab81030dde9356b34d57dc6147804d846c62207b43bf57b2345d0e8b7",
+      "outcome": "committed",
+      "reference": "erp-brake"
+    },
+    {
+      "seq": 15,
+      "id": "inspect-brake",
+      "type": "observed",
+      "attempt": "send-brake",
+      "receipt": "erp-brake",
+      "supersedes": null,
+      "reference": "inspection-brake",
+      "items": [
+        {
+          "position": "01",
+          "slot": "brake",
+          "copy": 1,
+          "plant": "P-1",
+          "job": "J-41",
+          "serial": "S-7",
+          "part": "STOP-1",
+          "attributes": {
+            "hand": "right"
+          },
+          "materials": [
+            {
+              "occurrence": "O3",
+              "material": "MODULE",
+              "unit": "ea",
+              "qty": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

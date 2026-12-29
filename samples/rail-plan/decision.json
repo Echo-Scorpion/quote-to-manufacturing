@@ -1,0 +1,17 @@
+{
+  "status": "match",
+  "links": 3,
+  "clipTotal": 8,
+  "brake": {
+    "line": "M2",
+    "occurrence": "O3",
+    "slot": "brake",
+    "copy": 1,
+    "part": "STOP-1",
+    "material": "MODULE",
+    "serial": "S-7"
+  },
+  "swapped": "review",
+  "missing": "incomplete",
+  "sameLabelChange": "stale"
+}

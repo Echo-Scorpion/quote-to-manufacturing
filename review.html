@@ -1,0 +1,2004 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Handoff review · Quote to manufacturing</title>
+<style>
+* { box-sizing:border-box }
+:root {
+  font: 16px/1.5 "Segoe UI",system-ui,sans-serif;
+  color:#172d3d; background:#f3f6f7; --ink:#122b3b; --muted:#526776;
+  --rule:#d7e0e5; --blue:#124c82; --teal:#00665b; --wash:#e3f5ef;
+  --amber:#8b410d; --sand:#fff2df; --error:#9b2639;
+  font-variant-numeric:tabular-nums;
+}
+body,h1,h2,h3,p,ul,ol { margin:0 }
+body { min-width:0 }
+h1,h2,h3 { color:var(--ink); line-height:1.2; letter-spacing:-.025em }
+h1 { font-size:clamp(1.65rem,3.6vw,2.35rem);font-weight:660 }
+h2 { font-size:1.22rem;font-weight:650 }
+h3 { font-size:1rem }
+h1+p,h2+p,h3+p,p+p { margin-top:.55rem }
+small,.muted { color:var(--muted) }
+a { color:var(--blue);text-underline-offset:3px }
+button,.button,select { font:inherit; font-weight:600; cursor:pointer }
+button,.button { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; color:var(--ink); background:white; border:1px solid #acbbc6; padding:.6rem 1rem; border-radius:8px; min-height:44px; text-decoration:none }
+button:hover,.button:hover { background:#eef3f8; border-color:#869dab }
+button.primary,.primary { background:var(--ink); color:white; border-color:var(--ink) }
+button.primary:hover,.primary:hover { background:#24475f }
+button:disabled { cursor:default; opacity:.6 }
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible { outline:3px solid #1977b7; outline-offset:3px }
+:focus:not(:focus-visible),[tabindex="-1"]:focus { outline:none }
+header { background:white; border-bottom:1px solid var(--rule) }
+.top,.wrap { width:min(1152px,calc(100% - 4rem)); margin:auto }
+.top,.brand,.row,.actions { display:flex;align-items:center; flex-wrap:wrap; gap:.8rem }
+.top,.row { justify-content:space-between }
+.top { min-height:70px; padding:.75rem 0 }
+.brand { font-weight:700; font-size:1.1rem; letter-spacing:-.025em; gap:.65rem }
+.brand svg { width:34px; height:34px; flex:none }
+.offline { font-size:.86rem; color:var(--muted); display:inline-flex; align-items:center; gap:.45rem }
+.offline::before { content:""; width:7px; height:7px; background:var(--teal); border-radius:50% }
+main { padding:2rem 0 3rem }
+.panel { background:#fff; border-radius:13px; border:1px solid var(--rule); padding:1.4rem; box-shadow:0 2px 2px #112d391f }
+.kicker { font-weight:700; font-size:.73rem; text-transform:uppercase; letter-spacing:.11em; color:var(--teal); margin-bottom:.48rem }
+.stack { display:grid; gap:1rem; min-width:0 }
+.grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem }
+.grid>* { min-width:0 }
+.note { padding:1rem 1.15rem; border-radius:9px; background:#eaf1f7; color:#23486b; line-height:1.45 }
+.review { background:var(--sand); color:var(--amber) }
+.ok { background:var(--wash);color:var(--teal) }
+.bad { background:#fbeaec;color:var(--error) }
+.pill { display:inline-flex;align-items:center; gap:.35rem; border-radius:99px; font-size:.8rem; line-height:1.35; font-weight:650; padding:.32rem .7rem }
+code,.mono,td { font-family:Consolas,"SFMono-Regular",monospace;font-size:.94rem }
+p,h1,h2,h3,td,th,code,.mono,summary,.pill,button { overflow-wrap:anywhere }
+table { width:100%; border-collapse:collapse;text-align:left; font-size:.92rem }
+th { font-size:.76rem; font-weight:600; color:var(--muted); background:#f3f6f7; text-align:left }
+td,th { padding:.6rem .75rem; border-bottom:1px solid #e5ebee; vertical-align:top }
+tr:last-child td { border:0 }
+footer { border-top:1px solid var(--rule); padding:1rem 0; font-size:.85rem; color:var(--muted) }
+[hidden] { display:none!important }
+@media(max-width:730px){
+  .top,.wrap { width:calc(100% - 1.6rem) }
+  .top { min-height:58px;gap:.6rem }
+  .brand { font-size:1rem }
+  .brand svg { width:28px;height:28px }
+  .grid { grid-template-columns:1fr }
+  .panel { padding:1rem }
+  main { padding:1.2rem 0 1.5rem }
+  th,td { padding:.48rem .35rem;font-size:.82rem }
+  .offline { font-size:.77rem }
+  .actions { gap:.5rem }
+  .row { gap:.6rem }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important; animation:none!important } }
+@media print { body { background:#fff } .panel { box-shadow:none;break-inside:avoid } button,.button,.actions { display:none } }
+
+.content { gap:1.25rem; grid-template-columns:minmax(0,1fr) }
+.content > *,.stack > *,details,summary { min-width:0 }
+.toolbar { padding-bottom:1.1rem; border-bottom:1px solid var(--rule) }
+select { color:var(--ink); border:1px solid #acbbc6; border-radius:8px; padding:.55rem .8rem; min-height:44px; min-width:0; max-width:100%; background:white }
+label { display:flex; align-items:center; gap:.85rem; font-size:.95rem; color:var(--muted); font-weight:500; min-width:0 }
+.overview { padding:.65rem 0 .5rem }
+.overview .pill { font-size:.94rem;padding:.35rem .85rem }
+.subhead { margin-top:.6rem; font-size:.95rem }
+.rev { font-size:1.15rem;font-weight:500;color:#465d6e }
+.roles { display:inline-flex; align-items:center; gap:2px; border-radius:10px; background:#e3e9ec; padding:4px }
+.roles button { border:1px solid transparent; border-radius:7px; background:none; font-size:.92rem; color:#435c6e; padding:.4rem .85rem; min-height:38px }
+.roles button[aria-pressed=true] { color:var(--ink); background:white; border-color:#d1dce0; box-shadow:0 1px 3px #29405117 }
+.roles button:hover { color:#00665b; background:#f3fafb }
+.panel { padding:clamp(1.1rem,2.4vw,1.9rem) }
+.panel .panel { border-radius:10px; box-shadow:none; padding:1rem }
+.finding { border-top:1px solid var(--rule); padding-top:1.1rem; gap:.9rem }
+.finding h3 { font-size:1.12rem }
+.eyebrow { font-size:.86rem; color:var(--muted); margin-bottom:.3rem }
+.owner { color:var(--muted); font-size:.9rem; font-weight:550 }
+.pair { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:.85rem }
+.arrow { color:#637a87; font-size:1.25rem }
+.value { background:#f0f5f7; padding:.85rem 1rem; border-radius:8px; color:#253e50; align-self:stretch; min-width:0 }
+.value p { font-size:.85rem; font-weight:500; margin-bottom:.2rem }
+.changed { color:#854311; background:#fff4e5 }
+.value strong { font-size:1.15rem }
+.instruction { display:flex; gap:.8rem; flex-wrap:wrap; padding:.25rem 0 .1rem }
+.instruction strong { color:var(--teal) }
+.evidence { font-size:.88rem }
+.sheet { overflow-x:auto; max-width:100%; min-width:0 }
+td,th { vertical-align:middle }
+td .muted { font-size:.86rem }
+details { background:white; border-radius:.6rem; border:1px solid var(--rule); padding:.85rem 1rem; max-width:100% }
+summary { cursor:pointer; font-weight:550; font-size:.95rem }
+summary::marker { color:var(--muted) }
+summary>.row { display:inline-flex; vertical-align:middle; width:calc(100% - 1.4rem); margin-left:.25rem }
+details[open]>summary { margin-bottom:.75rem }
+pre { padding:.85rem; max-height:24rem; overflow:auto; background:#f3f6f7; font-size:.85rem; line-height:1.45; margin:0; white-space:pre-wrap; overflow-wrap:anywhere }
+.timeline { list-style:none; padding:0 }
+.timeline li { display:grid; align-items:start; gap:.75rem; grid-template-columns:2rem minmax(0,1fr); padding:.3rem 0 }
+.timeline details { border:none; border-bottom:1px solid #e2ecef; border-radius:0; padding:.6rem .3rem }
+.sequence { text-align:center; margin-top:.62rem; padding:.2rem 0; font-size:.84rem; color:var(--muted); background:#f3f6f7; border-radius:50% }
+.problem { color:var(--error); font-size:.88rem }
+.record { border-top:1px solid var(--rule); padding-top:1rem; gap:.6rem }
+.content .stack { grid-template-columns:minmax(0,1fr) }
+@media(max-width:730px){
+  .content { gap:.9rem }
+  .toolbar { padding-bottom:.8rem }
+  .toolbar label { width:100%; gap:.5rem }
+  .toolbar select { flex:1; width:0; padding:.5rem }
+  .toolbar .actions { display:contents }
+  .toolbar button { flex:1 }
+  .roles { width:100% }
+  .roles button { flex:1 1 auto; padding:.4rem .55rem }
+  .overview .actions { gap:.5rem }
+  .overview .rev { font-size:1rem }
+  .value { padding:.7rem }
+  .value strong { font-size:.95rem }
+  .pair { gap:.3rem }
+  .arrow { font-size:1rem }
+  .instruction { gap:.2rem }
+  details,.panel .panel {padding:.72rem}
+  .sheet table,.sheet tbody,.sheet tr { display:block }
+  .sheet thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  .sheet tr { border-top:1px solid var(--rule);padding:.5rem 0 }
+  .sheet td { display:grid; grid-template-columns:34% minmax(0,1fr); align-items:start; gap:.75rem; border:none; padding:.24rem 0 }
+  .sheet td::before { content:attr(data-label); color:var(--muted); font:500 .82rem/1.5 "Segoe UI",system-ui,sans-serif }
+  .sheet td .pill { justify-self:start }
+  .timeline li { grid-template-columns:1.6rem minmax(0,1fr); gap:.45rem }
+  .timeline .row { gap:.3rem }
+  .timeline summary { font-size:.88rem }
+}
+
+</style></head><body>
+<header><div class="top"><div class="brand">
+<svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+<rect x="1" y="1" width="34" height="34" rx="9" fill="#122b3b"/>
+<path stroke="#fff" d="M8 12l10-5 10 5-10 5zM8 18l10 5 10-5"/>
+<path stroke="#70dcc4" d="M8 24l10 5 10-5"/></svg>
+Handoff review
+</div>
+<span class="offline">Local only</span></div></header>
+<main class="wrap"><noscript>Enable JavaScript to use this offline page.</noscript></main>
+<script>
+(() => {
+'use strict';
+const builtinPackets = ["{\n  \"quote\": {\n    \"id\": \"Q-08\",\n    \"revision\": \"03\",\n    \"documents\": [\n      \"Q-08-detail\",\n      \"Q-08-total\"\n    ],\n    \"positions\": [\n      {\n        \"position\": \"01\",\n        \"decision\": \"accepted\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": [\n          {\n            \"slot\": \"brake\",\n            \"part\": \"STOP-1\",\n            \"qty\": 1\n          }\n        ]\n      },\n      {\n        \"position\": \"02\",\n        \"decision\": \"deferred\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": []\n      }\n    ]\n  },\n  \"builds\": [\n    {\n      \"position\": \"01\",\n      \"quote\": \"Q-08\",\n      \"revision\": \"03\",\n      \"items\": [\n        {\n          \"slot\": \"left\",\n          \"part\": \"RAIL-A\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"right\",\n          \"part\": \"RAIL-A\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"hardware\",\n          \"part\": \"0007\",\n          \"qty\": 5\n        }\n      ]\n    }\n  ],\n  \"reference_prices_minor\": {\n    \"RAIL-A\": 1500,\n    \"RAIL-B\": 1500\n  }\n}\n","{\n  \"quote\": {\n    \"id\": \"Q-08\",\n    \"revision\": \"03\",\n    \"documents\": [\n      \"Q-08-detail\",\n      \"Q-08-total\"\n    ],\n    \"positions\": [\n      {\n        \"position\": \"01\",\n        \"decision\": \"accepted\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": [\n          {\n            \"slot\": \"brake\",\n            \"part\": \"STOP-1\",\n            \"qty\": 1\n          }\n        ]\n      },\n      {\n        \"position\": \"02\",\n        \"decision\": \"deferred\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": []\n      }\n    ]\n  },\n  \"builds\": [\n    {\n      \"position\": \"01\",\n      \"quote\": \"Q-08\",\n      \"revision\": \"03\",\n      \"items\": [\n        {\n          \"slot\": \"left\",\n          \"part\": \"RAIL-A\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"right\",\n          \"part\": \"RAIL-B\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"hardware\",\n          \"part\": \"0007\",\n          \"qty\": 5\n        }\n      ]\n    }\n  ]\n}\n","{\n  \"quote\": {\n    \"id\": \"Q-08\",\n    \"revision\": \"03\",\n    \"documents\": [\n      \"Q-08-detail\",\n      \"Q-08-total\"\n    ],\n    \"positions\": [\n      {\n        \"position\": \"01\",\n        \"decision\": \"accepted\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": [\n          {\n            \"slot\": \"brake\",\n            \"part\": \"STOP-1\",\n            \"qty\": 1\n          }\n        ]\n      },\n      {\n        \"position\": \"02\",\n        \"decision\": \"deferred\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": []\n      }\n    ]\n  },\n  \"builds\": [\n    {\n      \"position\": \"01\",\n      \"quote\": \"Q-08\",\n      \"revision\": \"03\",\n      \"items\": [\n        {\n          \"slot\": \"left\",\n          \"part\": \"RAIL-A\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"right\",\n          \"part\": \"RAIL-B\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"hardware\",\n          \"part\": \"0007\",\n          \"qty\": 5\n        },\n        {\n          \"slot\": \"brake\",\n          \"part\": \"STOP-1\",\n          \"qty\": 1\n        }\n      ]\n    }\n  ]\n}\n","{\n  \"quote\": {\n    \"id\": \"Q-08\",\n    \"revision\": \"03\",\n    \"documents\": [\n      \"Q-08-detail\",\n      \"Q-08-total\"\n    ],\n    \"positions\": [\n      {\n        \"position\": \"01\",\n        \"decision\": \"accepted\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": [\n          {\n            \"slot\": \"brake\",\n            \"part\": \"STOP-1\",\n            \"qty\": 1\n          }\n        ]\n      },\n      {\n        \"position\": \"02\",\n        \"decision\": \"deferred\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": []\n      }\n    ]\n  },\n  \"builds\": [\n    {\n      \"position\": \"01\",\n      \"quote\": \"Q-08\",\n      \"revision\": \"02\",\n      \"items\": []\n    }\n  ]\n}\n","{\n  \"quote\": {\n    \"id\": \"Q-08\",\n    \"revision\": \"03\",\n    \"documents\": [\n      \"Q-08-detail\",\n      \"Q-08-total\"\n    ],\n    \"positions\": [\n      {\n        \"position\": \"01\",\n        \"decision\": \"accepted\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": [\n          {\n            \"slot\": \"brake\",\n            \"part\": \"STOP-1\",\n            \"qty\": 1\n          }\n        ]\n      },\n      {\n        \"position\": \"02\",\n        \"decision\": \"deferred\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": []\n      }\n    ]\n  },\n  \"builds\": [\n    {\n      \"position\": \"01\",\n      \"quote\": \"Q-08\",\n      \"revision\": \"03\",\n      \"items\": [\n        {\n          \"slot\": \"left\",\n          \"part\": \"RAIL-A\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"right\",\n          \"part\": \"RAIL-B\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"hardware\",\n          \"part\": \"0007\",\n          \"qty\": 5\n        }\n      ]\n    },\n    {\n      \"position\": \"01\",\n      \"quote\": \"Q-08\",\n      \"revision\": \"03\",\n      \"items\": [\n        {\n          \"slot\": \"left\",\n          \"part\": \"RAIL-A\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"right\",\n          \"part\": \"RAIL-B\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"hardware\",\n          \"part\": \"0007\",\n          \"qty\": 5\n        }\n      ]\n    }\n  ]\n}\n","{\n  \"quote\": {\n    \"id\": \"Q-08\",\n    \"revision\": \"03\",\n    \"documents\": [\n      \"Q-08-detail\",\n      \"Q-08-total\"\n    ],\n    \"positions\": [\n      {\n        \"position\": \"01\",\n        \"decision\": \"accepted\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": [\n          {\n            \"slot\": \"brake\",\n            \"part\": \"STOP-1\",\n            \"qty\": 1\n          }\n        ]\n      },\n      {\n        \"position\": \"02\",\n        \"decision\": \"deferred\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": []\n      }\n    ]\n  },\n  \"builds\": [\n    {\n      \"position\": \"02\",\n      \"quote\": \"Q-08\",\n      \"revision\": \"03\",\n      \"items\": [\n        {\n          \"slot\": \"left\",\n          \"part\": \"RAIL-A\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"right\",\n          \"part\": \"RAIL-B\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"hardware\",\n          \"part\": \"0007\",\n          \"qty\": 5\n        }\n      ]\n    }\n  ]\n}\n","{\n  \"quote\": {\n    \"id\": \"Q-08\",\n    \"revision\": \"03\",\n    \"documents\": [\n      \"Q-08-detail\",\n      \"Q-08-total\"\n    ],\n    \"positions\": [\n      {\n        \"position\": \"01\",\n        \"decision\": \"accepted\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": [\n          {\n            \"slot\": \"brake\",\n            \"part\": \"STOP-1\",\n            \"qty\": 1\n          }\n        ]\n      },\n      {\n        \"position\": \"02\",\n        \"decision\": \"deferred\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": []\n      }\n    ]\n  },\n  \"builds\": [\n    {\n      \"position\": \"01\",\n      \"quote\": \"Q-08\",\n      \"revision\": \"03\",\n      \"items\": [\n        {\n          \"slot\": \"right\",\n          \"part\": \"RAIL-B\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"hardware\",\n          \"part\": \"0007\",\n          \"qty\": 4\n        },\n        {\n          \"slot\": \"stop\",\n          \"part\": \"STOP-2\",\n          \"qty\": 1\n        }\n      ]\n    }\n  ]\n}\n","{\n  \"quote\": {\n    \"id\": \"Q-08\",\n    \"revision\": \"03\",\n    \"documents\": [\n      \"Q-08-detail\",\n      \"Q-08-total\"\n    ],\n    \"positions\": [\n      {\n        \"position\": \"01\",\n        \"decision\": \"accepted\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": [\n          {\n            \"slot\": \"brake\",\n            \"part\": \"STOP-1\",\n            \"qty\": 1\n          }\n        ]\n      },\n      {\n        \"position\": \"02\",\n        \"decision\": \"accepted\",\n        \"included\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"hardware\",\n            \"part\": \"0007\",\n            \"qty\": 5\n          }\n        ],\n        \"offered\": []\n      }\n    ]\n  },\n  \"builds\": [\n    {\n      \"position\": \"01\",\n      \"quote\": \"Q-08\",\n      \"revision\": \"03\",\n      \"items\": [\n        {\n          \"slot\": \"left\",\n          \"part\": \"RAIL-A\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"right\",\n          \"part\": \"RAIL-B\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"hardware\",\n          \"part\": \"0007\",\n          \"qty\": 5\n        }\n      ]\n    },\n    {\n      \"position\": \"02\",\n      \"quote\": \"Q-08\",\n      \"revision\": \"03\",\n      \"items\": [\n        {\n          \"slot\": \"hardware\",\n          \"part\": \"0007\",\n          \"qty\": 5\n        },\n        {\n          \"slot\": \"right\",\n          \"part\": \"RAIL-B\",\n          \"qty\": 1\n        },\n        {\n          \"slot\": \"left\",\n          \"part\": \"RAIL-A\",\n          \"qty\": 1\n        }\n      ]\n    }\n  ]\n}\n","{\n  \"source\": {\n    \"format\": \"dealer-book/1\",\n    \"number\": \"CAB-08\",\n    \"version\": \"04\",\n    \"refs\": [\n      \"options\",\n      \"summary\"\n    ],\n    \"entries\": [\n      {\n        \"key\": \"01\",\n        \"won\": true,\n        \"selections\": [\n          {\n            \"line\": \"L1\",\n            \"ref\": \"options\",\n            \"bay\": \"door\",\n            \"sku\": \"PANEL\",\n            \"units\": 1,\n            \"chosen\": true,\n            \"measurements\": {\n              \"width\": {\n                \"unit\": \"cm\",\n                \"value\": \"62\"\n              },\n              \"finish\": \"oak\"\n            }\n          }\n        ]\n      }\n    ]\n  },\n  \"builds\": [\n    {\n      \"quote\": \"CAB-08\",\n      \"revision\": \"04\",\n      \"position\": \"01\",\n      \"items\": [\n        {\n          \"slot\": \"door\",\n          \"part\": \"PANEL\",\n          \"qty\": 1,\n          \"attributes\": {\n            \"width\": {\n              \"unit\": \"mm\",\n              \"value\": \"620\"\n            },\n            \"finish\": \"oak\"\n          }\n        }\n      ]\n    }\n  ],\n  \"profile\": {\n    \"id\": \"cabinet\",\n    \"revision\": \"1\",\n    \"slots\": [\n      {\n        \"slot\": \"door\",\n        \"fields\": [\n          {\n            \"key\": \"width\",\n            \"type\": \"measure\",\n            \"unit\": \"mm\",\n            \"factors\": {\n              \"mm\": \"1\",\n              \"cm\": \"10\",\n              \"m\": \"1000\",\n              \"in\": \"25.4\"\n            }\n          },\n          {\n            \"key\": \"finish\",\n            \"type\": \"text\"\n          }\n        ]\n      }\n    ]\n  }\n}\n","{\n  \"snapshot\": {\n    \"source\": {\n      \"format\": \"quote-lines/1\",\n      \"id\": \"Q-12\",\n      \"revision\": \"04\",\n      \"reference_prices_minor\": {\n        \"RAIL-A\": 1500,\n        \"RAIL-B\": 1500\n      },\n      \"documents\": [\n        \"detail\",\n        \"total\"\n      ],\n      \"positions\": [\n        {\n          \"position\": \"01\",\n          \"decision\": \"accepted\",\n          \"lines\": [\n            {\n              \"id\": \"D1\",\n              \"document\": \"detail\",\n              \"kind\": \"included\",\n              \"slot\": \"left\",\n              \"part\": \"RAIL-A\",\n              \"qty\": 1\n            },\n            {\n              \"id\": \"D2\",\n              \"document\": \"detail\",\n              \"kind\": \"included\",\n              \"slot\": \"right\",\n              \"part\": \"RAIL-B\",\n              \"qty\": 1\n            },\n            {\n              \"id\": \"D3\",\n              \"document\": \"detail\",\n              \"kind\": \"included\",\n              \"slot\": \"brake\",\n              \"part\": \"STOP-1\",\n              \"attributes\": { \"hand\": \"right\" },\n              \"qty\": 1\n            },\n            {\n              \"id\": \"C1\",\n              \"kind\": \"discount\",\n              \"minor\": -1200,\n              \"document\": \"total\"\n            }\n          ]\n        },\n        {\n          \"position\": \"02\",\n          \"decision\": \"deferred\",\n          \"lines\": []\n        }\n      ]\n    },\n    \"profile\": {\n      \"id\": \"rail-kit\",\n      \"revision\": \"1\",\n      \"slots\": [\n        {\n          \"slot\": \"left\",\n          \"fields\": []\n        },\n        {\n          \"slot\": \"right\",\n          \"fields\": []\n        },\n        {\n          \"slot\": \"brake\",\n          \"fields\": [{ \"key\": \"hand\", \"type\": \"text\" }]\n        }\n      ]\n    },\n    \"builds\": [\n      {\n        \"quote\": \"Q-12\",\n        \"revision\": \"04\",\n        \"position\": \"01\",\n        \"items\": [\n          {\n            \"slot\": \"left\",\n            \"part\": \"RAIL-A\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"right\",\n            \"part\": \"RAIL-B\",\n            \"qty\": 1\n          },\n          {\n            \"slot\": \"brake\",\n            \"part\": \"STOP-1\",\n            \"attributes\": { \"hand\": \"right\" },\n            \"qty\": 1\n          }\n        ]\n      }\n    ],\n    \"scope\": [\n      {\n        \"position\": \"01\",\n        \"job\": \"J-41\",\n        \"serial\": \"S-7\",\n        \"plant\": \"P-1\"\n      }\n    ],\n    \"engineering\": {\n      \"id\": \"RACK\",\n      \"revision\": \"E8\",\n      \"appliesTo\": [\n        {\n          \"position\": \"01\",\n          \"job\": \"J-41\",\n          \"serial\": \"S-7\",\n          \"plant\": \"P-1\"\n        }\n      ],\n      \"documents\": [\n        {\n          \"id\": \"drawing\",\n          \"revision\": \"E8\",\n          \"content\": \"Right-hand brake, 2 left and 6 right clips\"\n        }\n      ],\n      \"occurrences\": [\n        {\n          \"id\": \"O1\",\n          \"position\": \"01\",\n          \"slot\": \"left\",\n          \"optionPart\": \"RAIL-A\",\n          \"path\": [\n            \"left\",\n            \"fastener\"\n          ],\n          \"material\": \"CLIP\",\n          \"unit\": \"ea\",\n          \"perUnit\": 2\n        },\n        {\n          \"id\": \"O2\",\n          \"position\": \"01\",\n          \"slot\": \"right\",\n          \"optionPart\": \"RAIL-B\",\n          \"path\": [\n            \"right\",\n            \"fastener\"\n          ],\n          \"material\": \"CLIP\",\n          \"unit\": \"ea\",\n          \"perUnit\": 6\n        },\n        {\n          \"id\": \"O3\",\n          \"position\": \"01\",\n          \"slot\": \"brake\",\n          \"optionPart\": \"STOP-1\",\n          \"attributes\": { \"hand\": \"right\" },\n          \"path\": [\n            \"brake\",\n            \"module\"\n          ],\n          \"material\": \"MODULE\",\n          \"unit\": \"ea\",\n          \"perUnit\": 1\n        }\n      ]\n    }\n  },\n  \"plan\": {\n    \"id\": \"MP-9\",\n    \"revision\": \"01\",\n    \"snapshot\": \"25b1f643f6d179d0a4ec42ce5eac7085cf50931addb30417a4bffd5b815b5564\",\n    \"lines\": [\n      {\n        \"id\": \"M1\",\n        \"material\": \"CLIP\",\n        \"unit\": \"ea\",\n        \"qty\": 8,\n        \"sources\": [\n          {\n            \"occurrence\": \"O1\",\n            \"position\": \"01\",\n            \"slot\": \"left\",\n            \"copy\": 1,\n            \"job\": \"J-41\",\n            \"serial\": \"S-7\",\n            \"qty\": 2\n          },\n          {\n            \"occurrence\": \"O2\",\n            \"position\": \"01\",\n            \"slot\": \"right\",\n            \"copy\": 1,\n            \"job\": \"J-41\",\n            \"serial\": \"S-7\",\n            \"qty\": 6\n          }\n        ]\n      },\n      {\n        \"id\": \"M2\",\n        \"material\": \"MODULE\",\n        \"unit\": \"ea\",\n        \"qty\": 1,\n        \"sources\": [\n          {\n            \"occurrence\": \"O3\",\n            \"position\": \"01\",\n            \"slot\": \"brake\",\n            \"copy\": 1,\n            \"job\": \"J-41\",\n            \"serial\": \"S-7\",\n            \"qty\": 1\n          }\n        ]\n      }\n    ]\n  }\n}\n","{\n  \"format\": \"handoff/1\",\n  \"events\": [\n    {\n      \"seq\": 1,\n      \"id\": \"A3\",\n      \"type\": \"accepted\",\n      \"source\": {\n        \"format\": \"quote-lines/1\",\n        \"id\": \"Q-12\",\n        \"revision\": \"03\",\n        \"reference_prices_minor\": {\n          \"RAIL-A\": 1500,\n          \"RAIL-B\": 1500\n        },\n        \"documents\": [\n          \"detail\",\n          \"total\"\n        ],\n        \"positions\": [\n          {\n            \"position\": \"01\",\n            \"decision\": \"accepted\",\n            \"lines\": [\n              {\n                \"id\": \"D1\",\n                \"document\": \"detail\",\n                \"kind\": \"included\",\n                \"slot\": \"left\",\n                \"part\": \"RAIL-A\",\n                \"qty\": 1\n              },\n              {\n                \"id\": \"D2\",\n                \"document\": \"detail\",\n                \"kind\": \"included\",\n                \"slot\": \"right\",\n                \"part\": \"RAIL-B\",\n                \"qty\": 1\n              },\n              {\n                \"id\": \"D3\",\n                \"document\": \"detail\",\n                \"kind\": \"offered\",\n                \"slot\": \"brake\",\n                \"part\": \"STOP-1\",\n                \"attributes\": {\n                  \"hand\": \"right\"\n                },\n                \"qty\": 1\n              },\n              {\n                \"id\": \"C1\",\n                \"kind\": \"discount\",\n                \"minor\": -1200,\n                \"document\": \"total\"\n              }\n            ]\n          },\n          {\n            \"position\": \"02\",\n            \"decision\": \"deferred\",\n            \"lines\": []\n          }\n        ]\n      },\n      \"scope\": [\n        {\n          \"position\": \"01\",\n          \"job\": \"J-41\",\n          \"serial\": \"S-7\",\n          \"plant\": \"P-1\"\n        }\n      ],\n      \"profile\": {\n        \"id\": \"rail-kit\",\n        \"revision\": \"1\",\n        \"slots\": [\n          {\n            \"slot\": \"left\",\n            \"fields\": []\n          },\n          {\n            \"slot\": \"right\",\n            \"fields\": []\n          },\n          {\n            \"slot\": \"brake\",\n            \"fields\": [\n              {\n                \"key\": \"hand\",\n                \"type\": \"text\"\n              }\n            ]\n          }\n        ]\n      },\n      \"reference\": \"signed-A3\",\n      \"supersedes\": null,\n      \"cancellations\": []\n    },\n    {\n      \"seq\": 2,\n      \"id\": \"D4\",\n      \"type\": \"proposal\",\n      \"source\": {\n        \"format\": \"quote-lines/1\",\n        \"id\": \"Q-12\",\n        \"revision\": \"04\",\n        \"reference_prices_minor\": {\n          \"RAIL-A\": 1500,\n          \"RAIL-B\": 1500\n        },\n        \"documents\": [\n          \"detail\",\n          \"total\"\n        ],\n        \"positions\": [\n          {\n            \"position\": \"01\",\n            \"decision\": \"accepted\",\n            \"lines\": [\n              {\n                \"id\": \"D1\",\n                \"document\": \"detail\",\n                \"kind\": \"included\",\n                \"slot\": \"left\",\n                \"part\": \"RAIL-A\",\n                \"qty\": 1\n              },\n              {\n                \"id\": \"D2\",\n                \"document\": \"detail\",\n                \"kind\": \"included\",\n                \"slot\": \"right\",\n                \"part\": \"RAIL-B\",\n                \"qty\": 1\n              },\n              {\n                \"id\": \"D3\",\n                \"document\": \"detail\",\n                \"kind\": \"included\",\n                \"slot\": \"brake\",\n                \"part\": \"STOP-1\",\n                \"attributes\": {\n                  \"hand\": \"right\"\n                },\n                \"qty\": 1\n              },\n              {\n                \"id\": \"C1\",\n                \"kind\": \"discount\",\n                \"minor\": -1200,\n                \"document\": \"total\"\n              }\n            ]\n          },\n          {\n            \"position\": \"02\",\n            \"decision\": \"deferred\",\n            \"lines\": []\n          }\n        ]\n      }\n    },\n    {\n      \"seq\": 3,\n      \"id\": \"P3\",\n      \"type\": \"candidate\",\n      \"acceptance\": \"A3\",\n      \"engineering\": {\n        \"id\": \"RACK\",\n        \"revision\": \"E7\",\n        \"appliesTo\": [\n          {\n            \"position\": \"01\",\n            \"job\": \"J-41\",\n            \"serial\": \"S-7\",\n            \"plant\": \"P-1\"\n          }\n        ],\n        \"documents\": [\n          {\n            \"id\": \"drawing\",\n            \"revision\": \"E7\",\n            \"content\": \"Four clips per rail\"\n          }\n        ],\n        \"occurrences\": [\n          {\n            \"id\": \"O1\",\n            \"position\": \"01\",\n            \"slot\": \"left\",\n            \"optionPart\": \"RAIL-A\",\n            \"path\": [\n              \"left\",\n              \"fastener\"\n            ],\n            \"material\": \"CLIP\",\n            \"unit\": \"ea\",\n            \"perUnit\": 4\n          },\n          {\n            \"id\": \"O2\",\n            \"position\": \"01\",\n            \"slot\": \"right\",\n            \"optionPart\": \"RAIL-A\",\n            \"path\": [\n              \"right\",\n              \"fastener\"\n            ],\n            \"material\": \"CLIP\",\n            \"unit\": \"ea\",\n            \"perUnit\": 4\n          }\n        ]\n      },\n      \"builds\": [\n        {\n          \"quote\": \"Q-12\",\n          \"revision\": \"03\",\n          \"position\": \"01\",\n          \"items\": [\n            {\n              \"slot\": \"left\",\n              \"part\": \"RAIL-A\",\n              \"qty\": 1\n            },\n            {\n              \"slot\": \"right\",\n              \"part\": \"RAIL-A\",\n              \"qty\": 1\n            }\n          ]\n        }\n      ],\n      \"plan\": {\n        \"id\": \"MP-9\",\n        \"revision\": \"00\",\n        \"snapshot\": \"8d12ea690e1b2267d884a32507fe18e57c10629eee7b3138d108f731aa07aed5\",\n        \"lines\": [\n          {\n            \"id\": \"M1\",\n            \"material\": \"CLIP\",\n            \"unit\": \"ea\",\n            \"qty\": 8,\n            \"sources\": [\n              {\n                \"occurrence\": \"O1\",\n                \"position\": \"01\",\n                \"slot\": \"left\",\n                \"copy\": 1,\n                \"job\": \"J-41\",\n                \"serial\": \"S-7\",\n                \"qty\": 4\n              },\n              {\n                \"occurrence\": \"O2\",\n                \"position\": \"01\",\n                \"slot\": \"right\",\n                \"copy\": 1,\n                \"job\": \"J-41\",\n                \"serial\": \"S-7\",\n                \"qty\": 4\n              }\n            ]\n          }\n        ]\n      }\n    },\n    {\n      \"seq\": 4,\n      \"id\": \"A4\",\n      \"type\": \"accepted\",\n      \"source\": {\n        \"format\": \"quote-lines/1\",\n        \"id\": \"Q-12\",\n        \"revision\": \"04\",\n        \"reference_prices_minor\": {\n          \"RAIL-A\": 1500,\n          \"RAIL-B\": 1500\n        },\n        \"documents\": [\n          \"detail\",\n          \"total\"\n        ],\n        \"positions\": [\n          {\n            \"position\": \"01\",\n            \"decision\": \"accepted\",\n            \"lines\": [\n              {\n                \"id\": \"D1\",\n                \"document\": \"detail\",\n                \"kind\": \"included\",\n                \"slot\": \"left\",\n                \"part\": \"RAIL-A\",\n                \"qty\": 1\n              },\n              {\n                \"id\": \"D2\",\n                \"document\": \"detail\",\n                \"kind\": \"included\",\n                \"slot\": \"right\",\n                \"part\": \"RAIL-B\",\n                \"qty\": 1\n              },\n              {\n                \"id\": \"D3\",\n                \"document\": \"detail\",\n                \"kind\": \"included\",\n                \"slot\": \"brake\",\n                \"part\": \"STOP-1\",\n                \"attributes\": {\n                  \"hand\": \"right\"\n                },\n                \"qty\": 1\n              },\n              {\n                \"id\": \"C1\",\n                \"kind\": \"discount\",\n                \"minor\": -1200,\n                \"document\": \"total\"\n              }\n            ]\n          },\n          {\n            \"position\": \"02\",\n            \"decision\": \"deferred\",\n            \"lines\": []\n          }\n        ]\n      },\n      \"scope\": [\n        {\n          \"position\": \"01\",\n          \"job\": \"J-41\",\n          \"serial\": \"S-7\",\n          \"plant\": \"P-1\"\n        }\n      ],\n      \"profile\": {\n        \"id\": \"rail-kit\",\n        \"revision\": \"1\",\n        \"slots\": [\n          {\n            \"slot\": \"left\",\n            \"fields\": []\n          },\n          {\n            \"slot\": \"right\",\n            \"fields\": []\n          },\n          {\n            \"slot\": \"brake\",\n            \"fields\": [\n              {\n                \"key\": \"hand\",\n                \"type\": \"text\"\n              }\n            ]\n          }\n        ]\n      },\n      \"reference\": \"signed-A4\",\n      \"supersedes\": \"A3\",\n      \"cancellations\": []\n    },\n    {\n      \"seq\": 5,\n      \"id\": \"P4\",\n      \"type\": \"candidate\",\n      \"acceptance\": \"A4\",\n      \"engineering\": {\n        \"id\": \"RACK\",\n        \"revision\": \"E7\",\n        \"appliesTo\": [\n          {\n            \"position\": \"01\",\n            \"job\": \"J-41\",\n            \"serial\": \"S-7\",\n            \"plant\": \"P-1\"\n          }\n        ],\n        \"documents\": [\n          {\n            \"id\": \"drawing\",\n            \"revision\": \"E7\",\n            \"content\": \"Four clips per rail\"\n          }\n        ],\n        \"occurrences\": [\n          {\n            \"id\": \"O1\",\n            \"position\": \"01\",\n            \"slot\": \"left\",\n            \"optionPart\": \"RAIL-A\",\n            \"path\": [\n              \"left\",\n              \"fastener\"\n            ],\n            \"material\": \"CLIP\",\n            \"unit\": \"ea\",\n            \"perUnit\": 4\n          },\n          {\n            \"id\": \"O2\",\n            \"position\": \"01\",\n            \"slot\": \"right\",\n            \"optionPart\": \"RAIL-B\",\n            \"path\": [\n              \"right\",\n              \"fastener\"\n            ],\n            \"material\": \"CLIP\",\n            \"unit\": \"ea\",\n            \"perUnit\": 4\n          },\n          {\n            \"id\": \"O3\",\n            \"position\": \"01\",\n            \"slot\": \"brake\",\n            \"optionPart\": \"STOP-1\",\n            \"attributes\": {\n              \"hand\": \"right\"\n            },\n            \"path\": [\n              \"brake\",\n              \"module\"\n            ],\n            \"material\": \"MODULE\",\n            \"unit\": \"ea\",\n            \"perUnit\": 1\n          }\n        ]\n      },\n      \"builds\": [\n        {\n          \"quote\": \"Q-12\",\n          \"revision\": \"04\",\n          \"position\": \"01\",\n          \"items\": [\n            {\n              \"slot\": \"left\",\n              \"part\": \"RAIL-A\",\n              \"qty\": 1\n            },\n            {\n              \"slot\": \"right\",\n              \"part\": \"RAIL-B\",\n              \"qty\": 1\n            },\n            {\n              \"slot\": \"brake\",\n              \"part\": \"STOP-1\",\n              \"attributes\": {\n                \"hand\": \"right\"\n              },\n              \"qty\": 1\n            }\n          ]\n        }\n      ],\n      \"plan\": {\n        \"id\": \"MP-9\",\n        \"revision\": \"00\",\n        \"snapshot\": \"03d57bdf3da8d7e1a60577385b552789a2b5f0701dd7101e3302b1c78515adbf\",\n        \"lines\": [\n          {\n            \"id\": \"M1\",\n            \"material\": \"CLIP\",\n            \"unit\": \"ea\",\n            \"qty\": 8,\n            \"sources\": [\n              {\n                \"occurrence\": \"O1\",\n                \"position\": \"01\",\n                \"slot\": \"left\",\n                \"copy\": 1,\n                \"job\": \"J-41\",\n                \"serial\": \"S-7\",\n                \"qty\": 4\n              },\n              {\n                \"occurrence\": \"O2\",\n                \"position\": \"01\",\n                \"slot\": \"right\",\n                \"copy\": 1,\n                \"job\": \"J-41\",\n                \"serial\": \"S-7\",\n                \"qty\": 4\n              }\n            ]\n          },\n          {\n            \"id\": \"M2\",\n            \"material\": \"MODULE\",\n            \"unit\": \"ea\",\n            \"qty\": 1,\n            \"sources\": [\n              {\n                \"occurrence\": \"O3\",\n                \"position\": \"01\",\n                \"slot\": \"brake\",\n                \"copy\": 1,\n                \"job\": \"J-41\",\n                \"serial\": \"S-7\",\n                \"qty\": 1\n              }\n            ]\n          }\n        ]\n      }\n    },\n    {\n      \"seq\": 6,\n      \"id\": \"OK7\",\n      \"type\": \"approval\",\n      \"candidate\": \"P4\",\n      \"packageId\": \"7109902d44de059c77c667e194420e1c8d2e2d9abdec2ae0dbe280c97e8ebc38\",\n      \"reference\": \"engineering-7\",\n      \"deviations\": []\n    },\n    {\n      \"seq\": 7,\n      \"id\": \"P5\",\n      \"type\": \"candidate\",\n      \"acceptance\": \"A4\",\n      \"engineering\": {\n        \"id\": \"RACK\",\n        \"revision\": \"E8\",\n        \"appliesTo\": [\n          {\n            \"position\": \"01\",\n            \"job\": \"J-41\",\n            \"serial\": \"S-7\",\n            \"plant\": \"P-1\"\n          }\n        ],\n        \"documents\": [\n          {\n            \"id\": \"drawing\",\n            \"revision\": \"E8\",\n            \"content\": \"Right-hand brake, 2 left and 6 right clips\"\n          }\n        ],\n        \"occurrences\": [\n          {\n            \"id\": \"O1\",\n            \"position\": \"01\",\n            \"slot\": \"left\",\n            \"optionPart\": \"RAIL-A\",\n            \"path\": [\n              \"left\",\n              \"fastener\"\n            ],\n            \"material\": \"CLIP\",\n            \"unit\": \"ea\",\n            \"perUnit\": 2\n          },\n          {\n            \"id\": \"O2\",\n            \"position\": \"01\",\n            \"slot\": \"right\",\n            \"optionPart\": \"RAIL-B\",\n            \"path\": [\n              \"right\",\n              \"fastener\"\n            ],\n            \"material\": \"CLIP\",\n            \"unit\": \"ea\",\n            \"perUnit\": 6\n          },\n          {\n            \"id\": \"O3\",\n            \"position\": \"01\",\n            \"slot\": \"brake\",\n            \"optionPart\": \"STOP-1\",\n            \"attributes\": {\n              \"hand\": \"right\"\n            },\n            \"path\": [\n              \"brake\",\n              \"module\"\n            ],\n            \"material\": \"MODULE\",\n            \"unit\": \"ea\",\n            \"perUnit\": 1\n          }\n        ]\n      },\n      \"builds\": [\n        {\n          \"quote\": \"Q-12\",\n          \"revision\": \"04\",\n          \"position\": \"01\",\n          \"items\": [\n            {\n              \"slot\": \"left\",\n              \"part\": \"RAIL-A\",\n              \"qty\": 1\n            },\n            {\n              \"slot\": \"right\",\n              \"part\": \"RAIL-B\",\n              \"qty\": 1\n            },\n            {\n              \"slot\": \"brake\",\n              \"part\": \"STOP-1\",\n              \"attributes\": {\n                \"hand\": \"right\"\n              },\n              \"qty\": 1\n            }\n          ]\n        }\n      ],\n      \"plan\": {\n        \"id\": \"MP-9\",\n        \"revision\": \"01\",\n        \"snapshot\": \"59556b23a9cd7fda029f64ecadf6e1f8cb9a5ebaebc9471beaf7c228ec41a45d\",\n        \"lines\": [\n          {\n            \"id\": \"M1\",\n            \"material\": \"CLIP\",\n            \"unit\": \"ea\",\n            \"qty\": 8,\n            \"sources\": [\n              {\n                \"occurrence\": \"O1\",\n                \"position\": \"01\",\n                \"slot\": \"left\",\n                \"copy\": 1,\n                \"job\": \"J-41\",\n                \"serial\": \"S-7\",\n                \"qty\": 2\n              },\n              {\n                \"occurrence\": \"O2\",\n                \"position\": \"01\",\n                \"slot\": \"right\",\n                \"copy\": 1,\n                \"job\": \"J-41\",\n                \"serial\": \"S-7\",\n                \"qty\": 6\n              }\n            ]\n          },\n          {\n            \"id\": \"M2\",\n            \"material\": \"MODULE\",\n            \"unit\": \"ea\",\n            \"qty\": 1,\n            \"sources\": [\n              {\n                \"occurrence\": \"O3\",\n                \"position\": \"01\",\n                \"slot\": \"brake\",\n                \"copy\": 1,\n                \"job\": \"J-41\",\n                \"serial\": \"S-7\",\n                \"qty\": 1\n              }\n            ]\n          }\n        ]\n      }\n    },\n    {\n      \"seq\": 8,\n      \"id\": \"LATE\",\n      \"type\": \"approval\",\n      \"candidate\": \"P4\",\n      \"packageId\": \"7109902d44de059c77c667e194420e1c8d2e2d9abdec2ae0dbe280c97e8ebc38\",\n      \"reference\": \"delayed-7\",\n      \"deviations\": []\n    },\n    {\n      \"seq\": 9,\n      \"id\": \"OK8\",\n      \"type\": \"approval\",\n      \"candidate\": \"P5\",\n      \"packageId\": \"743a320c1108c39b711e72144e717f4eb98c805a9dea57195b31449c2464afd6\",\n      \"reference\": \"engineering-8\",\n      \"deviations\": []\n    },\n    {\n      \"seq\": 10,\n      \"id\": \"send-rails\",\n      \"type\": \"attempt\",\n      \"candidate\": \"P5\",\n      \"packageId\": \"743a320c1108c39b711e72144e717f4eb98c805a9dea57195b31449c2464afd6\",\n      \"stage\": \"rails\",\n      \"copies\": [\n        {\n          \"position\": \"01\",\n          \"slot\": \"left\",\n          \"copy\": 1\n        },\n        {\n          \"position\": \"01\",\n          \"slot\": \"right\",\n          \"copy\": 1\n        }\n      ],\n      \"approval\": \"OK8\"\n    },\n    {\n      \"seq\": 11,\n      \"id\": \"receive-rails\",\n      \"type\": \"receipt\",\n      \"attempt\": \"send-rails\",\n      \"packageId\": \"743a320c1108c39b711e72144e717f4eb98c805a9dea57195b31449c2464afd6\",\n      \"allocationId\": \"f4eed8d34bcb03590dad855f37b82d166186d3bc7c0f47e12e13edb9222fa5df\",\n      \"outcome\": \"committed\",\n      \"reference\": \"erp-rails\"\n    },\n    {\n      \"seq\": 12,\n      \"id\": \"inspect-rails\",\n      \"type\": \"observed\",\n      \"attempt\": \"send-rails\",\n      \"receipt\": \"erp-rails\",\n      \"supersedes\": null,\n      \"reference\": \"inspection-rails\",\n      \"items\": [\n        {\n          \"position\": \"01\",\n          \"slot\": \"left\",\n          \"copy\": 1,\n          \"plant\": \"P-1\",\n          \"job\": \"J-41\",\n          \"serial\": \"S-7\",\n          \"part\": \"RAIL-A\",\n          \"materials\": [\n            {\n              \"occurrence\": \"O1\",\n              \"material\": \"CLIP\",\n              \"unit\": \"ea\",\n              \"qty\": 2\n            }\n          ]\n        },\n        {\n          \"position\": \"01\",\n          \"slot\": \"right\",\n          \"copy\": 1,\n          \"plant\": \"P-1\",\n          \"job\": \"J-41\",\n          \"serial\": \"S-7\",\n          \"part\": \"RAIL-B\",\n          \"materials\": [\n            {\n              \"occurrence\": \"O2\",\n              \"material\": \"CLIP\",\n              \"unit\": \"ea\",\n              \"qty\": 6\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"seq\": 13,\n      \"id\": \"send-brake\",\n      \"type\": \"attempt\",\n      \"candidate\": \"P5\",\n      \"packageId\": \"743a320c1108c39b711e72144e717f4eb98c805a9dea57195b31449c2464afd6\",\n      \"stage\": \"brake\",\n      \"copies\": [\n        {\n          \"position\": \"01\",\n          \"slot\": \"brake\",\n          \"copy\": 1\n        }\n      ],\n      \"approval\": \"OK8\"\n    },\n    {\n      \"seq\": 14,\n      \"id\": \"receive-brake\",\n      \"type\": \"receipt\",\n      \"attempt\": \"send-brake\",\n      \"packageId\": \"743a320c1108c39b711e72144e717f4eb98c805a9dea57195b31449c2464afd6\",\n      \"allocationId\": \"3253955ab81030dde9356b34d57dc6147804d846c62207b43bf57b2345d0e8b7\",\n      \"outcome\": \"committed\",\n      \"reference\": \"erp-brake\"\n    },\n    {\n      \"seq\": 15,\n      \"id\": \"inspect-brake\",\n      \"type\": \"observed\",\n      \"attempt\": \"send-brake\",\n      \"receipt\": \"erp-brake\",\n      \"supersedes\": null,\n      \"reference\": \"inspection-brake\",\n      \"items\": [\n        {\n          \"position\": \"01\",\n          \"slot\": \"brake\",\n          \"copy\": 1,\n          \"plant\": \"P-1\",\n          \"job\": \"J-41\",\n          \"serial\": \"S-7\",\n          \"part\": \"STOP-1\",\n          \"attributes\": {\n            \"hand\": \"right\"\n          },\n          \"materials\": [\n            {\n              \"occurrence\": \"O3\",\n              \"material\": \"MODULE\",\n              \"unit\": \"ea\",\n              \"qty\": 1\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}\n","{\n  \"format\": \"handoff/1\",\n  \"events\": [\n    {\n      \"type\": \"accepted\",\n      \"id\": \"A\",\n      \"seq\": 1,\n      \"source\": {\n        \"format\": \"quote-lines/1\",\n        \"id\": \"CAB-08\",\n        \"revision\": \"04\",\n        \"documents\": [\n          \"options\",\n          \"summary\"\n        ],\n        \"positions\": [\n          {\n            \"position\": \"01\",\n            \"decision\": \"accepted\",\n            \"lines\": [\n              {\n                \"slot\": \"door\",\n                \"part\": \"PANEL\",\n                \"id\": \"L1\",\n                \"document\": \"options\",\n                \"kind\": \"included\",\n                \"qty\": 1,\n                \"attributes\": {\n                  \"width\": {\n                    \"unit\": \"cm\",\n                    \"value\": \"62\"\n                  },\n                  \"finish\": \"oak\"\n                }\n              },\n              {\n                \"slot\": \"hinge\",\n                \"part\": \"H-01\",\n                \"kind\": \"included\",\n                \"qty\": 1,\n                \"group\": \"pair\",\n                \"id\": \"L2\",\n                \"document\": \"options\"\n              },\n              {\n                \"slot\": \"hinge\",\n                \"part\": \"H-01\",\n                \"kind\": \"included\",\n                \"qty\": 1,\n                \"group\": \"pair\",\n                \"id\": \"L3\",\n                \"document\": \"summary\"\n              }\n            ]\n          }\n        ]\n      },\n      \"profile\": {\n        \"id\": \"cabinet\",\n        \"revision\": \"2\",\n        \"slots\": [\n          {\n            \"slot\": \"door\",\n            \"fields\": [\n              {\n                \"key\": \"width\",\n                \"type\": \"measure\",\n                \"unit\": \"mm\",\n                \"factors\": {\n                  \"mm\": \"1\",\n                  \"cm\": \"10\",\n                  \"m\": \"1000\",\n                  \"in\": \"25.4\"\n                }\n              },\n              {\n                \"key\": \"finish\",\n                \"type\": \"text\"\n              }\n            ]\n          },\n          {\n            \"slot\": \"hinge\",\n            \"fields\": []\n          }\n        ]\n      },\n      \"scope\": [\n        {\n          \"position\": \"01\",\n          \"plant\": \"SHOP-A\",\n          \"job\": \"J-004\",\n          \"serial\": \"CAB-004\"\n        }\n      ],\n      \"reference\": \"customer-04\",\n      \"supersedes\": null,\n      \"cancellations\": []\n    },\n    {\n      \"type\": \"candidate\",\n      \"id\": \"B\",\n      \"seq\": 2,\n      \"acceptance\": \"A\",\n      \"builds\": [\n        {\n          \"quote\": \"CAB-08\",\n          \"revision\": \"04\",\n          \"position\": \"01\",\n          \"items\": [\n            {\n              \"slot\": \"door\",\n              \"part\": \"PANEL\",\n              \"qty\": 1,\n              \"attributes\": {\n                \"width\": {\n                  \"unit\": \"mm\",\n                  \"value\": \"620\"\n                },\n                \"finish\": \"oak\"\n              }\n            },\n            {\n              \"slot\": \"hinge\",\n              \"part\": \"H-02\",\n              \"qty\": 2\n            }\n          ]\n        }\n      ],\n      \"engineering\": {\n        \"id\": \"DOOR\",\n        \"revision\": \"E02\",\n        \"appliesTo\": [\n          {\n            \"position\": \"01\",\n            \"plant\": \"SHOP-A\",\n            \"job\": \"J-004\",\n            \"serial\": \"CAB-004\"\n          }\n        ],\n        \"occurrences\": [\n          {\n            \"position\": \"01\",\n            \"slot\": \"door\",\n            \"optionPart\": \"PANEL\",\n            \"perUnit\": 1,\n            \"material\": \"PANEL-BLANK\",\n            \"id\": \"P\",\n            \"unit\": \"ea\",\n            \"path\": [\n              \"door\",\n              \"cut\"\n            ],\n            \"attributes\": {\n              \"width\": {\n                \"value\": \"0.62\",\n                \"unit\": \"m\"\n              },\n              \"finish\": \"oak\"\n            }\n          },\n          {\n            \"position\": \"01\",\n            \"slot\": \"hinge\",\n            \"optionPart\": \"H-02\",\n            \"unit\": \"ea\",\n            \"sourceLines\": [\n              \"L2\",\n              \"L3\"\n            ],\n            \"id\": \"H\",\n            \"path\": [\n              \"hinge\",\n              \"body\"\n            ],\n            \"material\": \"BODY\",\n            \"perUnit\": 1\n          },\n          {\n            \"position\": \"01\",\n            \"slot\": \"hinge\",\n            \"optionPart\": \"H-02\",\n            \"unit\": \"ea\",\n            \"sourceLines\": [\n              \"L2\",\n              \"L3\"\n            ],\n            \"id\": \"S\",\n            \"path\": [\n              \"hinge\",\n              \"fixing\"\n            ],\n            \"material\": \"SCREW\",\n            \"perUnit\": 3\n          }\n        ],\n        \"documents\": [\n          {\n            \"id\": \"DWG\",\n            \"revision\": \"02\",\n            \"content\": \"620 mm door with two replacement hinges\"\n          }\n        ]\n      },\n      \"plan\": {\n        \"id\": \"PLAN\",\n        \"revision\": \"1\",\n        \"snapshot\": \"c3b6d0b5cbf796b96b48e904bd8e5fee795a9fc573ebbe5b56e2cda095a9ebdd\",\n        \"lines\": [\n          {\n            \"id\": \"M-P\",\n            \"material\": \"PANEL-BLANK\",\n            \"qty\": 1,\n            \"unit\": \"ea\",\n            \"sources\": [\n              {\n                \"position\": \"01\",\n                \"plant\": \"SHOP-A\",\n                \"job\": \"J-004\",\n                \"serial\": \"CAB-004\",\n                \"occurrence\": \"P\",\n                \"slot\": \"door\",\n                \"qty\": 1,\n                \"copy\": 1,\n                \"sourceLine\": \"L1\"\n              }\n            ]\n          },\n          {\n            \"id\": \"M-H\",\n            \"material\": \"BODY\",\n            \"qty\": 2,\n            \"unit\": \"ea\",\n            \"sources\": [\n              {\n                \"position\": \"01\",\n                \"plant\": \"SHOP-A\",\n                \"job\": \"J-004\",\n                \"serial\": \"CAB-004\",\n                \"occurrence\": \"H\",\n                \"slot\": \"hinge\",\n                \"qty\": 1,\n                \"copy\": 1,\n                \"sourceLine\": \"L2\"\n              },\n              {\n                \"position\": \"01\",\n                \"plant\": \"SHOP-A\",\n                \"job\": \"J-004\",\n                \"serial\": \"CAB-004\",\n                \"occurrence\": \"H\",\n                \"slot\": \"hinge\",\n                \"qty\": 1,\n                \"copy\": 2,\n                \"sourceLine\": \"L3\"\n              }\n            ]\n          },\n          {\n            \"id\": \"M-S\",\n            \"material\": \"SCREW\",\n            \"qty\": 6,\n            \"unit\": \"ea\",\n            \"sources\": [\n              {\n                \"position\": \"01\",\n                \"plant\": \"SHOP-A\",\n                \"job\": \"J-004\",\n                \"serial\": \"CAB-004\",\n                \"occurrence\": \"S\",\n                \"slot\": \"hinge\",\n                \"qty\": 3,\n                \"copy\": 1,\n                \"sourceLine\": \"L2\"\n              },\n              {\n                \"position\": \"01\",\n                \"plant\": \"SHOP-A\",\n                \"job\": \"J-004\",\n                \"serial\": \"CAB-004\",\n                \"occurrence\": \"S\",\n                \"slot\": \"hinge\",\n                \"qty\": 3,\n                \"copy\": 2,\n                \"sourceLine\": \"L3\"\n              }\n            ]\n          }\n        ]\n      }\n    },\n    {\n      \"type\": \"deviation\",\n      \"id\": \"VAR-C\",\n      \"seq\": 3,\n      \"candidate\": \"B\",\n      \"packageId\": \"0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028\",\n      \"position\": \"01\",\n      \"slot\": \"hinge\",\n      \"reference\": \"variance-2\",\n      \"to\": \"H-02\",\n      \"qty\": 2,\n      \"from\": \"H-01\"\n    },\n    {\n      \"type\": \"approval\",\n      \"id\": \"ENG\",\n      \"seq\": 4,\n      \"candidate\": \"B\",\n      \"packageId\": \"0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028\",\n      \"reference\": \"signoff-E02\",\n      \"deviations\": [\n        \"VAR-C\"\n      ]\n    },\n    {\n      \"type\": \"attempt\",\n      \"id\": \"send1\",\n      \"seq\": 5,\n      \"candidate\": \"B\",\n      \"packageId\": \"0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028\",\n      \"stage\": \"stage-1\",\n      \"approval\": \"ENG\",\n      \"copies\": [\n        {\n          \"position\": \"01\",\n          \"slot\": \"door\",\n          \"copy\": 1\n        },\n        {\n          \"position\": \"01\",\n          \"slot\": \"hinge\",\n          \"copy\": 1\n        }\n      ]\n    },\n    {\n      \"type\": \"receipt\",\n      \"id\": \"rc1\",\n      \"seq\": 6,\n      \"attempt\": \"send1\",\n      \"packageId\": \"0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028\",\n      \"allocationId\": \"29d362cfb601a54c6f16b1c8436ad71a88709b6f8920cd6837c2031224ac6954\",\n      \"outcome\": \"committed\",\n      \"reference\": \"released-1\"\n    },\n    {\n      \"type\": \"observed\",\n      \"id\": \"inspect1\",\n      \"seq\": 7,\n      \"attempt\": \"send1\",\n      \"supersedes\": null,\n      \"items\": [\n        {\n          \"position\": \"01\",\n          \"plant\": \"SHOP-A\",\n          \"job\": \"J-004\",\n          \"serial\": \"CAB-004\",\n          \"slot\": \"door\",\n          \"part\": \"PANEL\",\n          \"copy\": 1,\n          \"attributes\": {\n            \"width\": {\n              \"value\": \"620\",\n              \"unit\": \"mm\"\n            },\n            \"finish\": \"oak\"\n          },\n          \"materials\": [\n            {\n              \"occurrence\": \"P\",\n              \"material\": \"PANEL-BLANK\",\n              \"unit\": \"ea\",\n              \"qty\": 1\n            }\n          ]\n        },\n        {\n          \"position\": \"01\",\n          \"plant\": \"SHOP-A\",\n          \"job\": \"J-004\",\n          \"serial\": \"CAB-004\",\n          \"slot\": \"hinge\",\n          \"part\": \"H-02\",\n          \"copy\": 1,\n          \"materials\": [\n            {\n              \"occurrence\": \"H\",\n              \"material\": \"BODY\",\n              \"unit\": \"ea\",\n              \"qty\": 1\n            },\n            {\n              \"occurrence\": \"S\",\n              \"material\": \"SCREW\",\n              \"unit\": \"ea\",\n              \"qty\": 3\n            }\n          ]\n        }\n      ],\n      \"reference\": \"measured-1\",\n      \"receipt\": \"released-1\"\n    },\n    {\n      \"type\": \"attempt\",\n      \"id\": \"send2\",\n      \"seq\": 8,\n      \"candidate\": \"B\",\n      \"packageId\": \"0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028\",\n      \"stage\": \"stage-2\",\n      \"approval\": \"ENG\",\n      \"copies\": [\n        {\n          \"position\": \"01\",\n          \"slot\": \"hinge\",\n          \"copy\": 2\n        }\n      ]\n    },\n    {\n      \"type\": \"receipt\",\n      \"id\": \"rc2\",\n      \"seq\": 9,\n      \"attempt\": \"send2\",\n      \"packageId\": \"0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028\",\n      \"allocationId\": \"9659048bfa3d51b4ecf670ff1121daa1d5791d50bc7f6e0273dc83bdb7c15472\",\n      \"outcome\": \"committed\",\n      \"reference\": \"released-2\"\n    },\n    {\n      \"type\": \"observed\",\n      \"id\": \"inspect2\",\n      \"seq\": 10,\n      \"attempt\": \"send2\",\n      \"supersedes\": null,\n      \"items\": [\n        {\n          \"position\": \"01\",\n          \"plant\": \"SHOP-A\",\n          \"job\": \"J-004\",\n          \"serial\": \"CAB-004\",\n          \"slot\": \"hinge\",\n          \"part\": \"H-02\",\n          \"copy\": 2,\n          \"materials\": [\n            {\n              \"occurrence\": \"H\",\n              \"material\": \"BODY\",\n              \"unit\": \"ea\",\n              \"qty\": 1\n            },\n            {\n              \"occurrence\": \"S\",\n              \"material\": \"SCREW\",\n              \"unit\": \"ea\",\n              \"qty\": 3\n            }\n          ]\n        }\n      ],\n      \"reference\": \"measured-2\",\n      \"receipt\": \"released-2\"\n    }\n  ]\n}\n"];
+const file0 = (() => {
+// The runtime contract is deliberately stricter than structural JSON Schema for
+// cross-row identity. No coercion, defaults, trimming or last-write-wins joins.
+class PacketError extends TypeError {
+  constructor(path, reason) {
+    super(path + ': ' + reason);
+    this.name = 'PacketError';
+    this.path = path;
+  }
+}
+
+function requireThat(condition, path, reason) {
+  if (!condition) throw new PacketError(path, reason);
+}
+
+function record(value, path) {
+  requireThat(value !== null && typeof value === 'object' &&
+    [Object.prototype, null].includes(Object.getPrototypeOf(value)), path, 'expected an object');
+  return value;
+}
+
+function shape(value, path, required, optional = []) {
+  record(value, path);
+  for (const key of required) {
+    requireThat(Object.hasOwn(value, key), path + '.' + key, 'required field missing');
+  }
+  for (const key of Object.keys(value)) {
+    requireThat(required.includes(key) || optional.includes(key), path + '.' + key, 'unmapped field');
+  }
+  return value;
+}
+
+function text(value, path) {
+  requireThat(typeof value === 'string' && value.trim().length > 0 && value.isWellFormed(),
+    path, 'expected nonblank text');
+  return value;
+}
+
+function oneOf(value, path, choices) {
+  requireThat(choices.includes(value), path, 'expected ' + choices.join(' or '));
+  return value;
+}
+
+function count(value, path) {
+  requireThat(Number.isSafeInteger(value) && value > 0, path, 'expected a positive safe integer');
+  return value;
+}
+
+function list(value, path, min = 0) {
+  requireThat(Array.isArray(value) && value.length >= min, path,
+    min ? 'expected a nonempty array' : 'expected an array');
+  for (let i = 0; i < value.length; i++) {
+    requireThat(Object.hasOwn(value, i), path + '[' + i + ']', 'missing array element');
+  }
+  return value;
+}
+
+function unique(rows, path, key) {
+  const result = new Map();
+  for (const [i, row] of rows.entries()) {
+    const id = key(row, path + '[' + i + ']');
+    requireThat(!result.has(id), path + '[' + i + ']', 'duplicate identity ' + JSON.stringify(id));
+    result.set(id, row);
+  }
+  return result;
+}
+
+function texts(values, path, min = 0) {
+  return list(values, path, min).map((value, i) => text(value, path + '[' + i + ']'));
+}
+
+function union(a, b) {
+  return [...new Set([...a.keys(), ...b.keys()])].sort();
+}
+
+function byText(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+// Tuple keys preserve component boundaries, even for punctuation in identifiers.
+const tuple = (...parts) => JSON.stringify(parts);
+
+function stable(value) {
+  return JSON.stringify(value, (_key, entry) =>
+    entry && typeof entry === 'object' && !Array.isArray(entry)
+      ? Object.fromEntries(Object.keys(entry).sort().map(key => [key, entry[key]]))
+      : entry);
+}
+
+function items(rows, path) {
+  return unique(list(rows, path), path, (item, at) => {
+    shape(item, at, ['slot', 'part', 'qty']);
+    text(item.part, at + '.part');
+    count(item.qty, at + '.qty');
+    return text(item.slot, at + '.slot');
+  });
+}
+
+function positions(quote, path = 'quote') {
+  shape(quote, path, ['id', 'revision', 'documents', 'positions']);
+  text(quote.id, path + '.id');
+  text(quote.revision, path + '.revision');
+  texts(quote.documents, path + '.documents');
+  const key = path + '.positions';
+  return unique(list(quote.positions, key, 1), key, (pos, at) => {
+    shape(pos, at, ['position', 'decision', 'included', 'offered']);
+    oneOf(pos.decision, at + '.decision', ['accepted', 'deferred']);
+    items(pos.included, at + '.included');
+    items(pos.offered, at + '.offered');
+    return text(pos.position, at + '.position');
+  });
+}
+
+function inspect(packet) {
+  shape(packet, 'packet', ['quote', 'builds'], ['reference_prices_minor']);
+  const quoted = positions(packet.quote);
+  const builds = new Map();
+  for (const [i, build] of list(packet.builds, 'builds').entries()) {
+    const at = 'builds[' + i + ']';
+    shape(build, at, ['position', 'quote', 'revision', 'items']);
+    for (const key of ['quote', 'revision', 'position']) text(build[key], at + '.' + key);
+    items(build.items, at + '.items');
+    if (!builds.has(build.position)) builds.set(build.position, []);
+    builds.get(build.position).push(build);
+  }
+  if (Object.hasOwn(packet, 'reference_prices_minor')) {
+    const prices = record(packet.reference_prices_minor, 'reference_prices_minor');
+    for (const [key, n] of Object.entries(prices)) {
+      text(key, 'reference_prices_minor key');
+      requireThat(Number.isSafeInteger(n), 'reference_prices_minor.' + key, 'expected integer minor units');
+    }
+  }
+  return { quoted, builds };
+}
+
+return { PacketError, requireThat, record, shape, text, oneOf, count, list, unique, texts, union, byText, tuple, stable, items, positions, inspect };
+})();
+const file1 = (() => {
+const { requireThat, PacketError } = file0;
+
+// JSON.parse verifies syntax but silently replaces duplicate members and can
+// round numeric literals. Audit the original tokens before using the result.
+function parsePacket(source) {
+  requireThat(typeof source === 'string', 'input', 'expected JSON text');
+  const raw = source.replace(/^\uFEFF/, '');
+  let value;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    throw new PacketError('input', 'invalid JSON syntax');
+  }
+  const stack = [];
+  const tokens = /"(?:\\.|[^"\\])*"|[{}\[\]]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+  for (const match of raw.matchAll(tokens)) {
+    const token = match[0];
+    if (token === '{' || token === '[') {
+      requireThat(stack.length < 96, 'input', 'JSON nesting limit exceeded');
+      stack.push(token === '{' ? new Set() : null);
+    } else if (token === '}' || token === ']') {
+      stack.pop();
+    } else if (token.startsWith('"')) {
+      let at = match.index + token.length;
+      while (/\s/.test(raw[at] ?? '')) at++;
+      if (raw[at] !== ':') continue;
+      const key = JSON.parse(token);
+      const keys = stack.at(-1);
+      requireThat(!keys.has(key), 'input', 'duplicate JSON key ' + JSON.stringify(key));
+      keys.add(key);
+    } else {
+      requireThat(/^-?\d+$/.test(token) && Number.isSafeInteger(Number(token)), 'input',
+        'expected a safe integer literal, use text for decimal measurements');
+    }
+  }
+  return value;
+}
+
+return { parsePacket };
+})();
+const file2 = (() => {
+const { inspect, union } = file0;
+
+function positionIssue(quote, pos, rows) {
+  if (rows.length > 1) return 'duplicate_build';
+  if (!pos) return 'unknown_position';
+  if (pos.decision === 'deferred') return rows.length ? 'deferred_position' : null;
+  if (!rows.length) return 'missing_build';
+  if (rows[0].quote !== quote.id) return 'quote_mismatch';
+  if (rows[0].revision !== quote.revision) return 'revision_mismatch';
+  return null;
+}
+
+function slotIssue(wanted, actual, offer) {
+  if (!wanted) {
+    return offer && actual.part === offer.part && actual.qty === offer.qty
+      ? 'offered_only' : 'extra_slot';
+  }
+  if (!actual) return 'missing_slot';
+  if (wanted.part !== actual.part) return 'part_changed';
+  return wanted.qty !== actual.qty ? 'quantity_changed' : null;
+}
+
+const bySlot = rows => new Map(rows.map(item => [item.slot, item]));
+
+function decide(quote, { quoted, builds }) {
+  const accepted_positions = [];
+  const issues = [];
+  for (const position of union(quoted, builds)) {
+    const pos = quoted.get(position);
+    if (pos?.decision === 'accepted') accepted_positions.push(position);
+    const rows = builds.get(position) ?? [];
+    const blocker = positionIssue(quote, pos, rows);
+    if (blocker) {
+      issues.push({ position, slot: null, code: blocker });
+      continue;
+    }
+    if (!rows.length) continue; // Deferred without a build.
+    const included = bySlot(pos.included);
+    const offered = bySlot(pos.offered);
+    const actual = bySlot(rows[0].items);
+    for (const slot of union(included, actual)) {
+      const code = slotIssue(included.get(slot), actual.get(slot), offered.get(slot));
+      if (code) issues.push({ position, slot, code });
+    }
+  }
+  return { status: issues.length ? 'review' : 'match', quote: quote.id, accepted_positions, issues };
+}
+
+/** Compare a complete, single-revision quote packet without modifying either side. */
+function compare(packet) {
+  const index = inspect(packet);
+  return decide(packet.quote, index);
+}
+
+return { bySlot, decide, compare };
+})();
+const file3 = (() => {
+const { bySlot, decide } = file2;
+const { byText, inspect, requireThat, stable } = file0;
+
+const actions = {
+  duplicate_build: ['Duplicate build', 'Planning', 'Confirm how many positions were accepted.', 'Reconcile the duplicate build references before planning.'],
+  unknown_position: ['Unrecognized position', 'Integration', 'Find the source of this position.', 'Check the position mapping against the accepted quote.'],
+  deferred_position: ['Deferred position scheduled', 'Sales', 'Check whether a later acceptance exists.', 'Remove this position from the proposed build or obtain its accepted revision.'],
+  missing_build: ['Accepted position missing', 'Planning', 'Confirm that this position is still required.', 'Locate the missing build or correct the export.'],
+  quote_mismatch: ['Different quote', 'Integration', 'Confirm the accepted quote reference.', 'Correct the link to the quote before comparing equipment.'],
+  revision_mismatch: ['Different revision', 'Engineering', 'Confirm the accepted revision.', 'Regenerate the package from the accepted revision.'],
+  offered_only: ['Offered only', 'Sales', 'Find a later acceptance or remove the option.', 'Exclude this option until an accepted revision includes it.'],
+  extra_slot: ['Unexpected equipment', 'Engineering', 'Check whether this addition was requested.', 'Reconcile the extra slot with its source.'],
+  missing_slot: ['Equipment missing', 'Engineering', 'Confirm the accepted equipment.', 'Restore the missing slot and recheck.'],
+  part_changed: ['Part changed', 'Engineering', 'Confirm the selected part or request a change.', 'Restore the accepted part or refer the substitution for review.'],
+  quantity_changed: ['Quantity changed', 'Engineering', 'Check the agreed quantity.', 'Correct the quantity and check the units.']
+};
+
+function guidance(code) {
+  const [title, owner, dealer, planner] = actions[code];
+  return { title, owner, dealer, planner, state: 'unresolved' };
+}
+
+/** Rebuild evidence from the packet. A cached result is only a consistency check. */
+function explain(packet, result) {
+  const index = inspect(packet);
+  const current = decide(packet.quote, index);
+  requireThat(result === undefined || stable(result) === stable(current), 'result',
+    'packet and result disagree, compare the current packet again');
+  const { id, revision, documents } = packet.quote;
+  const rows = new Map();
+  const findings = current.issues.map(issue => {
+    const { position, slot } = issue;
+    const pos = index.quoted.get(position);
+    const builds = index.builds.get(position) ?? [];
+    const detail = { ...issue, ...guidance(issue.code) };
+    if (slot === null) {
+      const proposed = builds.map(({ quote, revision, position, items }) => ({
+        quote, revision, position, items: [...items].sort((a,b) => byText(a.slot, b.slot))
+      })).sort((a,b) => byText(stable(a), stable(b)));
+      return { ...detail,
+        accepted: pos?.decision === 'accepted' ? { quote: id, revision, position } : null,
+        decision: pos?.decision ?? null, proposed };
+    }
+    if (!rows.has(position)) rows.set(position, {
+      accepted: bySlot(pos.included), proposed: bySlot(builds[0].items), offered: bySlot(pos.offered)
+    });
+    const entry = rows.get(position);
+    const prices = packet.reference_prices_minor;
+    if (issue.code === 'part_changed' && prices) {
+      const before = entry.accepted.get(slot).part;
+      const after = entry.proposed.get(slot).part;
+      if (Object.hasOwn(prices,before) && Object.hasOwn(prices,after)) {
+        detail.sameReferencePrice = prices[before] === prices[after];
+      }
+    }
+    return { ...detail, accepted: entry.accepted.get(slot) ?? null,
+      proposed: entry.proposed.get(slot) ?? null, offered: entry.offered.get(slot) ?? null };
+  });
+  return structuredClone({ ...current, revision, documents: [...documents].sort(), findings });
+}
+
+return { guidance, explain };
+})();
+const file4 = (() => {
+const { shape, record, text, list, unique, requireThat, oneOf, byText } = file0;
+
+function attributes(item, path) {
+  if (!Object.hasOwn(item, 'attributes')) return {};
+  const values = record(item.attributes, path + '.attributes');
+  for (const [key, value] of Object.entries(values)) {
+    const at = path + '.attributes.' + text(key, path + '.attributes');
+    if (typeof value === 'string') text(value, at);
+    else {
+      shape(value, at, ['value', 'unit']);
+      text(value.unit, at + '.unit');
+      decimal(value.value, at + '.value');
+    }
+  }
+  return structuredClone(values);
+}
+
+// Decimal strings are never rounded through IEEE 754. Alignment and exact
+// base-10 scaling support unit conversion without product-specific tolerances.
+function decimal(value, path) {
+  requireThat(typeof value === 'string' && /^-?\d{1,40}(?:\.\d{1,24})?$/.test(value),
+    path, 'expected decimal text, up to 40 whole and 24 fractional digits');
+  const [whole, fraction = ''] = value.split('.');
+  return { n: BigInt(whole + fraction), digits: fraction.length };
+}
+
+function scale(amount, factor) {
+  const product = amount.n * factor.n;
+  const places = amount.digits + factor.digits;
+  const digits = (product < 0n ? -product : product).toString().padStart(places + 1, '0');
+  const sign = product < 0n ? '-' : '';
+  if (!places) return sign + digits;
+  const tail = digits.slice(-places).replace(/0+$/, '');
+  return sign + digits.slice(0, -places) + (tail ? '.' + tail : '');
+}
+
+function fieldId(field, path) {
+  if (field?.type === 'text') shape(field, path, ['key','type']);
+  else {
+    shape(field, path, ['key','type','unit','factors']);
+    oneOf(field.type, path + '.type', ['measure']);
+    text(field.unit, path + '.unit');
+    record(field.factors, path + '.factors');
+    for (const [unit, amount] of Object.entries(field.factors)) {
+      text(unit, path + '.factors');
+      const factor = decimal(amount, path + '.factors.' + unit);
+      requireThat(factor.n > 0n, path, 'expected a positive conversion factor');
+    }
+    requireThat(Object.hasOwn(field.factors, field.unit) && field.factors[field.unit] === '1',
+      path, 'the canonical unit must have factor "1"');
+  }
+  return text(field.key, path + '.key');
+}
+
+function profileIndex(profile) {
+  shape(profile, 'profile', ['id','revision','slots']);
+  text(profile.id, 'profile.id');
+  text(profile.revision, 'profile.revision');
+  return unique(list(profile.slots, 'profile.slots'), 'profile.slots', (slot, path) => {
+    shape(slot, path, ['slot','fields'], ['required']);
+    if (Object.hasOwn(slot,'required')) requireThat(typeof slot.required === 'boolean',
+      path + '.required','expected a Boolean');
+    unique(list(slot.fields, path + '.fields'), path + '.fields', fieldId);
+    return text(slot.slot, path + '.slot');
+  });
+}
+
+function normalize(profile, values, origin, location, gaps) {
+  const gap = (code, key) => gaps.push({ code, origin, ...location, key });
+  const definition = profile.get(location.slot);
+  if (!definition) {
+    gap('unmapped_slot', null);
+    return {};
+  }
+  const fields = new Map(definition.fields.map(field => [field.key, field]));
+  const result = [];
+  for (const key of [...new Set([...fields.keys(), ...Object.keys(values)])].sort()) {
+    const field = fields.get(key);
+    if (!field) { gap('unmapped_characteristic', key); continue; }
+    if (!Object.hasOwn(values, key)) { gap('missing_characteristic', key); continue; }
+    const v = values[key];
+    if (field.type === 'text') {
+      if (typeof v !== 'string') gap('characteristic_type', key);
+      else result.push([key, v]);
+    } else if (typeof v === 'string') {
+      gap('characteristic_type', key);
+    } else if (!Object.hasOwn(field.factors, v.unit)) {
+      gap('unknown_unit', key);
+    } else {
+      result.push([key, { unit: field.unit, value: scale(decimal(v.value, key), decimal(field.factors[v.unit], key)) }]);
+    }
+  }
+  return Object.fromEntries(result);
+}
+
+const compareLocation = (a, b) => byText(a.position, b.position) ||
+  byText(a.slot ?? '', b.slot ?? '') || byText(a.key ?? '', b.key ?? '') ||
+  byText(a.origin ?? '', b.origin ?? '');
+
+return { attributes, profileIndex, normalize, compareLocation };
+})();
+const file5 = (() => {
+const { shape, list, text, texts, count, oneOf, inspect, tuple, stable, byText, requireThat } = file0;
+const { attributes } = file4;
+
+function dealerBook(source) {
+  shape(source, 'source', ['format', 'number', 'version', 'refs', 'entries']);
+  return {
+    id: source.number, revision: source.version, documents: source.refs,
+    positions: list(source.entries, 'source.entries', 1).map((entry, i) => {
+      const at = 'source.entries[' + i + ']';
+      shape(entry, at, ['key', 'won', 'selections']);
+      requireThat(typeof entry.won === 'boolean', at + '.won', 'expected a Boolean');
+      return {
+        position: entry.key, decision: entry.won ? 'accepted' : 'deferred',
+        lines: list(entry.selections, at + '.selections').map((row, j) => {
+          const name = at + '.selections[' + j + ']';
+          shape(row, name, ['line','ref','bay','sku','units','chosen'], ['measurements']);
+          requireThat(typeof row.chosen === 'boolean', name + '.chosen', 'expected a Boolean');
+          return { id: row.line, document: row.ref, slot: row.bay, part: row.sku, qty: row.units,
+            kind: row.chosen ? 'included' : 'offered',
+            ...(Object.hasOwn(row, 'measurements') ? { attributes: row.measurements } : {}) };
+        })
+      };
+    })
+  };
+}
+
+const kinds = ['included', 'offered'];
+const byId = (a, b) => byText(a.id, b.id);
+
+/** Normalize sales evidence without reading totals or inferring decisions. */
+function adaptQuote(source) {
+  const format = oneOf(source?.format, 'source.format', ['quote-lines/1', 'dealer-book/1']);
+  const raw = format === 'dealer-book/1' ? dealerBook(source) :
+    shape(source, 'source', ['format','id','revision','documents','positions'], ['reference_prices_minor']);
+  const documents = texts(raw.documents, 'source.documents', 1).sort();
+  const known = new Set(documents);
+  requireThat(known.size === documents.length, 'source.documents', 'duplicate supporting document');
+  const lineIds = new Set();
+  const groups = new Map();
+  const excluded = [];
+  const evidence = [];
+  const result = list(raw.positions, 'source.positions', 1).map((row, index) => {
+    const at = 'source.positions[' + index + ']';
+    shape(row, at, ['position','decision','lines']);
+    const position = text(row.position, at + '.position');
+    const entries = new Map();
+    for (const [i, line] of list(row.lines, at + '.lines').entries()) {
+      const path = at + '.lines[' + i + ']';
+      const commercial = line?.kind === 'discount';
+      shape(line, path, commercial ? ['id','document','kind','minor'] :
+        ['id','document','kind','slot','part','qty'], commercial ? [] : ['group','attributes']);
+      const id = text(line.id, path + '.id');
+      const document = text(line.document, path + '.document');
+      requireThat(known.has(document), path, 'unknown supporting document');
+      requireThat(!lineIds.has(id), path, 'duplicate sales line');
+      lineIds.add(id);
+      if (commercial) {
+        requireThat(Number.isSafeInteger(line.minor), path, 'expected integer minor units');
+        excluded.push({ id, document, kind: line.kind });
+        continue;
+      }
+      const kind = oneOf(line.kind, path + '.kind', kinds);
+      const slot = text(line.slot, path + '.slot');
+      const part = text(line.part, path + '.part');
+      const qty = count(line.qty, path + '.qty');
+      const values = attributes(line, path);
+      const key = tuple(kind, slot);
+      const group = Object.hasOwn(line, 'group') ? text(line.group, path + '.group') : null;
+      if (group) {
+        const anchor = tuple(position, kind, slot);
+        requireThat(!groups.has(group) || groups.get(group) === anchor, path, 'split group spans different targets');
+        groups.set(group, anchor);
+      }
+      if (entries.has(key)) {
+        const first = entries.get(key);
+        requireThat(group && group === first.group && first.part === part &&
+          stable(values) === stable(first.attributes), path, 'ambiguous or inconsistent split line');
+      } else {
+        entries.set(key, { position, kind, slot, part, group, qty: 0, attributes: values, lines: [] });
+      }
+      const entry = entries.get(key);
+      entry.qty = count(entry.qty + qty, path);
+      entry.lines.push({ id, document, qty });
+    }
+    const pos = { position, decision: row.decision, included: [], offered: [] };
+    for (const entry of [...entries.values()].sort((a,b) =>
+      byText(a.kind,b.kind) || byText(a.slot,b.slot))) {
+      const { slot, part, qty, kind } = entry;
+      pos[kind].push({ slot, part, qty });
+      entry.lines.sort(byId);
+      evidence.push(entry);
+    }
+    return pos;
+  });
+  const quote = { id: raw.id, revision: raw.revision, documents,
+    positions: result.sort((a,b) => byText(a.position,b.position)) };
+  const references = Object.hasOwn(raw,'reference_prices_minor')
+    ? { reference_prices_minor: structuredClone(raw.reference_prices_minor) } : {};
+  inspect({quote,builds:[],...references});
+  evidence.sort((a,b) => byText(a.position,b.position));
+  return { quote, evidence, excluded: excluded.sort(byId), ...references };
+}
+
+return { adaptQuote };
+})();
+const file6 = (() => {
+const { adaptQuote } = file5;
+const { attributes, profileIndex, normalize, compareLocation } = file4;
+const { explain } = file3;
+const { list, shape, tuple, stable } = file0;
+
+function basicBuilds(builds) {
+  return list(builds, 'builds').map((build, i) => {
+    const at = 'builds[' + i + ']';
+    shape(build, at, ['position','quote','revision','items']);
+    const items = list(build.items, at + '.items').map((item, j) => {
+      const path = at + '.items[' + j + ']';
+      shape(item, path, ['slot','part','qty'], ['attributes']);
+      attributes(item, path);
+      return { slot: item.slot, part: item.part, qty: item.qty };
+    });
+    return { ...build, items };
+  });
+}
+
+/** The caller supplies the required field list from an independent family definition. */
+function reviewExport(request) {
+  shape(request, 'request', ['source','builds','profile']);
+  const { source, builds, profile } = request;
+  const layout = profileIndex(profile);
+  const { quote, evidence, excluded, ...references } = adaptQuote(source);
+  const base = explain({ quote, builds: basicBuilds(builds), ...references });
+  const { findings, documents, revision, ...comparison } = base;
+  const gaps = [];
+  const characteristics = [];
+  const coverage = { acceptedSlots:0, mappedSlots:0, required:0, compared:0 };
+  const comparable = new Set(base.accepted_positions);
+  const accepted = new Set(base.accepted_positions);
+  const mandatory = [...layout.values()].filter(slot => slot.required);
+  for (const pos of quote.positions) {
+    if (pos.decision !== 'accepted' || !mandatory.length) continue;
+    const selected = new Set(pos.included.map(item => item.slot));
+    for (const definition of mandatory) {
+      if (selected.has(definition.slot)) continue;
+      coverage.required += definition.fields.length;
+      gaps.push({code:'required_slot_absent',origin:'accepted',position:pos.position,
+        slot:definition.slot,key:null});
+    }
+  }
+  for (const issue of base.issues) if (issue.slot === null) comparable.delete(issue.position);
+  const actual = new Map();
+  for (const build of builds) {
+    if (!comparable.has(build.position)) continue;
+    for (const item of build.items) actual.set(tuple(build.position, item.slot), item);
+  }
+  for (const row of evidence) {
+    if (!accepted.has(row.position) || row.kind !== 'included') continue;
+    const { position, slot } = row;
+    const at = { position, slot };
+    const definition = layout.get(slot);
+    coverage.acceptedSlots++;
+    if (definition) {
+      coverage.mappedSlots++;
+      coverage.required += definition.fields.length;
+    }
+    const wanted = normalize(layout, row.attributes, 'accepted', at, gaps);
+    const item = actual.get(tuple(position, slot));
+    const supplied = item ? normalize(layout, item.attributes ?? {}, 'proposed', at, gaps) : null;
+    characteristics.push({ ...at, accepted: wanted, proposed: supplied });
+    if (!supplied) {
+      if (definition?.fields.length) {
+        gaps.push({code:'unavailable_characteristics',origin:'proposed',...at,key:null});
+      }
+      continue;
+    }
+    for (const [key, value] of Object.entries(wanted)) {
+      if (!Object.hasOwn(supplied, key)) continue;
+      coverage.compared++;
+      if (stable(value) === stable(supplied[key])) continue;
+      findings.push({ ...at, code: 'characteristic_changed', key, title: 'Characteristic changed',
+        owner: 'Engineering', state: 'unresolved', accepted: value, proposed: supplied[key],
+        dealer: 'Confirm the selected characteristic.', planner: 'Check units and update the proposed value.' });
+    }
+  }
+  return {
+    format: 'export-review/1', status: gaps.length ? 'incomplete' : findings.length ? 'review' : 'match',
+    profile: { id: profile.id, revision: profile.revision }, revision, documents, comparison,
+    findings: findings.sort(compareLocation), gaps: gaps.sort(compareLocation),
+    evidence, characteristics: characteristics.sort(compareLocation), coverage, excluded
+  };
+}
+
+return { basicBuilds, reviewExport };
+})();
+const file7 = (() => {
+const { stable, requireThat } = file0;
+
+// Prevent lossy JSON conversions such as a missing property becoming absent,
+// a sparse cell becoming null or an accessor changing between two reads.
+function requireJson(value, ancestors = new Set()) {
+  if (value === null || typeof value === 'boolean' || Number.isSafeInteger(value)) return;
+  if (typeof value === 'string') {
+    requireThat(value.isWellFormed(), 'evidence', 'invalid Unicode text');
+    return;
+  }
+  const array = Array.isArray(value);
+  requireThat(typeof value === 'object' && (array ? Object.getPrototypeOf(value) === Array.prototype :
+    [Object.prototype,null].includes(Object.getPrototypeOf(value))),
+    'evidence', 'expected JSON data with safe whole numbers');
+  requireThat(!ancestors.has(value) && ancestors.size < 96, 'evidence', 'cyclic or excessively nested data');
+  const keys = Object.keys(value);
+  requireThat(Reflect.ownKeys(value).length === keys.length + Number(array) &&
+    (!array || value.length === keys.length), 'evidence', 'hidden properties or sparse entries');
+  ancestors.add(value);
+  for (const [i,key] of keys.entries()) {
+    const info = Object.getOwnPropertyDescriptor(value,key);
+    requireThat(key.isWellFormed() && Object.hasOwn(info,'value') && (!array || key === String(i)),
+      'evidence', 'expected plain JSON properties');
+    requireJson(info.value,ancestors);
+  }
+  ancestors.delete(value);
+}
+
+/** Content identity for JSON snapshots. This does not authenticate their source. */
+async function fingerprint(value) {
+  requireJson(value);
+  const bytes = new TextEncoder().encode(stable(value));
+  const hash = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].map(n => n.toString(16).padStart(2, '0')).join('');
+}
+
+function digest(value, path) {
+  requireThat(typeof value === 'string' && /^[0-9a-f]{64}$/.test(value), path, 'expected a SHA-256 content reference');
+  return value;
+}
+
+return { requireJson, fingerprint, digest };
+})();
+const file8 = (() => {
+const { shape, list, text, texts, count, unique, tuple, requireThat, stable, union } = file0;
+const { attributes, normalize, profileIndex } = file4;
+
+const MAX_CONTRIBUTIONS = 100000;
+const copyKey = row => tuple(row.occurrence, row.copy);
+const slotKey = row => tuple(row.position, row.slot);
+
+function scopes(rows, path) {
+  const result = unique(list(rows, path), path, (row, at) => {
+    const keys = ['position','job','serial','plant'];
+    shape(row, at, keys);
+    for (const key of keys) text(row[key], at + '.' + key);
+    return row.position;
+  });
+  unique(rows, path, row => tuple(row.plant, row.serial));
+  return result;
+}
+
+function checkApplicability(snapshot, accepted, report) {
+  const target = scopes(snapshot.scope, 'scope');
+  const applied = scopes(snapshot.engineering.appliesTo, 'engineering.appliesTo');
+  for (const position of union(accepted, new Set([...target.keys(), ...applied.keys()]))) {
+    if (!accepted.has(position)) report('unexpected_scope', { position });
+    else if (!target.has(position) || !applied.has(position)) {
+      report('missing_scope', { position }, true);
+      target.delete(position);
+    } else if (stable(target.get(position)) !== stable(applied.get(position))) {
+      report('scope_changed', { position, expected: target.get(position), actual: applied.get(position) });
+      target.delete(position);
+    }
+  }
+  return target;
+}
+
+function checkEngineering(engineering) {
+  shape(engineering, 'engineering', ['id','revision','appliesTo','documents','occurrences']);
+  text(engineering.id, 'engineering.id');
+  text(engineering.revision, 'engineering.revision');
+  unique(list(engineering.documents, 'engineering.documents', 1), 'engineering.documents', (doc, at) => {
+    shape(doc, at, ['id','revision','content']);
+    text(doc.content, at + '.content');
+    text(doc.revision, at + '.revision');
+    return text(doc.id, at + '.id');
+  });
+  const rows = list(engineering.occurrences, 'engineering.occurrences');
+  unique(rows, 'engineering.occurrences', (row, at) => {
+    const ids = ['id','position','slot','optionPart','material','unit'];
+    shape(row, at, [...ids,'path','perUnit'], ['attributes','sourceLines']);
+    attributes(row, at);
+    if (Object.hasOwn(row,'sourceLines')) texts(row.sourceLines, at + '.sourceLines', 1);
+    for (const key of ids) text(row[key], at + '.' + key);
+    texts(row.path, at + '.path', 1);
+    count(row.perUnit, at + '.perUnit');
+    return row.id;
+  });
+  unique(rows, 'engineering.occurrences', row => tuple(row.position, row.path));
+}
+
+// The sales adapter knows how many copies came from each line. A split needs
+// an explicit copy-to-line allocation from engineering, not an input-order guess.
+function allocatedLines(part, origin, qty, where, allocations, report) {
+  // The implicit single-line allocation needs exactly the same capacity proof
+  // as a split. A quantity error must never establish extra sales provenance.
+  if (origin.qty !== qty) {
+    report('source_allocation', where, true);
+    return;
+  }
+  if (!part.sourceLines) {
+    if (origin.lines.length === 1) return () => origin.lines[0];
+    report('missing_source_allocation', where, true);
+    return;
+  }
+  const remaining = new Map(origin.lines.map(l => [l.id, l.qty]));
+  const lines = new Map(origin.lines.map(l => [l.id, l]));
+  for (const id of part.sourceLines) remaining.set(id, (remaining.get(id) ?? 0) - 1);
+  const key = slotKey(origin);
+  const identity = stable(part.sourceLines);
+  if (part.sourceLines.length !== qty || [...remaining.values()].some(n => n !== 0) ||
+      (allocations.has(key) && allocations.get(key) !== identity)) {
+    report('source_allocation', where, true);
+    return;
+  }
+  allocations.set(key, identity);
+  return copy => lines.get(part.sourceLines[copy - 1]);
+}
+
+// Expected demand is derived before reading the material plan. Preserve paths
+// and copies even when several contributions end up in one stock line.
+function expand(snapshot, review, report) {
+  const { engineering, builds } = snapshot;
+  checkEngineering(engineering);
+  const layout = profileIndex(snapshot.profile);
+  const fields = new Map(review.characteristics.map(row => [slotKey(row), row.proposed]));
+  const allocations = new Map();
+  const accepted = new Set(review.comparison.accepted_positions);
+  const scope = checkApplicability(snapshot, accepted, report);
+  const blocked = new Set(review.findings.filter(f => f.slot === null).map(f => f.position));
+  const rows = new Map();
+  for (const b of builds) {
+    if (blocked.has(b.position)) continue;
+    for (const item of b.items) rows.set(tuple(b.position, item.slot), item);
+  }
+  const origins = new Map(review.evidence.filter(e => e.kind === 'included' && accepted.has(e.position))
+    .map(e => [slotKey(e), e]));
+  const mapped = new Set();
+  const demand = new Map();
+  for (const part of engineering.occurrences) {
+    const { id: occurrence, slot, position, path } = part;
+    const key = slotKey(part);
+    const origin = origins.get(key);
+    const proposed = rows.get(key);
+    const target = scope.get(position);
+    const where = { occurrence, slot, position };
+    if (!origin || !proposed || !target) {
+      report('unlinked_occurrence', where, true);
+      continue;
+    }
+    if (path[0] !== slot || part.optionPart !== proposed.part) {
+      report('occurrence_changed', where);
+      continue;
+    }
+    mapped.add(key);
+    const gaps = [];
+    const attrs = normalize(layout, part.attributes ?? {}, 'engineering', where, gaps);
+    for (const {code,...gap} of gaps) report(code, gap, true);
+    if (gaps.length) continue;
+    if (stable(attrs) !== stable(fields.get(key))) {
+      report('engineering_characteristic', { ...where, expected:fields.get(key), actual:attrs });
+      continue;
+    }
+    requireThat(demand.size + proposed.qty <= MAX_CONTRIBUTIONS, 'engineering',
+      'too many material contributions for one snapshot');
+    const sourceFor = allocatedLines(part, origin, proposed.qty, where, allocations, report);
+    if (!sourceFor) continue;
+    const link = {
+      quote: review.comparison.quote, revision: review.revision, ...target,
+      ...where, part: origin.part, proposedPart: proposed.part,
+      attributes:attrs, engineering: engineering.id,
+      engineeringRevision: engineering.revision, path,
+      material: part.material, unit: part.unit, qty: part.perUnit
+    };
+    for (let copy = 1; copy <= proposed.qty; copy++) {
+      const line = sourceFor(copy);
+      demand.set(tuple(occurrence, copy), {
+        ...link, copy, sourceLines:[line.id], sourceLine:line.id, sourceDocument:line.document
+      });
+    }
+  }
+  for (const [key, { position, slot }] of origins) {
+    if (!mapped.has(key)) report('missing_occurrence', { position, slot }, true);
+  }
+  return demand;
+}
+
+return { MAX_CONTRIBUTIONS, copyKey, slotKey, scopes, checkEngineering, expand };
+})();
+const file9 = (() => {
+const { list, shape, text, count, requireThat, unique, byText, items } = file0;
+const { digest, fingerprint, requireJson } = file7;
+const { expand, copyKey, checkEngineering, slotKey } = file8;
+const { reviewExport, basicBuilds } = file6;
+
+// Bump this value when rules change. An approval for old rules cannot be
+// applied to an apparently identical package under a different comparison.
+const RULESET = 'quote-build/1.1';
+
+function binding(value) {
+  shape(value, 'snapshot.acceptance', ['id','reference','supersedes','cancellations']);
+  text(value.id, 'snapshot.acceptance.id');
+  text(value.reference, 'snapshot.acceptance.reference');
+  if (value.supersedes !== null) text(value.supersedes, 'snapshot.acceptance.supersedes');
+  unique(list(value.cancellations, 'cancellations'), 'cancellations', (row, at) => {
+    shape(row, at, ['position','reference']);
+    text(row.reference, at + '.reference');
+    return text(row.position, at + '.position');
+  });
+  return value;
+}
+
+/** Prepare a snapshot bound to an explicit acceptance and its change history. */
+function snapshotFor(accepted, candidate) {
+  requireThat(accepted?.type === 'accepted', 'accepted', 'expected an acceptance event');
+  const {id, reference, supersedes, cancellations, source, profile, scope} = accepted;
+  const acceptance = binding({id,reference,supersedes,cancellations});
+  if (candidate?.acceptance !== undefined) {
+    requireThat(candidate.acceptance === id, 'candidate.acceptance', 'different acceptance');
+  }
+  const {builds, engineering} = candidate ?? {};
+  return structuredClone({acceptance,source,profile,scope,builds,engineering});
+}
+
+function checkClaim(row, at) {
+  const keys = ['occurrence','position','slot','job','serial'];
+  shape(row, at, [...keys,'qty','copy'], ['sourceLine','plant']);
+  for (const key of ['sourceLine','plant']) if (Object.hasOwn(row,key)) text(row[key],at + '.' + key);
+  for (const key of keys) text(row[key], at + '.' + key);
+  count(row.copy, at + '.copy');
+  count(row.qty, at + '.qty');
+}
+
+function checkPlan(plan) {
+  shape(plan, 'plan', ['id','revision','snapshot','lines']);
+  text(plan.id, 'plan.id');
+  text(plan.revision, 'plan.revision');
+  digest(plan.snapshot, 'plan.snapshot');
+  const totals = new Map();
+  unique(list(plan.lines, 'plan.lines'), 'plan.lines', (line, path) => {
+    shape(line, path, ['id','material','unit','qty','sources']);
+    for (const key of ['id','material','unit']) text(line[key], path + '.' + key);
+    count(line.qty, path + '.qty');
+    let total = 0;
+    for (const [i, claim] of list(line.sources, path + '.sources').entries()) {
+      checkClaim(claim, path + '.sources[' + i + ']');
+      total = count(total + claim.qty, path);
+    }
+    totals.set(line.id,total);
+    return line.id;
+  });
+  return totals;
+}
+
+// Even when its acceptance is unavailable, validate a rejected package's
+// structure before incorporating the event into the evidence stream.
+function checkDetached({builds,engineering,plan}) {
+  for (const [i,build] of basicBuilds(builds).entries()) {
+    const path = 'builds[' + i + ']';
+    for (const key of ['position','quote','revision']) text(build[key],path + '.' + key);
+    items(build.items,path + '.items');
+  }
+  checkEngineering(engineering);
+  checkPlan(plan);
+}
+
+function reconcile(plan, totals, demand, evidence, report) {
+  const seen = new Set();
+  const multiplePlants = new Set([...demand.values()].map(row => row.plant)).size > 1;
+  const splits = new Set(evidence.filter(e => e.kind === 'included' && e.lines.length > 1).map(slotKey));
+  const links = new Map();
+  for (const line of plan.lines) {
+    const total = totals.get(line.id);
+    for (const claim of line.sources) {
+      const key = copyKey(claim);
+      const expected = demand.get(key);
+      const where = { line: line.id, occurrence: claim.occurrence, copy: claim.copy };
+      if (seen.has(key)) {
+        links.delete(key);
+        report('duplicate_copy', where);
+        continue;
+      }
+      seen.add(key);
+      if (!expected) { report('unexpected_copy', where); continue; }
+      if (splits.has(slotKey(expected)) && !claim.sourceLine) {
+        report('missing_source_line',where,true);
+        continue;
+      }
+      if (multiplePlants && !claim.plant) {
+        report('missing_plant',where,true);
+        continue;
+      }
+      const actual = { ...claim, material: line.material, unit: line.unit };
+      const fields = Object.keys(actual).filter(k => expected[k] !== actual[k]).sort();
+      if (fields.length) {
+        report(fields.length === 1 && fields[0] === 'qty' ? 'requirement_quantity' : 'reassigned_copy',
+          { ...where, fields, expected, actual });
+      } else {
+        links.set(key,{ ...expected, plan: plan.id, planRevision: plan.revision, line: line.id });
+      }
+    }
+    if (total !== line.qty) report('line_balance', { line: line.id, qty: line.qty, contributions: total });
+  }
+  for (const [key, row] of demand) if (!seen.has(key)) report('missing_copy', row, true);
+  return [...links.values()].sort((a, b) => byText(a.position,b.position) || byText(a.slot,b.slot) ||
+    byText(a.occurrence,b.occurrence) || a.copy - b.copy);
+}
+
+/** Check a proposed package and material plan without reserving or releasing anything. */
+async function trace(request) {
+  // Take ownership before the first asynchronous digest. Mutating the caller's
+  // object while the digest is pending must never mix two different versions.
+  requireJson(request);
+  shape(request, 'trace', ['snapshot','plan']);
+  const { snapshot, plan } = structuredClone(request);
+  shape(snapshot, 'snapshot', ['source','builds','profile','scope','engineering'], ['acceptance']);
+  if (Object.hasOwn(snapshot,'acceptance')) binding(snapshot.acceptance);
+  const totals = checkPlan(plan);
+  const { source, builds, profile } = snapshot;
+  const review = reviewExport({ source, builds, profile });
+  const issues = [];
+  let incomplete = review.gaps.length > 0;
+  const report = (code, detail, missing = false) => {
+    issues.push({ code, ...detail });
+    if (missing) incomplete = true;
+  };
+  const demand = expand(snapshot, review, report);
+  const links = reconcile(plan, totals, demand, review.evidence, report);
+  const snapshotId = await fingerprint(snapshot);
+  const packageId = await fingerprint({ rules:RULESET, snapshot, plan });
+  if (plan.snapshot !== snapshotId) {
+    return { rules:RULESET, status: 'stale', snapshotId, packageId, review, links: [],
+      issues: [{ code: 'stale_snapshot', referenced: plan.snapshot, current: snapshotId }] };
+  }
+  const status = incomplete ? 'incomplete' : issues.length || review.findings.length ? 'review' : 'match';
+  return { rules:RULESET, status, snapshotId, packageId, review, issues, links };
+}
+
+return { RULESET, snapshotFor, checkDetached, trace };
+})();
+const file10 = (() => {
+const { count, list, oneOf, requireThat, shape, text, unique, tuple, stable } = file0;
+const { digest } = file7;
+const { attributes } = file4;
+
+const bound = ['candidate', 'packageId'];
+const types = {
+  proposal: ['source'],
+  accepted: ['source','profile','scope','reference','supersedes','cancellations'],
+  candidate: ['acceptance','builds','engineering','plan'],
+  approval: [...bound,'reference','deviations'],
+  deviation: [...bound,'reference','position','slot','from','to','qty'],
+  revoked: [...bound,'decision','reference'],
+  withdrawn: [...bound,'reference'],
+  attempt: [...bound,'approval','stage','copies'],
+  receipt: ['attempt','packageId','allocationId','outcome','reference'],
+  observed: ['attempt','receipt','supersedes','reference','items']
+};
+const strings = new Set(['candidate','acceptance','stage','attempt','approval','receipt','reference','decision','from','to','slot','position']);
+const unitKey = row => tuple(row.position, row.slot, row.copy);
+
+function unit(row, path, inspection) {
+  shape(row, path, ['position','slot','copy', ...(inspection ? ['job','plant','serial','part','materials'] : [])],
+    inspection ? ['attributes'] : []);
+  text(row.position, path + '.position');
+  text(row.slot, path + '.slot');
+  count(row.copy, path + '.copy');
+  if (inspection) {
+    text(row.plant, path + '.plant');
+    text(row.job, path + '.job');
+    text(row.serial, path + '.serial');
+    text(row.part, path + '.part');
+    attributes(row, path);
+    unique(list(row.materials, path + '.materials'), path + '.materials', (item, at) => {
+      shape(item, at, ['occurrence','material','unit','qty']);
+      count(item.qty, at + '.qty');
+      text(item.unit, at + '.unit');
+      text(item.material, at + '.material');
+      return text(item.occurrence, at + '.occurrence');
+    });
+  }
+  return unitKey(row);
+}
+
+function readHistory(packet) {
+  shape(packet, 'history', ['format','events']);
+  oneOf(packet.format, 'history.format', ['handoff/1']);
+  const seen = new Map();
+  const events = [];
+  for (const [i, event] of list(packet.events, 'history.events').entries()) {
+    const at = 'events[' + i + ']';
+    const type = oneOf(event?.type, at + '.type', Object.keys(types));
+    shape(event, at, ['type','seq','id', ...types[type]]);
+    text(event.id, at + '.id');
+    count(event.seq, at + '.seq');
+    for (const key of types[type]) if (strings.has(key)) text(event[key], at + '.' + key);
+    if ('packageId' in event) digest(event.packageId, at + '.packageId');
+    if ('supersedes' in event && event.supersedes !== null) text(event.supersedes, at + '.supersedes');
+    if (type === 'accepted') {
+      unique(list(event.cancellations, at + '.cancellations'), at + '.cancellations', (c, path) => {
+        shape(c, path, ['position','reference']);
+        text(c.reference, path + '.reference');
+        return text(c.position, path + '.position');
+      });
+    }
+    if (type === 'receipt') {
+      digest(event.allocationId, at + '.allocationId');
+      oneOf(event.outcome, at + '.outcome', ['committed','not_committed']);
+    }
+    if (type === 'approval') {
+      unique(list(event.deviations, at + '.deviations'), at + '.deviations', text);
+    }
+    if (type === 'deviation') count(event.qty, at + '.qty');
+    if (type === 'attempt') unique(list(event.copies, at + '.copies', 1), at + '.copies', (r,p) => unit(r,p,false));
+    if (type === 'observed') unique(list(event.items, at + '.items'), at + '.items', (r,p) => unit(r,p,true));
+    if (seen.has(event.id)) {
+      requireThat(stable(seen.get(event.id)) === stable(event), at, 'event ID reused with different evidence');
+      continue;
+    }
+    requireThat(event.seq === events.length + 1, at, 'missing or unordered event sequence');
+    seen.set(event.id, event);
+    events.push(event);
+  }
+  return events;
+}
+
+return { unitKey, readHistory };
+})();
+const file11 = (() => {
+const { tuple, stable, union } = file0;
+const { profileIndex, normalize } = file4;
+const { unitKey } = file10;
+const { slotKey } = file8;
+
+const physicalKey = row => tuple(row.plant, row.serial, row.slot, row.copy);
+
+// An option copy may require many BOM occurrences. All must be observed.
+function unitsFor(audit, drawingSetId) {
+  const attributes = new Map(audit.review.characteristics.map(row => [slotKey(row), row.proposed]));
+  const units = new Map();
+  for (const row of audit.links) {
+    const key = unitKey(row);
+    const { position, slot, copy, plant, serial, job, proposedPart, occurrence, material, unit, qty } = row;
+    if (!units.has(key)) units.set(key, {
+      position, slot, copy, plant, serial, job, part: proposedPart,
+      engineering:row.engineering, engineeringRevision:row.engineeringRevision, drawingSetId,
+      attributes: attributes.get(slotKey(row)), materials: [],
+      selectedPart:row.part, sourceLine:row.sourceLine, sourceDocument:row.sourceDocument, paths:[]
+    });
+    units.get(key).materials.push({ occurrence, material, unit, qty });
+    units.get(key).paths.push({occurrence, path:row.path});
+  }
+  return units;
+}
+
+function inspectStage(stage, event, profile) {
+  const layout = profileIndex(profile);
+  const expected = new Map(stage.units.map(row => [unitKey(row), row]));
+  const actual = new Map(event.items.map(row => [unitKey(row), row]));
+  const differences = [];
+  const gaps = [];
+  for (const key of union(expected, actual)) {
+    const target = expected.get(key);
+    const observed = actual.get(key);
+    const { position, slot, copy } = target ?? observed;
+    const at = { position, slot, copy };
+    if (!target) { differences.push({ code: 'unexpected_observation', ...at }); continue; }
+    if (!observed) { gaps.push({ code: 'missing_observation', ...at }); continue; }
+    const attrs = normalize(layout, observed.attributes ?? {}, 'as_built', at, gaps);
+    for (const name of ['plant','job','serial','part']) {
+      if (target[name] !== observed[name]) differences.push({
+        code: 'as_built_' + name, ...at, expected: target[name], actual: observed[name]
+      });
+    }
+    for (const [name, value] of Object.entries(attrs)) {
+      if (stable(value) !== stable(target.attributes[name])) differences.push({
+        code: 'as_built_characteristic', ...at, key: name, expected: target.attributes[name], actual: value
+      });
+    }
+    const materials = new Map(target.materials.map(row => [row.occurrence, row]));
+    const consumed = new Map(observed.materials.map(row => [row.occurrence, row]));
+    for (const occurrence of union(materials, consumed)) {
+      if (!consumed.has(occurrence)) gaps.push({ code: 'unconfirmed_material', ...at, occurrence });
+      else if (stable(materials.get(occurrence)) !== stable(consumed.get(occurrence))) {
+        differences.push({ code: 'as_built_material', ...at, occurrence,
+          expected: materials.get(occurrence) ?? null, actual: consumed.get(occurrence) });
+      }
+    }
+  }
+  return { ...event, status: gaps.length ? 'incomplete' : differences.length ? 'review' : 'match', differences, gaps };
+}
+
+return { physicalKey, unitsFor, inspectStage };
+})();
+const file12 = (() => {
+const { stable, byText } = file0;
+const { adaptQuote } = file5;
+const { profileIndex } = file4;
+const { scopes, slotKey } = file8;
+const { readHistory, unitKey } = file10;
+const { physicalKey, unitsFor, inspectStage } = file11;
+const { trace, snapshotFor, RULESET, checkDetached } = file9;
+const { fingerprint, requireJson } = file7;
+
+function acceptedPositions(quote) {
+  return quote.positions.filter(row => row.decision === 'accepted').map(row => row.position).sort();
+}
+
+function candidateState(candidate) {
+  const { audit } = candidate;
+  if (candidate.withdrawn) return 'withdrawn';
+  if (audit.status === 'stale' || audit.status === 'incomplete') return audit.status;
+  if (candidate.conflicts.length) return 'requires_reconciliation';
+  if (audit.issues.length || audit.review.findings.some(f => f.code !== 'part_changed' ||
+      !candidate.deviations.has(slotKey(f)))) return 'review';
+  if (!candidate.units.size) return 'no_requirements';
+  return candidate.approval ? 'reviewed' : 'awaiting_approval';
+}
+
+// The ledger consumes observations of downstream actions. No method authorizes,
+// sends, retries or commits an ERP command.
+class Ledger {
+  quote = null;
+  acceptance = null;
+  current = null;
+  pending = null;
+  pendingDisputes = [];
+  accepted = [];
+  proposals = [];
+  candidates = [];
+  packages = new Map();
+  decisions = [];
+  attempts = new Map();
+  stages = [];
+  committed = new Map();
+  receipts = new Map();
+  inspections = new Set();
+  conflicts = [];
+  rejected = [];
+  timeline = [];
+
+  get status() {
+    if (this.pending) return 'pending_reconciliation';
+    if (this.conflicts.length) return 'requires_reconciliation';
+    if (!this.acceptance) return this.proposals.length ? 'proposed' : 'empty';
+    if (!this.current) return !this.acceptance.positions.length && this.acceptance.cancellations.length
+      ? 'cancelled' : 'accepted';
+    const state = candidateState(this.current);
+    if (state !== 'reviewed') return state;
+    const observations = this.stages.map(s => s.observations.at(-1));
+    if (observations.some(o => o && o.status !== 'match')) return 'as_built_review';
+    if (!this.stages.length) return 'reviewed';
+    if (this.committed.size < this.current.units.size) return 'partially_released';
+    if (observations.some(o => !o)) return 'awaiting_observation';
+    return this.stages.some(s => s.deviations.length) ? 'complete_with_deviation' : 'complete';
+  }
+
+  accept(event) {
+    const { quote } = adaptQuote(event.source);
+    profileIndex(event.profile);
+    const targets = scopes(event.scope, 'accepted.scope');
+    const positions = acceptedPositions(quote);
+    if (this.quote && this.quote !== quote.id) return 'quote_mismatch';
+    if (event.supersedes !== (this.acceptance?.id ?? null)) return 'wrong_predecessor';
+    if (this.accepted.some(a => a.revision === quote.revision || a.reference === event.reference)) {
+      return 'reused_acceptance';
+    }
+    // Check for a dispute over a committed unit even if the successor is
+    // rejected for incomplete cancellation or contradictory scope evidence.
+    const included = new Set(positions);
+    const disputes = row => {
+      const target = targets.get(row.position);
+      return !included.has(row.position) || !target || target.plant !== row.plant ||
+        target.serial !== row.serial || target.job !== row.job;
+    };
+    const disputed = [...this.committed.values()].some(disputes);
+    if (disputed) this.conflicts.push({code:'released_scope_changed',id:event.id});
+    const removed = (this.acceptance?.positions ?? []).filter(p => !targets.has(p));
+    const wrongScope = stable([...targets.keys()].sort()) !== stable(positions);
+    const wrongCancellations = stable(removed) !== stable(event.cancellations.map(c => c.position).sort());
+    if (wrongScope || wrongCancellations) {
+      // A missing receipt does not tell us whether the challenged copy was
+      // committed. Keep the dispute with this attempt until its outcome arrives.
+      if (!disputed && this.pending?.units.some(disputes)) this.pendingDisputes.push(event.id);
+      return wrongScope?'acceptance_scope':'cancellation_evidence';
+    }
+    if (disputed) return 'released_scope_changed';
+    this.quote = quote.id;
+    this.current = null;
+    this.acceptance = { ...event, revision: quote.revision, positions };
+    this.accepted.push(this.acceptance);
+  }
+
+  async candidate(event) {
+    if (!this.acceptance || event.acceptance !== this.acceptance.id) {
+      checkDetached(event);
+      return 'stale_acceptance';
+    }
+    const audit = await trace({snapshot:snapshotFor(this.acceptance,event),plan:event.plan});
+    // All supplied drawings apply to the package. Ignore only their list order.
+    // Committed copies retain this identity across later positions or plans.
+    const drawingSetId = await fingerprint([...event.engineering.documents].sort((a,b)=>byText(a.id,b.id)));
+    const units = unitsFor(audit,drawingSetId);
+    const physical = new Map([...units.values()].map(row => [physicalKey(row), row]));
+    const conflicts = [];
+    for (const [key, row] of this.committed) {
+      if (stable(physical.get(key)) !== stable(row)) conflicts.push({ code: 'changed_after_release', unit: row });
+    }
+    const report = { id: event.id, acceptance: event.acceptance, audit, conflicts };
+    this.candidates.push(report);
+    this.current = { ...report, units, approval: null, unrevokedApprovals:new Set(),
+      deviations: new Map(), withdrawn: false };
+    this.packages.set(event.id, this.current);
+  }
+
+  decision(event, c) {
+    if (this.decisions.some(d => d.reference === event.reference)) return 'reused_decision';
+    if (event.type === 'withdrawn') {
+      c.withdrawn = true;
+      if (this.stages.some(s => s.candidate === c.id)) {
+        this.conflicts.push({ code:'withdrawn_after_release', id:event.id });
+      }
+    } else if (event.type === 'revoked') {
+      // Losing applicability to a new stage does not erase the authority
+      // cited on a committed stage. It can still be recalled independently.
+      if (c.unrevokedApprovals.delete(event.decision)) {
+        if (c.approval?.id === event.decision) c.approval = null;
+      } else {
+        const entry = [...c.deviations.entries()].find(([, value]) => value.id === event.decision);
+        if (!entry) return 'unknown_decision';
+        c.deviations.delete(entry[0]);
+        c.approval = null;
+      }
+      if (this.stages.some(s => s.approval === event.decision || s.deviations.includes(event.decision))) {
+        this.conflicts.push({ code: 'revoked_after_release', id: event.id });
+      }
+    } else if (event.type === 'deviation') {
+      const f = c.audit.review.findings.find(row => row.code === 'part_changed' && slotKey(row) === slotKey(event));
+      if (!f || f.accepted.part !== event.from || f.proposed.part !== event.to ||
+          f.accepted.qty !== event.qty || f.proposed.qty !== event.qty ||
+          c.audit.status !== 'review' || c.deviations.has(slotKey(event))) return 'deviation_scope';
+      c.deviations.set(slotKey(event), event);
+    } else {
+      if (candidateState(c) !== 'awaiting_approval') return 'unresolved_package';
+      const applicable = [...c.deviations.values()].map(d => d.id).sort();
+      if (stable(applicable) !== stable([...event.deviations].sort())) return 'deviation_scope';
+      c.approval = event;
+      c.unrevokedApprovals.add(event.id);
+    }
+    this.decisions.push(event);
+  }
+
+  async attempt(event) {
+    const c = this.current;
+    if (candidateState(c) !== 'reviewed' || this.conflicts.length ||
+        this.status === 'as_built_review') return 'unresolved_package';
+    if (event.approval !== c.approval.id) return 'stale_approval';
+    if (this.stages.some(s => s.stage === event.stage)) return 'duplicate_stage';
+    const units = [];
+    for (const copy of event.copies) {
+      const unit = c.units.get(unitKey(copy));
+      if (!unit) return 'unknown_copy';
+      if (this.committed.has(physicalKey(unit))) return 'overlapping_release';
+      units.push(unit);
+    }
+    const deviations = [...new Set(units.map(u => c.deviations.get(slotKey(u))?.id).filter(Boolean))];
+    // A package can be released in disjoint stages. Bind the exact attempted
+    // allocation and decision records, including references to the authority.
+    const allocationId = await fingerprint({
+      attempt:event, approval:c.approval, deviations:[...c.deviations.values()]
+    });
+    this.pending = {
+      ...event, acceptance: this.acceptance.id, allocationId,
+      deviations, units, receipt: null, observations: []
+    };
+    this.attempts.set(event.id, this.pending);
+  }
+
+  receipt(event) {
+    const a = this.attempts.get(event.attempt);
+    if (!a || a.packageId !== event.packageId || a.allocationId !== event.allocationId ||
+        a.receipt || this.receipts.has(event.reference)) {
+      if (event.outcome === 'committed' || a?.receipt?.outcome === 'committed') {
+        this.conflicts.push({ code: 'unreconciled_receipt', id: event.id, attempt: event.attempt });
+      }
+      return 'receipt_conflict';
+    }
+    a.receipt = event;
+    this.receipts.set(event.reference, event.attempt);
+    if (event.outcome === 'committed') {
+      for (const id of this.pendingDisputes) this.conflicts.push({code:'released_scope_changed',id});
+      for (const unit of a.units) this.committed.set(physicalKey(unit), unit);
+      this.stages.push(a);
+      if (this.current?.id !== a.candidate || this.current.withdrawn || this.current.approval?.id !== a.approval) {
+        this.conflicts.push({ code: 'authority_changed_during_release', id: event.id });
+      }
+    }
+    this.pendingDisputes = [];
+    this.pending = null;
+  }
+
+  observe(event) {
+    const stage = this.attempts.get(event.attempt);
+    if (stage?.receipt?.outcome !== 'committed') return 'unreleased_observation';
+    if (event.receipt !== stage.receipt.reference) return 'observation_receipt';
+    if ((stage.observations.at(-1)?.id ?? null) !== event.supersedes) return 'stale_observation';
+    if (this.inspections.has(event.reference)) return 'reused_observation';
+    const profile = this.accepted.find(a => a.id === stage.acceptance).profile;
+    stage.observations.push(inspectStage(stage, event, profile));
+    this.inspections.add(event.reference);
+  }
+
+  async apply(event) {
+    if (event.type === 'proposal') {
+      const { quote } = adaptQuote(event.source);
+      if (this.quote && this.quote !== quote.id) return 'quote_mismatch';
+      this.quote = quote.id;
+      this.proposals.push(event);
+      return;
+    }
+    if (event.type === 'receipt') return this.receipt(event);
+    if (event.type === 'observed') return this.observe(event);
+    // A customer change must not be forgotten just because an ERP reply is late.
+    if (event.type === 'accepted') return this.accept(event);
+    const recall = ['revoked','withdrawn'].includes(event.type);
+    if (this.pending && !recall) {
+      if (event.type === 'candidate') checkDetached(event);
+      return 'pending_reconciliation';
+    }
+    if (event.type === 'candidate') return this.candidate(event);
+    const c = this.packages.get(event.candidate);
+    if (!c || c.audit.packageId !== event.packageId || (!recall && c !== this.current) ||
+        (c.withdrawn && event.type !== 'revoked')) return 'stale_candidate';
+    if (event.type === 'attempt') return this.attempt(event);
+    return this.decision(event,c);
+  }
+
+  async result(events) {
+    for (const event of events) {
+      const code = await this.apply(event);
+      if (code) this.rejected.push({ id: event.id, code });
+      this.timeline.push({ id: event.id, type: event.type, seq: event.seq, status: this.status,
+        acceptance: this.acceptance?.id ?? null, candidate: this.current?.id ?? null, rejected: code ?? null });
+    }
+    return {
+      format: 'handoff-review/2', rules:RULESET, status: this.status, quote: this.quote,
+      evidenceId: await fingerprint({rules:RULESET,events}),
+      acceptance: this.acceptance?.id ?? null, candidate: this.current?.id ?? null,
+      pending: this.pending, conflicts: this.conflicts, rejected: this.rejected,
+      timeline: this.timeline, acceptances: this.accepted, proposals: this.proposals,
+      candidates: this.candidates, decisions: this.decisions, stages: this.stages,
+      uncommitted: [...this.attempts.values()].filter(a => a.receipt?.outcome === 'not_committed')
+    };
+  }
+}
+
+/** Deterministic replay, from a complete, ordered, single-quote evidence stream. */
+async function replay(history) {
+  requireJson(history);
+  return new Ledger().result(readHistory(structuredClone(history)));
+}
+
+return { replay };
+})();
+const file13 = (() => {
+// Create text nodes for all input and evidence. No packet content enters HTML.
+function el(name, attrs = {}, ...children) {
+  const node = document.createElement(name);
+  for (const [key,value] of Object.entries(attrs)) {
+    if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else if (value !== undefined && value !== null) node.setAttribute(key, value);
+  }
+  for (const part of children.flat(Infinity)) {
+    if (part !== undefined && part !== null && part !== false) node.append(part);
+  }
+  return node;
+}
+const box = (css, ...nodes) => el('div', { class: css }, ...nodes);
+const action = (label, onclick, css = '') => el('button', { type:'button', class:css, onclick }, label);
+const para = (value, css = '') => el('p', { class:css }, value);
+const title = (value, level = 2) => el('h' + level, {}, value);
+function table(headers, rows, description) {
+  return el('table', { 'aria-label': description },
+    el('thead', {}, el('tr', {}, headers.map(h => el('th', { scope:'col' }, h)))),
+    el('tbody', {}, rows.map(row => el('tr', {}, row.map((cell, i) =>
+      el('td', { 'data-label':headers[i] },cell))))));
+}
+function save(name, value) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2) + '\n'], { type:'application/json' }));
+  const anchor = el('a', { href:url, download:name });
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function screen(...nodes) {
+  const region = document.querySelector('main');
+  region.replaceChildren(...nodes);
+  const heading = region.querySelector('h1');
+  if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll:true }); }
+  scrollTo(0, 0);
+}
+
+return { el, box, action, para, title, table, save, screen };
+})();
+const file14 = (() => {
+const { el, box, para, title, table } = file13;
+
+function readable(code) {
+  return code.replaceAll('_',' ').replace(/^./, c => c.toUpperCase());
+}
+function badge(status) {
+  const good = ['match','complete','committed','recorded'];
+  const caution = ['stale','incomplete','revoked','withdrawn','rejected','requires_reconciliation'];
+  const css = good.includes(status) ? 'ok' : caution.includes(status) ? 'bad' : 'review';
+  return el('span', { class:'pill ' + css }, readable(status));
+}
+function details(label, ...children) {
+  return el('details', {}, el('summary', {}, label), ...children);
+}
+function raw(label, obj) {
+  return details(label,el('pre',{}, JSON.stringify(obj,null,2)));
+}
+function grid(headers,rows,caption) {
+  return box('sheet', table(headers, rows, caption));
+}
+function value(v) {
+  if (v === null || v === undefined) return 'None';
+  if (typeof v === 'string') return v;
+  if (Array.isArray(v)) return v.length ? v.map(value).join('  /  ') : 'None';
+  if ('part' in v) return v.part + '  ×  ' + v.qty;
+  if ('quote' in v) return v.quote + '  ·  Rev ' + v.revision + '  ·  Pos ' + v.position;
+  if ('unit' in v) return v.value + ' ' + v.unit;
+  return JSON.stringify(v);
+}
+function location(row) {
+  return [row.position && 'Position ' + row.position, row.slot && 'Slot ' + row.slot,
+    row.key, row.occurrence && 'Occurrence ' + row.occurrence, row.copy && 'Copy ' + row.copy,
+    row.line && 'Line ' + row.line].filter(Boolean).join('   /   ');
+}
+function finding(f, report, role) {
+  const lines = report.evidence?.filter(e => e.position === f.position && e.slot === f.slot)
+    .flatMap(e => e.lines.map(l => l.document + ' · ' + l.id));
+  const source = lines?.length ? lines : report.documents;
+  const instruction = role === 'dealer' ? f.dealer : f.planner;
+  const expected = f.offered && !f.accepted ? 'Offered only · ' + value(f.offered)
+    : f.decision === 'deferred' ? 'Deferred' : value(f.accepted);
+  return el('article',{class:'finding stack'},
+    box('row',box('',para(location(f),'eyebrow'), title(f.title,3)),el('span',{class:'owner'},f.owner + ' review')),
+    box('pair',box('value',para('Accepted'),el('strong',{class:'mono'}, expected)),
+      el('span',{class:'arrow','aria-hidden':'true'},'→'),
+      box('value changed',para('Proposed'), el('strong',{class:'mono'}, value(f.proposed)))),
+    f.sameReferencePrice ? para('Both reference prices are equal. The selected part changed.','muted evidence') : null,
+    box('instruction', el('strong', {}, role === 'dealer' ? 'Dealer' : 'Production planner'), para(instruction)),
+    para('Evidence · ' + (source?.length ? source.join('   /   ') : 'No supporting documents listed'), 'muted evidence'));
+}
+
+function reviewFindings(report, role) {
+  const findings = report.findings;
+  const gaps = report.gaps ?? [];
+  const count = findings.length;
+  return box('panel stack',box('row',title('Configuration check'),badge(report.status)),
+    count === 0 && gaps.length === 0 ? para('All accepted positions and supplied options agree.','muted') : null,
+    report.coverage ? para(report.coverage.mappedSlots + ' of ' + report.coverage.acceptedSlots +
+      ' accepted slots mapped · ' + report.coverage.compared + ' of ' + report.coverage.required +
+      ' required characteristics compared.', 'muted evidence') : null,
+    gaps.map(g => box('note bad',el('strong',{},readable(g.code)),para(location(g) + ' · ' + readable(g.origin)))),
+    findings.map(f => finding(f, report, role)),
+    report.excluded?.length ? para('Excluded from configuration · ' +
+      report.excluded.map(line => line.kind + ' ' + line.id + ' in ' + line.document).join(', '),'muted evidence') : null);
+}
+
+function comparisonTable(quote, builds, report) {
+  const rows = [];
+  for (const p of quote.positions) {
+    const refs = builds.filter(b => b.position === p.position);
+    const comparable = p.decision === 'accepted' && refs.length === 1 &&
+      refs[0].quote === quote.id && refs[0].revision === quote.revision;
+    if (!comparable) {
+      rows.push([p.position, '—', readable(p.decision), refs.length + (refs.length === 1 ? ' build' : ' builds'),
+        p.decision === 'deferred' && !refs.length ? 'Skipped' : badge('review')]);
+      continue;
+    }
+    const wanted = new Map(p.included.map(i => [i.slot,i]));
+    const actual = new Map(refs[0].items.map(i => [i.slot,i]));
+    for (const slot of [...new Set([...wanted.keys(),...actual.keys()])].sort()) {
+      const marked = [...report.findings, ...(report.gaps ?? [])].some(r => r.position === p.position && r.slot === slot);
+      rows.push([p.position,slot,value(wanted.get(slot)),value(actual.get(slot)),badge(marked ? 'review' : 'match')]);
+    }
+    if (!wanted.size && !actual.size) rows.push([p.position,'—','None','None',badge('match')]);
+  }
+  for (const item of builds) if (!quote.positions.some(p => p.position === item.position)) {
+    rows.push([item.position,'—','Unknown',item.quote + ' · ' + item.revision,badge('review')]);
+  }
+  const attrs = (report.characteristics ?? []).flatMap(item =>
+    [...new Set([...Object.keys(item.accepted),...Object.keys(item.proposed ?? {})])].sort()
+      .map(key => [item.position,item.slot,key,value(item.accepted[key]),value(item.proposed?.[key])]));
+  return box('panel stack',title('Position details'),
+    grid(['Position','Slot','Accepted','Proposed','Check'],rows,'Position details'),
+    attrs.length ? [title('Characteristics',3),grid(['Position','Slot','Field','Accepted','Proposed'],attrs,'Characteristics')] : null,
+    report.evidence?.length ? raw('Source lines',report.evidence) : null,
+    para('Quote documents · ' + (report.documents.join('   /   ') || 'None'), 'muted evidence'));
+}
+
+function materialTable(audit) {
+  return box('panel stack',box('row',title('Material trace'),badge(audit.status)),
+    audit.status === 'stale' ? para('This plan refers to a different snapshot. Regenerate the plan before relying on its links.','note bad') : null,
+    audit.issues.map(i => raw(readable(i.code) + '   ' + location(i),i)),
+    audit.links.length ? grid(['Position / slot','Source','Plant / serial / job','Engineering / path','Copy','Demand','Plan line'],
+      audit.links.map(r => [
+        r.position + ' · ' + r.slot, r.sourceDocument + ' · ' + r.sourceLine,
+        [r.plant,r.serial,r.job].join(' / '),
+        box('',r.engineeringRevision + ' · ' + r.occurrence,para(r.path.join(' / '),'muted')),
+        r.copy, r.material + ' × ' + r.qty + ' ' + r.unit,r.line
+      ]),'Material contributions') : para('No material links to show.','muted'),
+    raw('Package and snapshot identifiers',{packageId:audit.packageId,snapshotId:audit.snapshotId}));
+}
+
+return { readable, badge, details, raw, grid, reviewFindings, comparisonTable, materialTable };
+})();
+const file15 = (() => {
+const { text, shape } = file0;
+const { unitKey } = file10;
+const { slotKey } = file8;
+const { replay } = file12;
+
+function observation(event, ids, target) {
+  const seen = new Set(ids);
+  for (const row of event.items) {
+    if (row.serial === target.serial && row.plant === target.plant) seen.add(unitKey(row));
+  }
+  const belongs = row => seen.has(unitKey(row));
+  const differences = event.differences.filter(belongs);
+  const gaps = event.gaps.filter(belongs);
+  return {
+    id:event.id, reference:event.reference, supersedes:event.supersedes,
+    status:gaps.length ? 'incomplete' : differences.length ? 'review' : 'match',
+    stageStatus:event.status, items:event.items.filter(belongs), differences, gaps
+  };
+}
+
+function statusFor(report, stages, observedElsewhere) {
+  const unexpected = observedElsewhere.some(s=>s.observations.at(-1).items.length>0);
+  if (!stages.length && !unexpected) return 'unknown_serial';
+  if (report.conflicts.length || report.status === 'requires_reconciliation') return 'requires_reconciliation';
+  if (unexpected) return 'as_built_review';
+  if (stages.some(stage => {
+    const last = stage.observations.at(-1);
+    return last && last.status !== 'match';
+  })) return 'as_built_review';
+  if (stages.some(stage => !stage.observations.length)) return 'incomplete';
+  return stages.some(stage => stage.deviations.length) ? 'recorded_with_deviation' : 'recorded';
+}
+
+function stageRecord(report, stage, units) {
+  // Only released copies are returned. The status of the complete history is
+  // separate from the observations on this serial and the enclosing stage.
+  const ids = new Set(units.map(unitKey));
+  const slots = new Set(units.map(slotKey));
+  const belongs = row => ids.has(unitKey(row));
+  const inScope = row => slots.has(slotKey(row));
+  const source = report.acceptances.find(a => a.id === stage.acceptance);
+  const {audit} = report.candidates.find(c => c.id === stage.candidate);
+  const links = audit.links.filter(belongs);
+  const claims = new Map(links.map(row => [unitKey(row),row]));
+  const selected = new Map(audit.review.evidence.filter(row => row.kind === 'included')
+    .map(row => [slotKey(row), row]));
+  const values = new Map(audit.review.characteristics.map(row => [slotKey(row),row.accepted]));
+  const accepted = units.map(unit => {
+    const {position,slot,copy} = unit;
+    const {part,attributes} = selected.get(slotKey(unit));
+    const {sourceLine,sourceDocument} = claims.get(unitKey(unit));
+    return {position,slot,copy,part,attributes,normalized:values.get(slotKey(unit)),sourceLine,sourceDocument};
+  });
+  return {
+    stage:stage.stage, receipt:stage.receipt.reference, acceptance:source.reference,
+    revision:source.revision, documents:audit.review.documents, packageId:stage.packageId,
+    allocationId:stage.allocationId,
+    approval:report.decisions.find(d => d.id === stage.approval).reference,
+    accepted, links, units,
+    findings:audit.review.findings.filter(inScope),
+    deviations:report.decisions.filter(d => stage.deviations.includes(d.id) && inScope(d)),
+    observations:stage.observations.map(o => observation(o,ids,units[0]))
+  };
+}
+
+/** Reconstruct a historical configuration without looking up the current catalog. */
+async function serviceRecord(history, scope) {
+  shape(scope,'service',['plant','serial']);
+  const plant = text(scope.plant,'plant');
+  const serial = text(scope.serial,'serial');
+  const report = await replay(history);
+  const stages = [];
+  const observedElsewhere = [];
+  for (const stage of report.stages) {
+    const units = stage.units.filter(u => u.plant === plant && u.serial === serial);
+    if (units.length) stages.push(stageRecord(report,stage,units));
+    else if (stage.observations.some(o=>o.items.some(u=>u.plant===plant && u.serial===serial))) {
+      // A misdirected inspection counts for the reported serial too. Keep
+      // corrections without inventing a committed copy for that serial.
+      observedElsewhere.push({
+        stage:stage.stage,receipt:stage.receipt.reference,packageId:stage.packageId,allocationId:stage.allocationId,
+        observations:stage.observations.map(o=>observation(o,[],{plant,serial}))
+      });
+    }
+  }
+  return {
+    format:'service-record/2', rules:report.rules, status:statusFor(report,stages,observedElsewhere),
+    quote:report.quote, plant, serial, historyStatus:report.status, evidenceId:report.evidenceId, stages,observedElsewhere
+  };
+}
+
+return { serviceRecord };
+})();
+const file16 = (() => {
+const { el, box, title, para } = file13;
+const { badge, grid, raw, readable, details, materialTable, reviewFindings, comparisonTable } = file14;
+const { adaptQuote } = file5;
+const { serviceRecord } = file15;
+
+function measured(part, values) {
+  const details = Object.entries(values ?? {}).map(([name, value]) => {
+    const measure = typeof value === 'string' ? value : value.value + ' ' + value.unit;
+    return para(name + ' · ' + measure, 'muted');
+  });
+  return details.length ? box('',part,details) : part;
+}
+
+function decisionHistory(report, candidate) {
+  const decisions = report.decisions.filter(d => d.candidate === candidate.id);
+  if (!decisions.length) return null;
+  const revoked = new Set(decisions.filter(d => d.type === 'revoked').map(d => d.decision));
+  const events = decisions.map(d => {
+    const name = d.type === 'deviation' ? 'Substitution' : readable(d.type);
+    const subject = d.type === 'deviation' ? [d.position,d.slot,d.from + ' → ' + d.to,'Qty ' + d.qty].join(' · ') :
+      d.type === 'revoked' ? 'Decision ' + d.decision : 'Package ' + candidate.id;
+    return [name,d.reference,subject,revoked.has(d.id) ? badge('revoked') : 'Recorded'];
+  });
+  return box('record stack',title('External decision history',3),
+    grid(['Event','Reference','Scope','Record'],events,'Decision history ' + candidate.id),
+    para('The original comparison stays visible. Consult the recorded decisions and current history status before acting.',
+      'muted evidence'));
+}
+
+function servicePanel(packet, history) {
+  const units = history.stages.flatMap(stage =>
+    [...stage.units,...stage.observations.flatMap(o=>o.items)]);
+  const choices = [...new Map(units.map(u => [JSON.stringify([u.plant,u.serial]),u])).values()];
+  const result = box('stack');
+  const select = el('select',{'aria-label':'Service record'},el('option',{value:''},'Select plant and serial'),
+    choices.map((u,i) => el('option',{value:i}, u.plant + '  /  ' + u.serial)));
+  let current = 0;
+  select.addEventListener('change', async () => {
+    const load = ++current;
+    result.replaceChildren();
+    if (!select.value) return;
+    const {plant,serial} = choices[Number(select.value)];
+    try {
+      const record = await serviceRecord(packet,{plant,serial});
+      if (load !== current) return;
+      result.replaceChildren(badge(record.status),...record.observedElsewhere.map(other => {
+        const last = other.observations.at(-1);
+        const active = last.items.length>0;
+        return box('record stack',title('Inspection outside the release · ' + other.stage,3),
+          para(active ? 'This serial was observed in a stage with no committed copy for it. Check the inspection and receipt.' :
+            'A later inspection removed this serial from the stage. The earlier observation is retained.',
+            active?'note bad':'note'),
+          raw('Inspection evidence for ' + other.stage,other));
+      }),...record.stages.map(stage => box('record stack',
+        title(stage.stage + ' · ' + stage.receipt,3),
+        para('Acceptance ' + stage.acceptance + ' · Rev ' + stage.revision + ' · Approval ' + stage.approval,'muted evidence'),
+        para('Engineering ' + stage.units[0].engineering + ' · Rev ' + stage.units[0].engineeringRevision,'muted evidence'),
+        grid(['Position','Slot','Copy','Accepted','Planned','Observed'], stage.units.map(u => {
+          const accepted = stage.accepted.find(r => r.position === u.position && r.slot === u.slot && r.copy === u.copy);
+          const observation = stage.observations.at(-1);
+          const row = observation?.items.find(r => r.position === u.position && r.slot === u.slot && r.copy === u.copy);
+          return [u.position,u.slot,u.copy,measured(accepted.part,accepted.attributes),
+            measured(u.part,u.attributes),row ? measured(row.part + ' · ' + row.serial,row.attributes) : 'Unconfirmed'];
+        }),'Service record ' + stage.stage),
+        stage.deviations.map(d => para('Recorded deviation ' + d.reference + ' · ' + d.from + ' to ' + d.to, 'note review')),
+        raw('Evidence for ' + stage.stage,stage))));
+    } catch (error) {
+      if (load === current) result.replaceChildren(para(error.message,'note bad'));
+    }
+  });
+  return box('panel stack',box('row',title('Service lookup'),select),result);
+}
+
+function historyView(packet, history, role) {
+  const timeline = history.timeline.map(t => {
+    const event = packet.events.find(e => e.id === t.id);
+    return el('li',{},el('span',{class:'sequence'},String(t.seq).padStart(2,'0')),
+      details(box('row',box('',el('strong',{},readable(t.type) + ' · ' + t.id),
+        t.rejected ? para('Rejected · ' + readable(t.rejected),'problem') : null),badge(t.status)),
+      el('pre',{},JSON.stringify(event,null,2))));
+  });
+  const candidates = history.candidates.map(c => {
+    const accepted = history.acceptances.find(a => a.id === c.acceptance);
+    const {quote} = adaptQuote(accepted.source);
+    const {builds,engineering} = packet.events.find(e => e.id === c.id);
+    const label = history.candidate === c.id ? 'Current package ' : 'Earlier package ';
+    const body = details(box('row',box('',el('strong',{},label + c.id + ' · Engineering ' + engineering.revision),
+        para('Accepted revision ' + quote.revision + ' · ' + accepted.reference, 'muted evidence')),
+        badge(c.conflicts.length ? 'requires_reconciliation' : c.audit.status)),
+      box('stack',c.conflicts.map(conflict => raw(readable(conflict.code),conflict)),decisionHistory(history,c),
+        reviewFindings(c.audit.review,role),comparisonTable(quote,builds,c.audit.review),materialTable(c.audit)));
+    body.open = history.candidate === c.id;
+    return body;
+  });
+  return [
+    history.pending ? box('note review',title('Awaiting a receipt',3),
+      para('Check attempt ' + history.pending.id + ' in the owning system before any retry.')) : null,
+    history.conflicts.map(c => box('note bad',raw(readable(c.code),c))),
+    history.rejected.length ? box('note review',el('strong',{},'Rejected events retained'),
+      para(history.rejected.map(r => r.id + ' · ' + readable(r.code)).join('   /   '))) : null,
+    box('panel stack',title('Revision history'),el('ol',{class:'timeline'},timeline),
+      raw('History identifier',{evidenceId:history.evidenceId})),
+    candidates.length ? box('panel stack',title('Package comparisons'),candidates.reverse()) : null,
+    history.stages.length ? box('panel stack',title('Committed stages'),
+      history.stages.map(s => box('record stack',box('row',title(s.stage + ' · ' + s.receipt.reference,3),
+        badge(s.observations.at(-1)?.status ?? 'awaiting_observation')),
+        para('Package ' + s.candidate + ' · Approval ' + s.approval + ' · ' + s.units.length + ' copies','muted evidence'),
+        raw('Stage and observation evidence',s)))) : null,
+    history.stages.length ? servicePanel(packet,history) : null
+  ];
+}
+
+return { historyView };
+})();
+const file17 = (() => {
+const { parsePacket } = file1;
+const { explain } = file3;
+const { reviewExport } = file6;
+const { adaptQuote } = file5;
+const { trace } = file9;
+const { replay } = file12;
+const { el, box, para, title, action, save, screen } = file13;
+const { reviewFindings, comparisonTable, materialTable, badge, raw } = file14;
+const { historyView } = file16;
+
+const samples = [
+  'Same-price swap','One order, two documents','Offered option','Earlier revision',
+  'Duplicate build','Deferred position','Multiple differences','Two accepted positions',
+  'Cabinet dimensions','Consolidated materials','Full release history','Cabinet service history'
+];
+let role = 'planner';
+let generation = 0;
+let selection = '0';
+let filename = '';
+let data;
+
+function controls() {
+  const select = el('select', { 'aria-label':'Example', onchange:() => {
+    selection = select.value;
+    filename = '';
+    load(() => builtinPackets[Number(selection)]);
+  }}, samples.map((name,index) => el('option',{value:index},name)));
+  if (selection === '') select.prepend(el('option',{value:'', disabled:''},'Choose an example'));
+  select.value = selection;
+  const file = el('input',{ type:'file',accept:'.json,application/json',hidden:'',onchange:() => {
+    const chosen = file.files[0];
+    if (!chosen) return;
+    selection = '';
+    filename = chosen.name;
+    load(async () => {
+      if (chosen.size > 16 * 1024 * 1024) throw new Error('Choose a JSON file of at most 16 MiB.');
+      return new TextDecoder('utf-8',{fatal:true}).decode(await chosen.arrayBuffer());
+    });
+  }});
+  const toolbar = box('row toolbar',
+    box('actions',el('label',{},'Example ',select),file,action('Open JSON',() => file.click(),'primary')),
+    data ? action('Save report',() => save('handoff-report.json',data.result)) : null);
+  return box('',toolbar,filename ? para('Local file · ' + filename,'evidence muted') : null);
+}
+function roles() {
+  return box('roles',...['dealer','planner'].map(key => el('button',{
+    type:'button','aria-pressed':String(role === key),
+    onclick:() => {
+      if (role === key) return;
+      role = key;
+      draw();
+      document.querySelector('button[aria-pressed="true"]').focus({preventScroll:true});
+    }
+  },key === 'dealer' ? 'Dealer' : 'Production planner')));
+}
+function draw() {
+  const { packet, result, history, audit, report, quote, builds } = data;
+  const id = history ? history.quote : quote.id;
+  const rev = history ? history.acceptances.find(a => a.id === history.acceptance)?.revision : quote.revision;
+  const positions = report?.comparison?.accepted_positions ?? report?.accepted_positions;
+  const context = history ? history.timeline.length + ' events · ' + history.stages.length + ' committed stages' :
+    (positions.length ? 'Accepted positions · ' + positions.join(', ') : 'No accepted positions') +
+      '   /   ' + quote.documents.length + ' source documents';
+  const heading = box('row overview',box('',para(history ? 'Cross-system history' : audit ? 'Engineering and material plan' : 'Quote and build','kicker'),
+    box('actions',title(id ? 'Quote ' + id : 'Handoff history',1),rev ? el('span',{class:'rev'},'Rev ' + rev) : null, badge(result.status)),
+    para(context,'muted subhead')),roles());
+  const body = history ? historyView(packet,history,role) :
+    [reviewFindings(report,role),comparisonTable(quote,builds,report),audit ? materialTable(audit) : null];
+  screen(box('stack content',controls(),heading,body,raw('Input evidence',packet),
+    el('footer',{},'Advisory review only. The owning systems record acceptance, approve changes and release work.')));
+}
+async function load(read) {
+  const token = ++generation;
+  data = null;
+  screen(box('stack',controls(),para('Reading evidence…','note')));
+  try {
+    const packet = parsePacket(await read());
+    let next;
+    if (packet?.format === 'handoff/1') {
+      const history = await replay(packet);
+      next = { packet, result:history, history };
+    } else {
+      const audit = packet?.snapshot ? await trace(packet) : null;
+      const request = audit ? packet.snapshot : packet;
+      const report = audit ? audit.review : request?.source ? reviewExport(request) : explain(request);
+      const quote = request.source ? adaptQuote(request.source).quote : request.quote;
+      next = { packet, result:audit ?? report, audit, report, quote, builds:request.builds };
+    }
+    if (token !== generation) return;
+    data = next;
+    draw();
+  } catch (error) {
+    if (token !== generation) return;
+    data = null;
+    screen(box('stack',controls(),box('panel stack',title('Unable to compare',1),
+      el('p',{class:'note bad',role:'alert'},error.message),
+      para('Check the source file and open it again, or select a fictional example. The previous report has been cleared.'))));
+  }
+}
+load(() => builtinPackets[0]);
+
+return {  };
+})();
+})();
+</script></body></html>

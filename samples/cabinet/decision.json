@@ -1,0 +1,10 @@
+{
+  "status": "match",
+  "expectedWidthMm": "620",
+  "expectedFinish": "oak",
+  "reviewWidthsMm": [
+    "600",
+    "640"
+  ],
+  "missingUnit": "incomplete"
+}

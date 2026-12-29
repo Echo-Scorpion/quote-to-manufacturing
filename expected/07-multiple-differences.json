@@ -1,0 +1,24 @@
+{
+  "status": "review",
+  "quote": "Q-08",
+  "accepted_positions": [
+    "01"
+  ],
+  "issues": [
+    {
+      "position": "01",
+      "slot": "hardware",
+      "code": "quantity_changed"
+    },
+    {
+      "position": "01",
+      "slot": "left",
+      "code": "missing_slot"
+    },
+    {
+      "position": "01",
+      "slot": "stop",
+      "code": "extra_slot"
+    }
+  ]
+}

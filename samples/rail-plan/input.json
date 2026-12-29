@@ -1,0 +1,223 @@
+{
+  "snapshot": {
+    "source": {
+      "format": "quote-lines/1",
+      "id": "Q-12",
+      "revision": "04",
+      "reference_prices_minor": {
+        "RAIL-A": 1500,
+        "RAIL-B": 1500
+      },
+      "documents": [
+        "detail",
+        "total"
+      ],
+      "positions": [
+        {
+          "position": "01",
+          "decision": "accepted",
+          "lines": [
+            {
+              "id": "D1",
+              "document": "detail",
+              "kind": "included",
+              "slot": "left",
+              "part": "RAIL-A",
+              "qty": 1
+            },
+            {
+              "id": "D2",
+              "document": "detail",
+              "kind": "included",
+              "slot": "right",
+              "part": "RAIL-B",
+              "qty": 1
+            },
+            {
+              "id": "D3",
+              "document": "detail",
+              "kind": "included",
+              "slot": "brake",
+              "part": "STOP-1",
+              "attributes": { "hand": "right" },
+              "qty": 1
+            },
+            {
+              "id": "C1",
+              "kind": "discount",
+              "minor": -1200,
+              "document": "total"
+            }
+          ]
+        },
+        {
+          "position": "02",
+          "decision": "deferred",
+          "lines": []
+        }
+      ]
+    },
+    "profile": {
+      "id": "rail-kit",
+      "revision": "1",
+      "slots": [
+        {
+          "slot": "left",
+          "fields": []
+        },
+        {
+          "slot": "right",
+          "fields": []
+        },
+        {
+          "slot": "brake",
+          "fields": [{ "key": "hand", "type": "text" }]
+        }
+      ]
+    },
+    "builds": [
+      {
+        "quote": "Q-12",
+        "revision": "04",
+        "position": "01",
+        "items": [
+          {
+            "slot": "left",
+            "part": "RAIL-A",
+            "qty": 1
+          },
+          {
+            "slot": "right",
+            "part": "RAIL-B",
+            "qty": 1
+          },
+          {
+            "slot": "brake",
+            "part": "STOP-1",
+            "attributes": { "hand": "right" },
+            "qty": 1
+          }
+        ]
+      }
+    ],
+    "scope": [
+      {
+        "position": "01",
+        "job": "J-41",
+        "serial": "S-7",
+        "plant": "P-1"
+      }
+    ],
+    "engineering": {
+      "id": "RACK",
+      "revision": "E8",
+      "appliesTo": [
+        {
+          "position": "01",
+          "job": "J-41",
+          "serial": "S-7",
+          "plant": "P-1"
+        }
+      ],
+      "documents": [
+        {
+          "id": "drawing",
+          "revision": "E8",
+          "content": "Right-hand brake, 2 left and 6 right clips"
+        }
+      ],
+      "occurrences": [
+        {
+          "id": "O1",
+          "position": "01",
+          "slot": "left",
+          "optionPart": "RAIL-A",
+          "path": [
+            "left",
+            "fastener"
+          ],
+          "material": "CLIP",
+          "unit": "ea",
+          "perUnit": 2
+        },
+        {
+          "id": "O2",
+          "position": "01",
+          "slot": "right",
+          "optionPart": "RAIL-B",
+          "path": [
+            "right",
+            "fastener"
+          ],
+          "material": "CLIP",
+          "unit": "ea",
+          "perUnit": 6
+        },
+        {
+          "id": "O3",
+          "position": "01",
+          "slot": "brake",
+          "optionPart": "STOP-1",
+          "attributes": { "hand": "right" },
+          "path": [
+            "brake",
+            "module"
+          ],
+          "material": "MODULE",
+          "unit": "ea",
+          "perUnit": 1
+        }
+      ]
+    }
+  },
+  "plan": {
+    "id": "MP-9",
+    "revision": "01",
+    "snapshot": "25b1f643f6d179d0a4ec42ce5eac7085cf50931addb30417a4bffd5b815b5564",
+    "lines": [
+      {
+        "id": "M1",
+        "material": "CLIP",
+        "unit": "ea",
+        "qty": 8,
+        "sources": [
+          {
+            "occurrence": "O1",
+            "position": "01",
+            "slot": "left",
+            "copy": 1,
+            "job": "J-41",
+            "serial": "S-7",
+            "qty": 2
+          },
+          {
+            "occurrence": "O2",
+            "position": "01",
+            "slot": "right",
+            "copy": 1,
+            "job": "J-41",
+            "serial": "S-7",
+            "qty": 6
+          }
+        ]
+      },
+      {
+        "id": "M2",
+        "material": "MODULE",
+        "unit": "ea",
+        "qty": 1,
+        "sources": [
+          {
+            "occurrence": "O3",
+            "position": "01",
+            "slot": "brake",
+            "copy": 1,
+            "job": "J-41",
+            "serial": "S-7",
+            "qty": 1
+          }
+        ]
+      }
+    ]
+  }
+}

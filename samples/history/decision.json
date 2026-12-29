@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "quote": "Q-12",
+  "acceptance": "A4",
+  "candidate": "P5",
+  "rejected": [
+    {
+      "id": "LATE",
+      "code": "stale_candidate"
+    }
+  ],
+  "stages": [
+    "rails",
+    "brake"
+  ],
+  "links": 3,
+  "oldFinding": {
+    "position": "01",
+    "slot": "right",
+    "code": "part_changed"
+  },
+  "decisions": [
+    "accepted",
+    "accepted",
+    "review",
+    "accepted",
+    "awaiting_approval",
+    "reviewed",
+    "awaiting_approval",
+    "awaiting_approval",
+    "reviewed",
+    "pending_reconciliation",
+    "partially_released",
+    "partially_released",
+    "pending_reconciliation",
+    "awaiting_observation",
+    "complete"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "review",
+  "quote": "Q-08",
+  "accepted_positions": [
+    "01"
+  ],
+  "issues": [
+    {
+      "position": "01",
+      "slot": "brake",
+      "code": "offered_only"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+.content { gap:1.25rem; grid-template-columns:minmax(0,1fr) }
+.content > *,.stack > *,details,summary { min-width:0 }
+.toolbar { padding-bottom:1.1rem; border-bottom:1px solid var(--rule) }
+select { color:var(--ink); border:1px solid #acbbc6; border-radius:8px; padding:.55rem .8rem; min-height:44px; min-width:0; max-width:100%; background:white }
+label { display:flex; align-items:center; gap:.85rem; font-size:.95rem; color:var(--muted); font-weight:500; min-width:0 }
+.overview { padding:.65rem 0 .5rem }
+.overview .pill { font-size:.94rem;padding:.35rem .85rem }
+.subhead { margin-top:.6rem; font-size:.95rem }
+.rev { font-size:1.15rem;font-weight:500;color:#465d6e }
+.roles { display:inline-flex; align-items:center; gap:2px; border-radius:10px; background:#e3e9ec; padding:4px }
+.roles button { border:1px solid transparent; border-radius:7px; background:none; font-size:.92rem; color:#435c6e; padding:.4rem .85rem; min-height:38px }
+.roles button[aria-pressed=true] { color:var(--ink); background:white; border-color:#d1dce0; box-shadow:0 1px 3px #29405117 }
+.roles button:hover { color:#00665b; background:#f3fafb }
+.panel { padding:clamp(1.1rem,2.4vw,1.9rem) }
+.panel .panel { border-radius:10px; box-shadow:none; padding:1rem }
+.finding { border-top:1px solid var(--rule); padding-top:1.1rem; gap:.9rem }
+.finding h3 { font-size:1.12rem }
+.eyebrow { font-size:.86rem; color:var(--muted); margin-bottom:.3rem }
+.owner { color:var(--muted); font-size:.9rem; font-weight:550 }
+.pair { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:.85rem }
+.arrow { color:#637a87; font-size:1.25rem }
+.value { background:#f0f5f7; padding:.85rem 1rem; border-radius:8px; color:#253e50; align-self:stretch; min-width:0 }
+.value p { font-size:.85rem; font-weight:500; margin-bottom:.2rem }
+.changed { color:#854311; background:#fff4e5 }
+.value strong { font-size:1.15rem }
+.instruction { display:flex; gap:.8rem; flex-wrap:wrap; padding:.25rem 0 .1rem }
+.instruction strong { color:var(--teal) }
+.evidence { font-size:.88rem }
+.sheet { overflow-x:auto; max-width:100%; min-width:0 }
+td,th { vertical-align:middle }
+td .muted { font-size:.86rem }
+details { background:white; border-radius:.6rem; border:1px solid var(--rule); padding:.85rem 1rem; max-width:100% }
+summary { cursor:pointer; font-weight:550; font-size:.95rem }
+summary::marker { color:var(--muted) }
+summary>.row { display:inline-flex; vertical-align:middle; width:calc(100% - 1.4rem); margin-left:.25rem }
+details[open]>summary { margin-bottom:.75rem }
+pre { padding:.85rem; max-height:24rem; overflow:auto; background:#f3f6f7; font-size:.85rem; line-height:1.45; margin:0; white-space:pre-wrap; overflow-wrap:anywhere }
+.timeline { list-style:none; padding:0 }
+.timeline li { display:grid; align-items:start; gap:.75rem; grid-template-columns:2rem minmax(0,1fr); padding:.3rem 0 }
+.timeline details { border:none; border-bottom:1px solid #e2ecef; border-radius:0; padding:.6rem .3rem }
+.sequence { text-align:center; margin-top:.62rem; padding:.2rem 0; font-size:.84rem; color:var(--muted); background:#f3f6f7; border-radius:50% }
+.problem { color:var(--error); font-size:.88rem }
+.record { border-top:1px solid var(--rule); padding-top:1rem; gap:.6rem }
+.content .stack { grid-template-columns:minmax(0,1fr) }
+@media(max-width:730px){
+  .content { gap:.9rem }
+  .toolbar { padding-bottom:.8rem }
+  .toolbar label { width:100%; gap:.5rem }
+  .toolbar select { flex:1; width:0; padding:.5rem }
+  .toolbar .actions { display:contents }
+  .toolbar button { flex:1 }
+  .roles { width:100% }
+  .roles button { flex:1 1 auto; padding:.4rem .55rem }
+  .overview .actions { gap:.5rem }
+  .overview .rev { font-size:1rem }
+  .value { padding:.7rem }
+  .value strong { font-size:.95rem }
+  .pair { gap:.3rem }
+  .arrow { font-size:1rem }
+  .instruction { gap:.2rem }
+  details,.panel .panel {padding:.72rem}
+  .sheet table,.sheet tbody,.sheet tr { display:block }
+  .sheet thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  .sheet tr { border-top:1px solid var(--rule);padding:.5rem 0 }
+  .sheet td { display:grid; grid-template-columns:34% minmax(0,1fr); align-items:start; gap:.75rem; border:none; padding:.24rem 0 }
+  .sheet td::before { content:attr(data-label); color:var(--muted); font:500 .82rem/1.5 "Segoe UI",system-ui,sans-serif }
+  .sheet td .pill { justify-self:start }
+  .timeline li { grid-template-columns:1.6rem minmax(0,1fr); gap:.45rem }
+  .timeline .row { gap:.3rem }
+  .timeline summary { font-size:.88rem }
+}

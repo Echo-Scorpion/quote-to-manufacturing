@@ -1,0 +1,18 @@
+{
+  "quote": "CAB-08",
+  "status": "complete_with_deviation",
+  "service": "recorded_with_deviation",
+  "serial": "CAB-004",
+  "plant": "SHOP-A",
+  "widthMm": "620",
+  "selectedHinge": "H-01",
+  "installedHinge": "H-02",
+  "hingeCopies": [1, 2],
+  "finding": "part_changed",
+  "deviation": "VAR-C",
+  "steps": [
+    "accepted", "review", "awaiting_approval", "reviewed",
+    "pending_reconciliation", "partially_released", "partially_released",
+    "pending_reconciliation", "awaiting_observation", "complete_with_deviation"
+  ]
+}

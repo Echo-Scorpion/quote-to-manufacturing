@@ -1,0 +1,86 @@
+{
+  "quote": {
+    "id": "Q-08",
+    "revision": "03",
+    "documents": [
+      "Q-08-detail",
+      "Q-08-total"
+    ],
+    "positions": [
+      {
+        "position": "01",
+        "decision": "accepted",
+        "included": [
+          {
+            "slot": "left",
+            "part": "RAIL-A",
+            "qty": 1
+          },
+          {
+            "slot": "right",
+            "part": "RAIL-B",
+            "qty": 1
+          },
+          {
+            "slot": "hardware",
+            "part": "0007",
+            "qty": 5
+          }
+        ],
+        "offered": [
+          {
+            "slot": "brake",
+            "part": "STOP-1",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "position": "02",
+        "decision": "deferred",
+        "included": [
+          {
+            "slot": "left",
+            "part": "RAIL-A",
+            "qty": 1
+          },
+          {
+            "slot": "right",
+            "part": "RAIL-B",
+            "qty": 1
+          },
+          {
+            "slot": "hardware",
+            "part": "0007",
+            "qty": 5
+          }
+        ],
+        "offered": []
+      }
+    ]
+  },
+  "builds": [
+    {
+      "position": "01",
+      "quote": "Q-08",
+      "revision": "03",
+      "items": [
+        {
+          "slot": "left",
+          "part": "RAIL-A",
+          "qty": 1
+        },
+        {
+          "slot": "right",
+          "part": "RAIL-B",
+          "qty": 1
+        },
+        {
+          "slot": "hardware",
+          "part": "0007",
+          "qty": 5
+        }
+      ]
+    }
+  ]
+}

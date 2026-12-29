@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quote-to-manufacturing:result:1",
+  "title": "Ordered comparison result",
+  "description": "Structural contract. Validate record identities, evidence and business relationships using the library.",
+  "$ref": "#/$defs/Comparison",
+  "$defs": {
+    "Comparison": {
+      "type": "object",
+      "required": [
+        "quote",
+        "status",
+        "accepted_positions",
+        "issues"
+      ],
+      "properties": {
+        "quote": {
+          "$ref": "#/$defs/Text"
+        },
+        "status": {
+          "enum": [
+            "review",
+            "match"
+          ]
+        },
+        "accepted_positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "uniqueItems": true
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Issue"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "match"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "issues": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "issues": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "Text": {
+      "type": "string",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "Issue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PositionIssue"
+        },
+        {
+          "$ref": "#/$defs/SlotIssue"
+        }
+      ]
+    },
+    "PositionIssue": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "code"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "const": null
+        },
+        "code": {
+          "enum": [
+            "duplicate_build",
+            "unknown_position",
+            "deferred_position",
+            "missing_build",
+            "quote_mismatch",
+            "revision_mismatch"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "SlotIssue": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "code"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "code": {
+          "enum": [
+            "offered_only",
+            "extra_slot",
+            "missing_slot",
+            "part_changed",
+            "quantity_changed"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

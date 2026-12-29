@@ -1,0 +1,2943 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quote-to-manufacturing:report:2",
+  "title": "Explanations, mapped sales evidence, traces, history and service reports",
+  "description": "Structural contract. Validate record identities, evidence and business relationships using the library.",
+  "$ref": "#/$defs/Report",
+  "$defs": {
+    "Report": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Explanation"
+        },
+        {
+          "$ref": "#/$defs/AdaptedQuote"
+        },
+        {
+          "$ref": "#/$defs/ExportReview"
+        },
+        {
+          "$ref": "#/$defs/TraceReport"
+        },
+        {
+          "$ref": "#/$defs/HandoffReview"
+        },
+        {
+          "$ref": "#/$defs/ServiceRecord"
+        }
+      ]
+    },
+    "Explanation": {
+      "type": "object",
+      "required": [
+        "quote",
+        "accepted_positions",
+        "issues",
+        "revision",
+        "documents",
+        "status",
+        "findings"
+      ],
+      "properties": {
+        "quote": {
+          "$ref": "#/$defs/Text"
+        },
+        "accepted_positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "uniqueItems": true
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Issue"
+          }
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "status": {
+          "enum": [
+            "match",
+            "review"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/PositionFinding"
+              },
+              {
+                "$ref": "#/$defs/SlotFinding"
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Text": {
+      "type": "string",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "Issue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PositionIssue"
+        },
+        {
+          "$ref": "#/$defs/SlotIssue"
+        }
+      ]
+    },
+    "PositionIssue": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "code"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "const": null
+        },
+        "code": {
+          "enum": [
+            "duplicate_build",
+            "unknown_position",
+            "deferred_position",
+            "missing_build",
+            "quote_mismatch",
+            "revision_mismatch"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "SlotIssue": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "code"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "code": {
+          "enum": [
+            "offered_only",
+            "extra_slot",
+            "missing_slot",
+            "part_changed",
+            "quantity_changed"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "PositionFinding": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "code",
+        "title",
+        "owner",
+        "dealer",
+        "planner",
+        "state",
+        "accepted",
+        "decision",
+        "proposed"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "const": null
+        },
+        "code": {
+          "enum": [
+            "duplicate_build",
+            "unknown_position",
+            "deferred_position",
+            "missing_build",
+            "quote_mismatch",
+            "revision_mismatch"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/Text"
+        },
+        "owner": {
+          "$ref": "#/$defs/Text"
+        },
+        "dealer": {
+          "$ref": "#/$defs/Text"
+        },
+        "planner": {
+          "$ref": "#/$defs/Text"
+        },
+        "state": {
+          "const": "unresolved"
+        },
+        "accepted": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "quote",
+                "revision",
+                "position"
+              ],
+              "properties": {
+                "quote": {
+                  "$ref": "#/$defs/Text"
+                },
+                "revision": {
+                  "$ref": "#/$defs/Text"
+                },
+                "position": {
+                  "$ref": "#/$defs/Text"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "decision": {
+          "oneOf": [
+            {
+              "enum": [
+                "accepted",
+                "deferred"
+              ]
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "proposed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Build"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Build": {
+      "type": "object",
+      "required": [
+        "position",
+        "quote",
+        "revision",
+        "items"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "quote": {
+          "$ref": "#/$defs/Text"
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Item"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Item": {
+      "type": "object",
+      "required": [
+        "slot",
+        "part",
+        "qty"
+      ],
+      "properties": {
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "part": {
+          "$ref": "#/$defs/Text"
+        },
+        "qty": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "SlotFinding": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "code",
+        "title",
+        "owner",
+        "dealer",
+        "planner",
+        "state",
+        "accepted",
+        "proposed",
+        "offered"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "code": {
+          "enum": [
+            "offered_only",
+            "extra_slot",
+            "missing_slot",
+            "part_changed",
+            "quantity_changed"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/Text"
+        },
+        "owner": {
+          "$ref": "#/$defs/Text"
+        },
+        "dealer": {
+          "$ref": "#/$defs/Text"
+        },
+        "planner": {
+          "$ref": "#/$defs/Text"
+        },
+        "state": {
+          "const": "unresolved"
+        },
+        "accepted": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Item"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "proposed": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Item"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "offered": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Item"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "sameReferencePrice": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AdaptedQuote": {
+      "type": "object",
+      "required": [
+        "quote",
+        "evidence",
+        "excluded"
+      ],
+      "properties": {
+        "quote": {
+          "$ref": "#/$defs/Quote"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Exclusion"
+          }
+        },
+        "reference_prices_minor": {
+          "$ref": "#/$defs/Prices"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Quote": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "documents",
+        "positions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Position"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Position": {
+      "type": "object",
+      "required": [
+        "position",
+        "decision",
+        "included",
+        "offered"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "deferred"
+          ]
+        },
+        "included": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Item"
+          }
+        },
+        "offered": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Item"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "part",
+        "qty",
+        "kind",
+        "group",
+        "attributes",
+        "lines"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "part": {
+          "$ref": "#/$defs/Text"
+        },
+        "qty": {
+          "$ref": "#/$defs/Count"
+        },
+        "kind": {
+          "enum": [
+            "included",
+            "offered"
+          ]
+        },
+        "group": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "attributes": {
+          "$ref": "#/$defs/Attributes"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OriginLine"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Attributes": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Text"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Text"
+          },
+          {
+            "$ref": "#/$defs/Measurement"
+          }
+        ]
+      }
+    },
+    "Measurement": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "unit": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Decimal": {
+      "type": "string",
+      "pattern": "^-?[0-9]{1,40}(?:\\.[0-9]{1,24})?$"
+    },
+    "OriginLine": {
+      "type": "object",
+      "required": [
+        "id",
+        "document",
+        "qty"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "document": {
+          "$ref": "#/$defs/Text"
+        },
+        "qty": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Exclusion": {
+      "type": "object",
+      "required": [
+        "id",
+        "document",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "document": {
+          "$ref": "#/$defs/Text"
+        },
+        "kind": {
+          "const": "discount"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Prices": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Text"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      }
+    },
+    "ExportReview": {
+      "type": "object",
+      "required": [
+        "format",
+        "status",
+        "profile",
+        "revision",
+        "documents",
+        "comparison",
+        "findings",
+        "gaps",
+        "evidence",
+        "characteristics",
+        "coverage",
+        "excluded"
+      ],
+      "properties": {
+        "format": {
+          "const": "export-review/1"
+        },
+        "status": {
+          "enum": [
+            "match",
+            "review",
+            "incomplete"
+          ]
+        },
+        "profile": {
+          "type": "object",
+          "required": [
+            "id",
+            "revision"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/Text"
+            },
+            "revision": {
+              "$ref": "#/$defs/Text"
+            }
+          },
+          "additionalProperties": false
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "minItems": 1
+        },
+        "comparison": {
+          "$ref": "#/$defs/Comparison"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Finding"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Gap"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          }
+        },
+        "characteristics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Characteristics"
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "required": [
+            "acceptedSlots",
+            "mappedSlots",
+            "required",
+            "compared"
+          ],
+          "properties": {
+            "acceptedSlots": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "mappedSlots": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "required": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "compared": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "additionalProperties": false
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Exclusion"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Comparison": {
+      "type": "object",
+      "required": [
+        "quote",
+        "status",
+        "accepted_positions",
+        "issues"
+      ],
+      "properties": {
+        "quote": {
+          "$ref": "#/$defs/Text"
+        },
+        "status": {
+          "enum": [
+            "review",
+            "match"
+          ]
+        },
+        "accepted_positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "uniqueItems": true
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Issue"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "match"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "issues": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "issues": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "Finding": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PositionFinding"
+        },
+        {
+          "$ref": "#/$defs/SlotFinding"
+        },
+        {
+          "$ref": "#/$defs/FieldFinding"
+        }
+      ]
+    },
+    "FieldFinding": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "title",
+        "owner",
+        "dealer",
+        "planner",
+        "state",
+        "code",
+        "key",
+        "accepted",
+        "proposed"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "title": {
+          "$ref": "#/$defs/Text"
+        },
+        "owner": {
+          "$ref": "#/$defs/Text"
+        },
+        "dealer": {
+          "$ref": "#/$defs/Text"
+        },
+        "planner": {
+          "$ref": "#/$defs/Text"
+        },
+        "state": {
+          "const": "unresolved"
+        },
+        "code": {
+          "const": "characteristic_changed"
+        },
+        "key": {
+          "$ref": "#/$defs/Text"
+        },
+        "accepted": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "object",
+              "required": [
+                "value",
+                "unit"
+              ],
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/Text"
+                },
+                "unit": {
+                  "$ref": "#/$defs/Text"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "proposed": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "object",
+              "required": [
+                "value",
+                "unit"
+              ],
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/Text"
+                },
+                "unit": {
+                  "$ref": "#/$defs/Text"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Gap": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "code"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "code": {
+          "$ref": "#/$defs/Text"
+        },
+        "origin": {
+          "$ref": "#/$defs/Text"
+        },
+        "key": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "occurrence": {
+          "$ref": "#/$defs/Text"
+        },
+        "copy": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Characteristics": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "accepted",
+        "proposed"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "accepted": {
+          "$ref": "#/$defs/Normalized"
+        },
+        "proposed": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Normalized"
+            },
+            {
+              "const": null
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Normalized": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Text"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Text"
+          },
+          {
+            "type": "object",
+            "required": [
+              "value",
+              "unit"
+            ],
+            "properties": {
+              "value": {
+                "$ref": "#/$defs/Text"
+              },
+              "unit": {
+                "$ref": "#/$defs/Text"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "TraceReport": {
+      "type": "object",
+      "required": [
+        "rules",
+        "status",
+        "snapshotId",
+        "packageId",
+        "review",
+        "issues",
+        "links"
+      ],
+      "properties": {
+        "rules": {
+          "const": "quote-build/1.1"
+        },
+        "status": {
+          "enum": [
+            "match",
+            "review",
+            "incomplete",
+            "stale"
+          ]
+        },
+        "snapshotId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "packageId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "review": {
+          "$ref": "#/$defs/ExportReview"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TraceIssue"
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Link"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ContentId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "TraceIssue": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/Text"
+        },
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "plant": {
+          "$ref": "#/$defs/Text"
+        },
+        "job": {
+          "$ref": "#/$defs/Text"
+        },
+        "serial": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "line": {
+          "$ref": "#/$defs/Text"
+        },
+        "occurrence": {
+          "$ref": "#/$defs/Text"
+        },
+        "copy": {
+          "$ref": "#/$defs/Count"
+        },
+        "quote": {
+          "$ref": "#/$defs/Text"
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "part": {
+          "$ref": "#/$defs/Text"
+        },
+        "proposedPart": {
+          "$ref": "#/$defs/Text"
+        },
+        "sourceLines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "sourceLine": {
+          "$ref": "#/$defs/Text"
+        },
+        "sourceDocument": {
+          "$ref": "#/$defs/Text"
+        },
+        "attributes": {
+          "$ref": "#/$defs/Normalized"
+        },
+        "engineering": {
+          "$ref": "#/$defs/Text"
+        },
+        "engineeringRevision": {
+          "$ref": "#/$defs/Text"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "material": {
+          "$ref": "#/$defs/Text"
+        },
+        "unit": {
+          "$ref": "#/$defs/Text"
+        },
+        "qty": {
+          "$ref": "#/$defs/Count"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "origin": {
+          "$ref": "#/$defs/Text"
+        },
+        "key": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "expected": {},
+        "actual": {},
+        "contributions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "referenced": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "current": {
+          "$ref": "#/$defs/ContentId"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Link": {
+      "type": "object",
+      "required": [
+        "quote",
+        "revision",
+        "position",
+        "plant",
+        "job",
+        "serial",
+        "slot",
+        "copy",
+        "occurrence",
+        "part",
+        "proposedPart",
+        "sourceLines",
+        "sourceLine",
+        "sourceDocument",
+        "attributes",
+        "engineering",
+        "engineeringRevision",
+        "path",
+        "material",
+        "unit",
+        "qty",
+        "plan",
+        "planRevision",
+        "line"
+      ],
+      "properties": {
+        "quote": {
+          "$ref": "#/$defs/Text"
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "plant": {
+          "$ref": "#/$defs/Text"
+        },
+        "job": {
+          "$ref": "#/$defs/Text"
+        },
+        "serial": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "copy": {
+          "$ref": "#/$defs/Count"
+        },
+        "occurrence": {
+          "$ref": "#/$defs/Text"
+        },
+        "part": {
+          "$ref": "#/$defs/Text"
+        },
+        "proposedPart": {
+          "$ref": "#/$defs/Text"
+        },
+        "sourceLines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "minItems": 1
+        },
+        "sourceLine": {
+          "$ref": "#/$defs/Text"
+        },
+        "sourceDocument": {
+          "$ref": "#/$defs/Text"
+        },
+        "attributes": {
+          "$ref": "#/$defs/Normalized"
+        },
+        "engineering": {
+          "$ref": "#/$defs/Text"
+        },
+        "engineeringRevision": {
+          "$ref": "#/$defs/Text"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "minItems": 1
+        },
+        "material": {
+          "$ref": "#/$defs/Text"
+        },
+        "unit": {
+          "$ref": "#/$defs/Text"
+        },
+        "qty": {
+          "$ref": "#/$defs/Count"
+        },
+        "plan": {
+          "$ref": "#/$defs/Text"
+        },
+        "planRevision": {
+          "$ref": "#/$defs/Text"
+        },
+        "line": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "HandoffReview": {
+      "type": "object",
+      "required": [
+        "format",
+        "rules",
+        "status",
+        "quote",
+        "evidenceId",
+        "acceptance",
+        "candidate",
+        "pending",
+        "conflicts",
+        "rejected",
+        "timeline",
+        "acceptances",
+        "proposals",
+        "candidates",
+        "decisions",
+        "stages",
+        "uncommitted"
+      ],
+      "properties": {
+        "format": {
+          "const": "handoff-review/2"
+        },
+        "rules": {
+          "const": "quote-build/1.1"
+        },
+        "status": {
+          "enum": [
+            "empty",
+            "proposed",
+            "accepted",
+            "cancelled",
+            "withdrawn",
+            "stale",
+            "incomplete",
+            "requires_reconciliation",
+            "review",
+            "no_requirements",
+            "awaiting_approval",
+            "reviewed",
+            "partially_released",
+            "pending_reconciliation",
+            "awaiting_observation",
+            "as_built_review",
+            "complete",
+            "complete_with_deviation"
+          ]
+        },
+        "quote": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "evidenceId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "acceptance": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "candidate": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "pending": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Stage"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "code"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/Text"
+              },
+              "code": {
+                "$ref": "#/$defs/Text"
+              },
+              "attempt": {
+                "$ref": "#/$defs/Text"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "code"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/Text"
+              },
+              "code": {
+                "$ref": "#/$defs/Text"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TimelineStep"
+          }
+        },
+        "acceptances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AcceptanceRecord"
+          }
+        },
+        "proposals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Proposal"
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CandidateReport"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Decision"
+          }
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Stage"
+          }
+        },
+        "uncommitted": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Stage"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Stage": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "seq",
+        "candidate",
+        "packageId",
+        "approval",
+        "stage",
+        "copies",
+        "acceptance",
+        "allocationId",
+        "deviations",
+        "units",
+        "receipt",
+        "observations"
+      ],
+      "properties": {
+        "type": {
+          "const": "attempt"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "seq": {
+          "$ref": "#/$defs/Count"
+        },
+        "candidate": {
+          "$ref": "#/$defs/Text"
+        },
+        "packageId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "approval": {
+          "$ref": "#/$defs/Text"
+        },
+        "stage": {
+          "$ref": "#/$defs/Text"
+        },
+        "copies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Copy"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "acceptance": {
+          "$ref": "#/$defs/Text"
+        },
+        "allocationId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "deviations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "uniqueItems": true
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReleasedUnit"
+          },
+          "minItems": 1
+        },
+        "receipt": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Receipt"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObservationReview"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Copy": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "copy"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "copy": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReleasedUnit": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "copy",
+        "plant",
+        "job",
+        "serial",
+        "part",
+        "attributes",
+        "materials",
+        "engineering",
+        "engineeringRevision",
+        "drawingSetId",
+        "selectedPart",
+        "sourceLine",
+        "sourceDocument",
+        "paths"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "copy": {
+          "$ref": "#/$defs/Count"
+        },
+        "plant": {
+          "$ref": "#/$defs/Text"
+        },
+        "job": {
+          "$ref": "#/$defs/Text"
+        },
+        "serial": {
+          "$ref": "#/$defs/Text"
+        },
+        "part": {
+          "$ref": "#/$defs/Text"
+        },
+        "attributes": {
+          "$ref": "#/$defs/Normalized"
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Material"
+          },
+          "minItems": 1
+        },
+        "engineering": {
+          "$ref": "#/$defs/Text"
+        },
+        "engineeringRevision": {
+          "$ref": "#/$defs/Text"
+        },
+        "drawingSetId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "selectedPart": {
+          "$ref": "#/$defs/Text"
+        },
+        "sourceLine": {
+          "$ref": "#/$defs/Text"
+        },
+        "sourceDocument": {
+          "$ref": "#/$defs/Text"
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "occurrence",
+              "path"
+            ],
+            "properties": {
+              "occurrence": {
+                "$ref": "#/$defs/Text"
+              },
+              "path": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Text"
+                },
+                "minItems": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Material": {
+      "type": "object",
+      "required": [
+        "occurrence",
+        "material",
+        "unit",
+        "qty"
+      ],
+      "properties": {
+        "occurrence": {
+          "$ref": "#/$defs/Text"
+        },
+        "material": {
+          "$ref": "#/$defs/Text"
+        },
+        "unit": {
+          "$ref": "#/$defs/Text"
+        },
+        "qty": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Receipt": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "seq",
+        "attempt",
+        "packageId",
+        "allocationId",
+        "outcome",
+        "reference"
+      ],
+      "properties": {
+        "type": {
+          "const": "receipt"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "seq": {
+          "$ref": "#/$defs/Count"
+        },
+        "attempt": {
+          "$ref": "#/$defs/Text"
+        },
+        "packageId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "allocationId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "outcome": {
+          "enum": [
+            "committed",
+            "not_committed"
+          ]
+        },
+        "reference": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ObservationReview": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "seq",
+        "attempt",
+        "receipt",
+        "supersedes",
+        "reference",
+        "items",
+        "status",
+        "gaps",
+        "differences"
+      ],
+      "properties": {
+        "type": {
+          "const": "observed"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "seq": {
+          "$ref": "#/$defs/Count"
+        },
+        "attempt": {
+          "$ref": "#/$defs/Text"
+        },
+        "receipt": {
+          "$ref": "#/$defs/Text"
+        },
+        "supersedes": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "reference": {
+          "$ref": "#/$defs/Text"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObservedItem"
+          }
+        },
+        "status": {
+          "enum": [
+            "match",
+            "review",
+            "incomplete"
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Gap"
+          }
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Difference"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ObservedItem": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "copy",
+        "plant",
+        "job",
+        "serial",
+        "part",
+        "materials"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "copy": {
+          "$ref": "#/$defs/Count"
+        },
+        "plant": {
+          "$ref": "#/$defs/Text"
+        },
+        "job": {
+          "$ref": "#/$defs/Text"
+        },
+        "serial": {
+          "$ref": "#/$defs/Text"
+        },
+        "part": {
+          "$ref": "#/$defs/Text"
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Material"
+          }
+        },
+        "attributes": {
+          "$ref": "#/$defs/Attributes"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Difference": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "copy",
+        "code"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "copy": {
+          "$ref": "#/$defs/Count"
+        },
+        "code": {
+          "$ref": "#/$defs/Text"
+        },
+        "key": {
+          "$ref": "#/$defs/Text"
+        },
+        "occurrence": {
+          "$ref": "#/$defs/Text"
+        },
+        "expected": {},
+        "actual": {}
+      },
+      "additionalProperties": false
+    },
+    "TimelineStep": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "seq",
+        "status",
+        "acceptance",
+        "candidate",
+        "rejected"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "type": {
+          "$ref": "#/$defs/Text"
+        },
+        "seq": {
+          "$ref": "#/$defs/Count"
+        },
+        "status": {
+          "enum": [
+            "empty",
+            "proposed",
+            "accepted",
+            "cancelled",
+            "withdrawn",
+            "stale",
+            "incomplete",
+            "requires_reconciliation",
+            "review",
+            "no_requirements",
+            "awaiting_approval",
+            "reviewed",
+            "partially_released",
+            "pending_reconciliation",
+            "awaiting_observation",
+            "as_built_review",
+            "complete",
+            "complete_with_deviation"
+          ]
+        },
+        "acceptance": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "candidate": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "rejected": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "AcceptanceRecord": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "seq",
+        "source",
+        "profile",
+        "scope",
+        "reference",
+        "supersedes",
+        "cancellations",
+        "revision",
+        "positions"
+      ],
+      "properties": {
+        "type": {
+          "const": "accepted"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "seq": {
+          "$ref": "#/$defs/Count"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "profile": {
+          "$ref": "#/$defs/Profile"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Scope"
+          }
+        },
+        "reference": {
+          "$ref": "#/$defs/Text"
+        },
+        "supersedes": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "cancellations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Cancellation"
+          }
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "Source": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/QuoteLines"
+        },
+        {
+          "$ref": "#/$defs/DealerBook"
+        }
+      ]
+    },
+    "QuoteLines": {
+      "type": "object",
+      "required": [
+        "format",
+        "id",
+        "revision",
+        "documents",
+        "positions"
+      ],
+      "properties": {
+        "format": {
+          "const": "quote-lines/1"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "position",
+              "decision",
+              "lines"
+            ],
+            "properties": {
+              "position": {
+                "$ref": "#/$defs/Text"
+              },
+              "decision": {
+                "enum": [
+                  "accepted",
+                  "deferred"
+                ]
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SalesLine"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "reference_prices_minor": {
+          "$ref": "#/$defs/Prices"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SalesLine": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "document",
+            "kind",
+            "minor"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/Text"
+            },
+            "document": {
+              "$ref": "#/$defs/Text"
+            },
+            "kind": {
+              "const": "discount"
+            },
+            "minor": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "document",
+            "kind",
+            "slot",
+            "part",
+            "qty"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/Text"
+            },
+            "document": {
+              "$ref": "#/$defs/Text"
+            },
+            "kind": {
+              "enum": [
+                "included",
+                "offered"
+              ]
+            },
+            "slot": {
+              "$ref": "#/$defs/Text"
+            },
+            "part": {
+              "$ref": "#/$defs/Text"
+            },
+            "qty": {
+              "$ref": "#/$defs/Count"
+            },
+            "group": {
+              "$ref": "#/$defs/Text"
+            },
+            "attributes": {
+              "$ref": "#/$defs/Attributes"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "DealerBook": {
+      "type": "object",
+      "required": [
+        "format",
+        "number",
+        "version",
+        "refs",
+        "entries"
+      ],
+      "properties": {
+        "format": {
+          "const": "dealer-book/1"
+        },
+        "number": {
+          "$ref": "#/$defs/Text"
+        },
+        "version": {
+          "$ref": "#/$defs/Text"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "won",
+              "selections"
+            ],
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/Text"
+              },
+              "won": {
+                "type": "boolean"
+              },
+              "selections": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Selection"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Selection": {
+      "type": "object",
+      "required": [
+        "line",
+        "ref",
+        "bay",
+        "sku",
+        "units",
+        "chosen"
+      ],
+      "properties": {
+        "line": {
+          "$ref": "#/$defs/Text"
+        },
+        "ref": {
+          "$ref": "#/$defs/Text"
+        },
+        "bay": {
+          "$ref": "#/$defs/Text"
+        },
+        "sku": {
+          "$ref": "#/$defs/Text"
+        },
+        "units": {
+          "$ref": "#/$defs/Count"
+        },
+        "chosen": {
+          "type": "boolean"
+        },
+        "measurements": {
+          "$ref": "#/$defs/Attributes"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Profile": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "slots"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot",
+              "fields"
+            ],
+            "properties": {
+              "slot": {
+                "$ref": "#/$defs/Text"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Field"
+                }
+              },
+              "required": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Field": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "key",
+            "type"
+          ],
+          "properties": {
+            "key": {
+              "$ref": "#/$defs/Text"
+            },
+            "type": {
+              "const": "text"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "key",
+            "type",
+            "unit",
+            "factors"
+          ],
+          "properties": {
+            "key": {
+              "$ref": "#/$defs/Text"
+            },
+            "type": {
+              "const": "measure"
+            },
+            "unit": {
+              "$ref": "#/$defs/Text"
+            },
+            "factors": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/Text"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/Decimal"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Scope": {
+      "type": "object",
+      "required": [
+        "position",
+        "plant",
+        "job",
+        "serial"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "plant": {
+          "$ref": "#/$defs/Text"
+        },
+        "job": {
+          "$ref": "#/$defs/Text"
+        },
+        "serial": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Cancellation": {
+      "type": "object",
+      "required": [
+        "position",
+        "reference"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "reference": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Proposal": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "seq",
+        "source"
+      ],
+      "properties": {
+        "type": {
+          "const": "proposal"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "seq": {
+          "$ref": "#/$defs/Count"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CandidateReport": {
+      "type": "object",
+      "required": [
+        "id",
+        "acceptance",
+        "audit",
+        "conflicts"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "acceptance": {
+          "$ref": "#/$defs/Text"
+        },
+        "audit": {
+          "$ref": "#/$defs/TraceReport"
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "unit"
+            ],
+            "properties": {
+              "code": {
+                "const": "changed_after_release"
+              },
+              "unit": {
+                "$ref": "#/$defs/ReleasedUnit"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Decision": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Approval"
+        },
+        {
+          "$ref": "#/$defs/Deviation"
+        },
+        {
+          "$ref": "#/$defs/Revocation"
+        },
+        {
+          "$ref": "#/$defs/Withdrawal"
+        }
+      ]
+    },
+    "Approval": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "seq",
+        "candidate",
+        "packageId",
+        "reference",
+        "deviations"
+      ],
+      "properties": {
+        "type": {
+          "const": "approval"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "seq": {
+          "$ref": "#/$defs/Count"
+        },
+        "candidate": {
+          "$ref": "#/$defs/Text"
+        },
+        "packageId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "reference": {
+          "$ref": "#/$defs/Text"
+        },
+        "deviations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "Deviation": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "seq",
+        "candidate",
+        "packageId",
+        "reference",
+        "position",
+        "slot",
+        "from",
+        "to",
+        "qty"
+      ],
+      "properties": {
+        "type": {
+          "const": "deviation"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "seq": {
+          "$ref": "#/$defs/Count"
+        },
+        "candidate": {
+          "$ref": "#/$defs/Text"
+        },
+        "packageId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "reference": {
+          "$ref": "#/$defs/Text"
+        },
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "from": {
+          "$ref": "#/$defs/Text"
+        },
+        "to": {
+          "$ref": "#/$defs/Text"
+        },
+        "qty": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Revocation": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "seq",
+        "candidate",
+        "packageId",
+        "reference",
+        "decision"
+      ],
+      "properties": {
+        "type": {
+          "const": "revoked"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "seq": {
+          "$ref": "#/$defs/Count"
+        },
+        "candidate": {
+          "$ref": "#/$defs/Text"
+        },
+        "packageId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "reference": {
+          "$ref": "#/$defs/Text"
+        },
+        "decision": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Withdrawal": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "seq",
+        "candidate",
+        "packageId",
+        "reference"
+      ],
+      "properties": {
+        "type": {
+          "const": "withdrawn"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "seq": {
+          "$ref": "#/$defs/Count"
+        },
+        "candidate": {
+          "$ref": "#/$defs/Text"
+        },
+        "packageId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "reference": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceRecord": {
+      "type": "object",
+      "required": [
+        "format",
+        "rules",
+        "status",
+        "observedElsewhere",
+        "quote",
+        "plant",
+        "serial",
+        "historyStatus",
+        "evidenceId",
+        "stages"
+      ],
+      "properties": {
+        "format": {
+          "const": "service-record/2"
+        },
+        "rules": {
+          "const": "quote-build/1.1"
+        },
+        "status": {
+          "enum": [
+            "unknown_serial",
+            "requires_reconciliation",
+            "as_built_review",
+            "incomplete",
+            "recorded_with_deviation",
+            "recorded"
+          ]
+        },
+        "observedElsewhere": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "stage",
+              "receipt",
+              "packageId",
+              "allocationId",
+              "observations"
+            ],
+            "properties": {
+              "stage": {
+                "$ref": "#/$defs/Text"
+              },
+              "receipt": {
+                "$ref": "#/$defs/Text"
+              },
+              "packageId": {
+                "$ref": "#/$defs/ContentId"
+              },
+              "allocationId": {
+                "$ref": "#/$defs/ContentId"
+              },
+              "observations": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/ServiceObservation"
+                },
+                "minItems": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "quote": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "plant": {
+          "$ref": "#/$defs/Text"
+        },
+        "serial": {
+          "$ref": "#/$defs/Text"
+        },
+        "historyStatus": {
+          "enum": [
+            "empty",
+            "proposed",
+            "accepted",
+            "cancelled",
+            "withdrawn",
+            "stale",
+            "incomplete",
+            "requires_reconciliation",
+            "review",
+            "no_requirements",
+            "awaiting_approval",
+            "reviewed",
+            "partially_released",
+            "pending_reconciliation",
+            "awaiting_observation",
+            "as_built_review",
+            "complete",
+            "complete_with_deviation"
+          ]
+        },
+        "evidenceId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ServiceStage"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceObservation": {
+      "type": "object",
+      "required": [
+        "id",
+        "reference",
+        "supersedes",
+        "stageStatus",
+        "items",
+        "status",
+        "gaps",
+        "differences"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "reference": {
+          "$ref": "#/$defs/Text"
+        },
+        "supersedes": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "stageStatus": {
+          "enum": [
+            "match",
+            "review",
+            "incomplete"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObservedItem"
+          }
+        },
+        "status": {
+          "enum": [
+            "match",
+            "review",
+            "incomplete"
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Gap"
+          }
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Difference"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceStage": {
+      "type": "object",
+      "required": [
+        "stage",
+        "receipt",
+        "acceptance",
+        "revision",
+        "documents",
+        "packageId",
+        "allocationId",
+        "approval",
+        "links",
+        "units",
+        "deviations",
+        "findings",
+        "accepted",
+        "observations"
+      ],
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/Text"
+        },
+        "receipt": {
+          "$ref": "#/$defs/Text"
+        },
+        "acceptance": {
+          "$ref": "#/$defs/Text"
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "minItems": 1
+        },
+        "packageId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "allocationId": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "approval": {
+          "$ref": "#/$defs/Text"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Link"
+          }
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReleasedUnit"
+          }
+        },
+        "deviations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Deviation"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Finding"
+          }
+        },
+        "accepted": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SelectedUnit"
+          },
+          "minItems": 1
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ServiceObservation"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "SelectedUnit": {
+      "type": "object",
+      "required": [
+        "position",
+        "slot",
+        "copy",
+        "part",
+        "attributes",
+        "normalized",
+        "sourceLine",
+        "sourceDocument"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "copy": {
+          "$ref": "#/$defs/Count"
+        },
+        "part": {
+          "$ref": "#/$defs/Text"
+        },
+        "attributes": {
+          "$ref": "#/$defs/Attributes"
+        },
+        "normalized": {
+          "$ref": "#/$defs/Normalized"
+        },
+        "sourceLine": {
+          "$ref": "#/$defs/Text"
+        },
+        "sourceDocument": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

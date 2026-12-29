@@ -1,0 +1,19 @@
+{
+  "status": "review",
+  "quote": "Q-08",
+  "accepted_positions": [
+    "01"
+  ],
+  "issues": [
+    {
+      "position": "01",
+      "slot": null,
+      "code": "missing_build"
+    },
+    {
+      "position": "02",
+      "slot": null,
+      "code": "deferred_position"
+    }
+  ]
+}

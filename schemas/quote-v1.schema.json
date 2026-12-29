@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quote-to-manufacturing:quote:1",
+  "title": "Accepted quote and proposed builds",
+  "description": "Structural contract. Validate record identities, evidence and business relationships using the library.",
+  "$ref": "#/$defs/Packet",
+  "$defs": {
+    "Packet": {
+      "type": "object",
+      "required": [
+        "quote",
+        "builds"
+      ],
+      "properties": {
+        "quote": {
+          "$ref": "#/$defs/Quote"
+        },
+        "builds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Build"
+          }
+        },
+        "reference_prices_minor": {
+          "$ref": "#/$defs/Prices"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Quote": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "documents",
+        "positions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Position"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Text": {
+      "type": "string",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "Position": {
+      "type": "object",
+      "required": [
+        "position",
+        "decision",
+        "included",
+        "offered"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "deferred"
+          ]
+        },
+        "included": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Item"
+          }
+        },
+        "offered": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Item"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Item": {
+      "type": "object",
+      "required": [
+        "slot",
+        "part",
+        "qty"
+      ],
+      "properties": {
+        "slot": {
+          "$ref": "#/$defs/Text"
+        },
+        "part": {
+          "$ref": "#/$defs/Text"
+        },
+        "qty": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "Build": {
+      "type": "object",
+      "required": [
+        "position",
+        "quote",
+        "revision",
+        "items"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Text"
+        },
+        "quote": {
+          "$ref": "#/$defs/Text"
+        },
+        "revision": {
+          "$ref": "#/$defs/Text"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Item"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Prices": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Text"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      }
+    }
+  }
+}

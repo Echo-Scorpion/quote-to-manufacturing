@@ -1,0 +1,68 @@
+* { box-sizing:border-box }
+:root {
+  font: 16px/1.5 "Segoe UI",system-ui,sans-serif;
+  color:#172d3d; background:#f3f6f7; --ink:#122b3b; --muted:#526776;
+  --rule:#d7e0e5; --blue:#124c82; --teal:#00665b; --wash:#e3f5ef;
+  --amber:#8b410d; --sand:#fff2df; --error:#9b2639;
+  font-variant-numeric:tabular-nums;
+}
+body,h1,h2,h3,p,ul,ol { margin:0 }
+body { min-width:0 }
+h1,h2,h3 { color:var(--ink); line-height:1.2; letter-spacing:-.025em }
+h1 { font-size:clamp(1.65rem,3.6vw,2.35rem);font-weight:660 }
+h2 { font-size:1.22rem;font-weight:650 }
+h3 { font-size:1rem }
+h1+p,h2+p,h3+p,p+p { margin-top:.55rem }
+small,.muted { color:var(--muted) }
+a { color:var(--blue);text-underline-offset:3px }
+button,.button,select { font:inherit; font-weight:600; cursor:pointer }
+button,.button { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; color:var(--ink); background:white; border:1px solid #acbbc6; padding:.6rem 1rem; border-radius:8px; min-height:44px; text-decoration:none }
+button:hover,.button:hover { background:#eef3f8; border-color:#869dab }
+button.primary,.primary { background:var(--ink); color:white; border-color:var(--ink) }
+button.primary:hover,.primary:hover { background:#24475f }
+button:disabled { cursor:default; opacity:.6 }
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible { outline:3px solid #1977b7; outline-offset:3px }
+:focus:not(:focus-visible),[tabindex="-1"]:focus { outline:none }
+header { background:white; border-bottom:1px solid var(--rule) }
+.top,.wrap { width:min(1152px,calc(100% - 4rem)); margin:auto }
+.top,.brand,.row,.actions { display:flex;align-items:center; flex-wrap:wrap; gap:.8rem }
+.top,.row { justify-content:space-between }
+.top { min-height:70px; padding:.75rem 0 }
+.brand { font-weight:700; font-size:1.1rem; letter-spacing:-.025em; gap:.65rem }
+.brand svg { width:34px; height:34px; flex:none }
+.offline { font-size:.86rem; color:var(--muted); display:inline-flex; align-items:center; gap:.45rem }
+.offline::before { content:""; width:7px; height:7px; background:var(--teal); border-radius:50% }
+main { padding:2rem 0 3rem }
+.panel { background:#fff; border-radius:13px; border:1px solid var(--rule); padding:1.4rem; box-shadow:0 2px 2px #112d391f }
+.kicker { font-weight:700; font-size:.73rem; text-transform:uppercase; letter-spacing:.11em; color:var(--teal); margin-bottom:.48rem }
+.stack { display:grid; gap:1rem; min-width:0 }
+.grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem }
+.grid>* { min-width:0 }
+.note { padding:1rem 1.15rem; border-radius:9px; background:#eaf1f7; color:#23486b; line-height:1.45 }
+.review { background:var(--sand); color:var(--amber) }
+.ok { background:var(--wash);color:var(--teal) }
+.bad { background:#fbeaec;color:var(--error) }
+.pill { display:inline-flex;align-items:center; gap:.35rem; border-radius:99px; font-size:.8rem; line-height:1.35; font-weight:650; padding:.32rem .7rem }
+code,.mono,td { font-family:Consolas,"SFMono-Regular",monospace;font-size:.94rem }
+p,h1,h2,h3,td,th,code,.mono,summary,.pill,button { overflow-wrap:anywhere }
+table { width:100%; border-collapse:collapse;text-align:left; font-size:.92rem }
+th { font-size:.76rem; font-weight:600; color:var(--muted); background:#f3f6f7; text-align:left }
+td,th { padding:.6rem .75rem; border-bottom:1px solid #e5ebee; vertical-align:top }
+tr:last-child td { border:0 }
+footer { border-top:1px solid var(--rule); padding:1rem 0; font-size:.85rem; color:var(--muted) }
+[hidden] { display:none!important }
+@media(max-width:730px){
+  .top,.wrap { width:calc(100% - 1.6rem) }
+  .top { min-height:58px;gap:.6rem }
+  .brand { font-size:1rem }
+  .brand svg { width:28px;height:28px }
+  .grid { grid-template-columns:1fr }
+  .panel { padding:1rem }
+  main { padding:1.2rem 0 1.5rem }
+  th,td { padding:.48rem .35rem;font-size:.82rem }
+  .offline { font-size:.77rem }
+  .actions { gap:.5rem }
+  .row { gap:.6rem }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important; animation:none!important } }
+@media print { body { background:#fff } .panel { box-shadow:none;break-inside:avoid } button,.button,.actions { display:none } }

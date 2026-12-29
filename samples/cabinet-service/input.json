@@ -1,0 +1,467 @@
+{
+  "format": "handoff/1",
+  "events": [
+    {
+      "type": "accepted",
+      "id": "A",
+      "seq": 1,
+      "source": {
+        "format": "quote-lines/1",
+        "id": "CAB-08",
+        "revision": "04",
+        "documents": [
+          "options",
+          "summary"
+        ],
+        "positions": [
+          {
+            "position": "01",
+            "decision": "accepted",
+            "lines": [
+              {
+                "slot": "door",
+                "part": "PANEL",
+                "id": "L1",
+                "document": "options",
+                "kind": "included",
+                "qty": 1,
+                "attributes": {
+                  "width": {
+                    "unit": "cm",
+                    "value": "62"
+                  },
+                  "finish": "oak"
+                }
+              },
+              {
+                "slot": "hinge",
+                "part": "H-01",
+                "kind": "included",
+                "qty": 1,
+                "group": "pair",
+                "id": "L2",
+                "document": "options"
+              },
+              {
+                "slot": "hinge",
+                "part": "H-01",
+                "kind": "included",
+                "qty": 1,
+                "group": "pair",
+                "id": "L3",
+                "document": "summary"
+              }
+            ]
+          }
+        ]
+      },
+      "profile": {
+        "id": "cabinet",
+        "revision": "2",
+        "slots": [
+          {
+            "slot": "door",
+            "fields": [
+              {
+                "key": "width",
+                "type": "measure",
+                "unit": "mm",
+                "factors": {
+                  "mm": "1",
+                  "cm": "10",
+                  "m": "1000",
+                  "in": "25.4"
+                }
+              },
+              {
+                "key": "finish",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "slot": "hinge",
+            "fields": []
+          }
+        ]
+      },
+      "scope": [
+        {
+          "position": "01",
+          "plant": "SHOP-A",
+          "job": "J-004",
+          "serial": "CAB-004"
+        }
+      ],
+      "reference": "customer-04",
+      "supersedes": null,
+      "cancellations": []
+    },
+    {
+      "type": "candidate",
+      "id": "B",
+      "seq": 2,
+      "acceptance": "A",
+      "builds": [
+        {
+          "quote": "CAB-08",
+          "revision": "04",
+          "position": "01",
+          "items": [
+            {
+              "slot": "door",
+              "part": "PANEL",
+              "qty": 1,
+              "attributes": {
+                "width": {
+                  "unit": "mm",
+                  "value": "620"
+                },
+                "finish": "oak"
+              }
+            },
+            {
+              "slot": "hinge",
+              "part": "H-02",
+              "qty": 2
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "id": "DOOR",
+        "revision": "E02",
+        "appliesTo": [
+          {
+            "position": "01",
+            "plant": "SHOP-A",
+            "job": "J-004",
+            "serial": "CAB-004"
+          }
+        ],
+        "occurrences": [
+          {
+            "position": "01",
+            "slot": "door",
+            "optionPart": "PANEL",
+            "perUnit": 1,
+            "material": "PANEL-BLANK",
+            "id": "P",
+            "unit": "ea",
+            "path": [
+              "door",
+              "cut"
+            ],
+            "attributes": {
+              "width": {
+                "value": "0.62",
+                "unit": "m"
+              },
+              "finish": "oak"
+            }
+          },
+          {
+            "position": "01",
+            "slot": "hinge",
+            "optionPart": "H-02",
+            "unit": "ea",
+            "sourceLines": [
+              "L2",
+              "L3"
+            ],
+            "id": "H",
+            "path": [
+              "hinge",
+              "body"
+            ],
+            "material": "BODY",
+            "perUnit": 1
+          },
+          {
+            "position": "01",
+            "slot": "hinge",
+            "optionPart": "H-02",
+            "unit": "ea",
+            "sourceLines": [
+              "L2",
+              "L3"
+            ],
+            "id": "S",
+            "path": [
+              "hinge",
+              "fixing"
+            ],
+            "material": "SCREW",
+            "perUnit": 3
+          }
+        ],
+        "documents": [
+          {
+            "id": "DWG",
+            "revision": "02",
+            "content": "620 mm door with two replacement hinges"
+          }
+        ]
+      },
+      "plan": {
+        "id": "PLAN",
+        "revision": "1",
+        "snapshot": "c3b6d0b5cbf796b96b48e904bd8e5fee795a9fc573ebbe5b56e2cda095a9ebdd",
+        "lines": [
+          {
+            "id": "M-P",
+            "material": "PANEL-BLANK",
+            "qty": 1,
+            "unit": "ea",
+            "sources": [
+              {
+                "position": "01",
+                "plant": "SHOP-A",
+                "job": "J-004",
+                "serial": "CAB-004",
+                "occurrence": "P",
+                "slot": "door",
+                "qty": 1,
+                "copy": 1,
+                "sourceLine": "L1"
+              }
+            ]
+          },
+          {
+            "id": "M-H",
+            "material": "BODY",
+            "qty": 2,
+            "unit": "ea",
+            "sources": [
+              {
+                "position": "01",
+                "plant": "SHOP-A",
+                "job": "J-004",
+                "serial": "CAB-004",
+                "occurrence": "H",
+                "slot": "hinge",
+                "qty": 1,
+                "copy": 1,
+                "sourceLine": "L2"
+              },
+              {
+                "position": "01",
+                "plant": "SHOP-A",
+                "job": "J-004",
+                "serial": "CAB-004",
+                "occurrence": "H",
+                "slot": "hinge",
+                "qty": 1,
+                "copy": 2,
+                "sourceLine": "L3"
+              }
+            ]
+          },
+          {
+            "id": "M-S",
+            "material": "SCREW",
+            "qty": 6,
+            "unit": "ea",
+            "sources": [
+              {
+                "position": "01",
+                "plant": "SHOP-A",
+                "job": "J-004",
+                "serial": "CAB-004",
+                "occurrence": "S",
+                "slot": "hinge",
+                "qty": 3,
+                "copy": 1,
+                "sourceLine": "L2"
+              },
+              {
+                "position": "01",
+                "plant": "SHOP-A",
+                "job": "J-004",
+                "serial": "CAB-004",
+                "occurrence": "S",
+                "slot": "hinge",
+                "qty": 3,
+                "copy": 2,
+                "sourceLine": "L3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "deviation",
+      "id": "VAR-C",
+      "seq": 3,
+      "candidate": "B",
+      "packageId": "0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028",
+      "position": "01",
+      "slot": "hinge",
+      "reference": "variance-2",
+      "to": "H-02",
+      "qty": 2,
+      "from": "H-01"
+    },
+    {
+      "type": "approval",
+      "id": "ENG",
+      "seq": 4,
+      "candidate": "B",
+      "packageId": "0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028",
+      "reference": "signoff-E02",
+      "deviations": [
+        "VAR-C"
+      ]
+    },
+    {
+      "type": "attempt",
+      "id": "send1",
+      "seq": 5,
+      "candidate": "B",
+      "packageId": "0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028",
+      "stage": "stage-1",
+      "approval": "ENG",
+      "copies": [
+        {
+          "position": "01",
+          "slot": "door",
+          "copy": 1
+        },
+        {
+          "position": "01",
+          "slot": "hinge",
+          "copy": 1
+        }
+      ]
+    },
+    {
+      "type": "receipt",
+      "id": "rc1",
+      "seq": 6,
+      "attempt": "send1",
+      "packageId": "0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028",
+      "allocationId": "29d362cfb601a54c6f16b1c8436ad71a88709b6f8920cd6837c2031224ac6954",
+      "outcome": "committed",
+      "reference": "released-1"
+    },
+    {
+      "type": "observed",
+      "id": "inspect1",
+      "seq": 7,
+      "attempt": "send1",
+      "supersedes": null,
+      "items": [
+        {
+          "position": "01",
+          "plant": "SHOP-A",
+          "job": "J-004",
+          "serial": "CAB-004",
+          "slot": "door",
+          "part": "PANEL",
+          "copy": 1,
+          "attributes": {
+            "width": {
+              "value": "620",
+              "unit": "mm"
+            },
+            "finish": "oak"
+          },
+          "materials": [
+            {
+              "occurrence": "P",
+              "material": "PANEL-BLANK",
+              "unit": "ea",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "position": "01",
+          "plant": "SHOP-A",
+          "job": "J-004",
+          "serial": "CAB-004",
+          "slot": "hinge",
+          "part": "H-02",
+          "copy": 1,
+          "materials": [
+            {
+              "occurrence": "H",
+              "material": "BODY",
+              "unit": "ea",
+              "qty": 1
+            },
+            {
+              "occurrence": "S",
+              "material": "SCREW",
+              "unit": "ea",
+              "qty": 3
+            }
+          ]
+        }
+      ],
+      "reference": "measured-1",
+      "receipt": "released-1"
+    },
+    {
+      "type": "attempt",
+      "id": "send2",
+      "seq": 8,
+      "candidate": "B",
+      "packageId": "0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028",
+      "stage": "stage-2",
+      "approval": "ENG",
+      "copies": [
+        {
+          "position": "01",
+          "slot": "hinge",
+          "copy": 2
+        }
+      ]
+    },
+    {
+      "type": "receipt",
+      "id": "rc2",
+      "seq": 9,
+      "attempt": "send2",
+      "packageId": "0c76710b6e7984c02ca79e78a7eeca8f73ef4297f644b8aab8f8d1d24b789028",
+      "allocationId": "9659048bfa3d51b4ecf670ff1121daa1d5791d50bc7f6e0273dc83bdb7c15472",
+      "outcome": "committed",
+      "reference": "released-2"
+    },
+    {
+      "type": "observed",
+      "id": "inspect2",
+      "seq": 10,
+      "attempt": "send2",
+      "supersedes": null,
+      "items": [
+        {
+          "position": "01",
+          "plant": "SHOP-A",
+          "job": "J-004",
+          "serial": "CAB-004",
+          "slot": "hinge",
+          "part": "H-02",
+          "copy": 2,
+          "materials": [
+            {
+              "occurrence": "H",
+              "material": "BODY",
+              "unit": "ea",
+              "qty": 1
+            },
+            {
+              "occurrence": "S",
+              "material": "SCREW",
+              "unit": "ea",
+              "qty": 3
+            }
+          ]
+        }
+      ],
+      "reference": "measured-2",
+      "receipt": "released-2"
+    }
+  ]
+}
